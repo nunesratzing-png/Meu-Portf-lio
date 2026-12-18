@@ -293,17 +293,17 @@ button { font-family: var(--sans); }
   box-shadow: 0 16px 40px rgba(9, 9, 11, 0.22);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; position: relative; }
-.logo { font-weight: 800; letter-spacing: -0.02em; font-size: 0.95rem; color: var(--text-light); text-decoration: none; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.logo-sub { font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--emerald); }
+.logo { font-weight: 800; letter-spacing: -0.02em; color: var(--text-light); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+.logo i { font-family: var(--serif); font-style: italic; color: var(--emerald); font-weight: 400; }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
 .nav-links a {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted-light);
   text-decoration: none;
-  padding: 10px 14px;
+  padding: 10px 11px;
   border-radius: 999px;
   transition: color 0.25s, background 0.25s;
 }
