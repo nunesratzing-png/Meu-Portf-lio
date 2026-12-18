@@ -149,12 +149,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ===== Contadores animados ===== */
   const animate = (el) => {
-    const target = parseInt(el.dataset.count, 10);
+    const target = parseFloat(String(el.dataset.count).replace(',', '.'));
+    const decimals = Number.isInteger(target) ? 0 : 1;
     const duration = 1500;
     const start = performance.now();
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      const val = target * (1 - Math.pow(1 - p, 3));
+      el.textContent = val.toFixed(decimals).replace('.', ',');
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -273,9 +275,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const SERVICES = [
     {
       icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="27" cy="27" r="18" stroke="currentColor" stroke-width="2.5"/><path d="M41 41 L56 56" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 27 L26 33 L36 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      title: 'Diagnóstico estratégico',
-      desc: 'Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.',
-      items: ['Radiografia completa da operação e das finanças', 'Mapa de gargalos priorizado por impacto', 'Plano de acção com metas e responsáveis'],
+      title: 'Diagnóstico fiscal e contabilístico',
+      desc: 'Leitura profunda da situação fiscal e contabilística da empresa — obrigações, riscos, provisões e oportunidades legítimas de economia — com um plano claro de onde atacar primeiro.',
+      items: ['Radiografia completa das obrigações fiscais e da contabilidade', 'Mapa de riscos e oportunidades priorizado por impacto', 'Plano de regularização e optimização com prazos'],
       meta: 'Formato típico: 3–6 semanas',
       cta: 'Solicitar diagnóstico'
     },
@@ -284,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Planeamento e execução',
       desc: 'Do plano à prática: metas, indicadores e rotinas de gestão para que a estratégia saia do papel — e vire resultado.',
       items: ['Metas trimestrais conectadas à estratégia', 'Painel de indicadores com ritmo de gestão', 'Acompanhamento semanal lado a lado'],
-      meta: 'Formato típico: 6–12 meses',
+      meta: 'Formato típico: 3–12 meses',
       cta: 'Montar meu plano'
     },
     {
@@ -292,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Eficiência operacional',
       desc: 'Redução de custos e simplificação de processos, preservando qualidade e a experiência do cliente.',
       items: ['Mapa de custos por área e atividade', 'Processos redesenhados sem desperdício', 'Indicadores de margem por serviço'],
-      meta: 'Formato típico: 3–9 meses',
+      meta: 'Formato típico: 3–12 meses',
       cta: 'Solicitar diagnóstico'
     }
   ];
@@ -456,8 +458,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
   const SEARCH_INDEX = [
     { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
-    { t: 'Diagnóstico estratégico', d: 'Radiografia da operação, mapa de gargalos e plano de acção', u: 'servicos.html', k: 'diagnóstico análise gargalos plano 3-6 semanas' },
-    { t: 'Planeamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'servicos.html', k: 'planeamento execução metas indicadores gestão 6-12 meses' },
+    { t: 'Diagnóstico fiscal e contabilístico', d: 'Radiografia fiscal e contabilística, mapa de riscos e plano de regularização', u: 'servicos.html', k: 'diagnóstico fiscal contabilístico análise riscos plano 3-6 semanas' },
+    { t: 'Planeamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'servicos.html', k: 'planeamento execução metas indicadores gestão 3-12 meses' },
     { t: 'Eficiência operacional', d: 'Redução de custos e simplificação de processos', u: 'servicos.html', k: 'eficiência custos processos margem 3-9 meses' },
     { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipas com foco em autonomia', u: 'servicos.html', k: 'mentoria liderança executivos equipas encontros mensais' },
     { t: 'Consultoria pontual', d: 'Segunda opinião para decisões relevantes: investimento, expansão, reestruturação', u: 'servicos.html', k: 'segunda opinião decisão investimento expansão reestruturação 1-2 semanas' },
