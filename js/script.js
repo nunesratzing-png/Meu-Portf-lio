@@ -326,36 +326,155 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ===== Vídeo do hero ===== */
-  const heroVideo = document.getElementById('heroVideo');
+  /* ===== Hero: campo generativo (canvas) ===== */
+  const heroCanvas = document.getElementById('heroCanvas');
   const videoToggle = document.getElementById('videoToggle');
-  if (heroVideo) {
-    const fail = () => {
-      const media = heroVideo.closest('.hero-media');
-      if (media) media.classList.add('fallback');
-      if (videoToggle) videoToggle.style.display = 'none';
+  if (heroCanvas) {
+    const ctx = heroCanvas.getContext('2d');
+    const media = heroCanvas.closest('.hero-media');
+    const EMERALD = '16, 185, 129';
+    const PETROL = '15, 61, 62';
+    const LINK_DIST = 130;
+    let W = 0;
+    let H = 0;
+    let raf = null;
+    let running = !reduceMotion;
+    let visible = true;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const particles = [];
+
+    const seed = () => {
+      particles.length = 0;
+      const count = Math.max(24, Math.min(90, Math.floor((W * H) / 16000)));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22,
+          r: Math.random() * 1.5 + 0.4,
+          a: Math.random() * 0.45 + 0.15,
+        });
+      }
     };
-    heroVideo.addEventListener('error', fail);
-    if (heroVideo.error) fail();
-    if (reduceMotion) {
-      heroVideo.pause();
-      heroVideo.removeAttribute('autoplay');
-    }
+
+    const resize = () => {
+      const rect = media.getBoundingClientRect();
+      W = rect.width;
+      H = rect.height;
+      heroCanvas.width = Math.round(W * dpr);
+      heroCanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+      if (!running) draw(0);
+    };
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, W, H);
+
+      const pulse = 0.5 + 0.5 * Math.sin(t / 4200);
+      const gx = W * (0.3 + 0.1 * Math.sin(t / 9000));
+      const gy = H * (0.35 + 0.08 * Math.cos(t / 7000));
+      const aurora = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.75);
+      aurora.addColorStop(0, `rgba(${EMERALD}, ${0.10 + pulse * 0.05})`);
+      aurora.addColorStop(0.45, `rgba(${PETROL}, 0.16)`);
+      aurora.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      ctx.fillStyle = aurora;
+      ctx.fillRect(0, 0, W, H);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -20) p.x = W + 20;
+        if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 20;
+        if (p.y > H + 20) p.y = -20;
+      }
+
+      ctx.lineWidth = 1;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i];
+          const b = particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DIST * LINK_DIST) {
+            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.16;
+            ctx.strokeStyle = `rgba(${EMERALD}, ${alpha})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (const p of particles) {
+        ctx.fillStyle = `rgba(${EMERALD}, ${p.a})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const loop = (t) => {
+      if (!running || !visible) {
+        raf = null;
+        return;
+      }
+      draw(t);
+      raf = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (raf === null && running && visible) {
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    const stop = () => {
+      if (raf !== null) {
+        cancelAnimationFrame(raf);
+        raf = null;
+      }
+    };
+
+    const setToggle = () => {
+      if (!videoToggle) return;
+      videoToggle.textContent = running ? '❚❚' : '▶';
+      videoToggle.setAttribute('aria-pressed', String(running));
+      videoToggle.setAttribute('aria-label', running ? 'Pausar animação de fundo' : 'Retomar animação de fundo');
+    };
+
     if (videoToggle) {
       videoToggle.addEventListener('click', () => {
-        if (heroVideo.paused) {
-          heroVideo.play();
-          videoToggle.textContent = '❚❚';
-          videoToggle.setAttribute('aria-pressed', 'true');
-          videoToggle.setAttribute('aria-label', 'Pausar vídeo de fundo');
-        } else {
-          heroVideo.pause();
-          videoToggle.textContent = '▶';
-          videoToggle.setAttribute('aria-pressed', 'false');
-          videoToggle.setAttribute('aria-label', 'Reproduzir vídeo de fundo');
+        running = !running;
+        setToggle();
+        if (running) start();
+        else {
+          stop();
+          draw(performance.now());
         }
       });
     }
+
+    if ('IntersectionObserver' in window && media) {
+      new IntersectionObserver(
+        (entries) => {
+          visible = entries[0].isIntersecting;
+          if (visible) start();
+          else stop();
+        },
+        { threshold: 0.02 }
+      ).observe(media);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    setToggle();
+    if (reduceMotion) draw(0);
+    else start();
   }
 
   /* ===== Gaveta lateral de agendamento ===== */
