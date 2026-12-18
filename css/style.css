@@ -243,7 +243,7 @@ button { font-family: var(--sans); }
 .dock-burger span { width: 20px; height: 2px; background: var(--text-light); border-radius: 2px; display: block; transition: transform 0.3s, opacity 0.3s; }
 .dock.open .dock-burger span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
 .dock.open .dock-burger span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
-.dock-menu { display: contents; }
+.dock-menu { display: none; }
 
 @media (max-width: 1140px) {
   .dock { padding: 6px 6px 6px 20px; }
