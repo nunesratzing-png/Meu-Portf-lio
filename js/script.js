@@ -638,9 +638,9 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       if (transition && !reduceMotion) {
-        transition.classList.add('cover');
+        transition.classList.add('cover', 'fly');
         sessionStorage.setItem('nav', '1');
-        setTimeout(() => { window.location.href = href; }, 550);
+        setTimeout(() => { window.location.href = href; }, 1750);
       } else {
         document.body.classList.add('leaving');
         setTimeout(() => { window.location.href = href; }, 350);
