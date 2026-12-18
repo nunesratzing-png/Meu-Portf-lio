@@ -29,24 +29,32 @@
   </div>
   <div class="progress"></div>
 
-  <header class="topbar">
-    <nav class="nav container">
-      <a class="logo" href="index.html">RATZING NUNES <i>— consultor</i></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Início</a></li>
-        <li><a href="sobre.html">Sobre</a></li>
-        <li><a href="servicos.html">Serviços</a></li>
-        <li><a class="active" href="cases.html">Cases</a></li>
-        <li><a href="insights.html">Insights</a></li>
-        <li><a href="cursos.html">Cursos</a></li>
-        <li><a href="podcast.html">Podcast</a></li>
-        <li><a class="nav-cta" href="contacto.html">Agendar conversa</a></li>
-      </ul>
-    </nav>
-  </header>
+  <nav class="dock" id="dock" aria-label="Navegação principal">
+    <a class="dock-brand" href="index.html">RATZING NUNES <i>— consultor</i></a>
+    <div class="dock-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a class="active" href="cases.html">Cases</a>
+      <a href="insights.html">Insights</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="podcast.html">Podcast</a>
+    </div>
+    <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
+    <button class="dock-burger" id="dockBurger" type="button" aria-expanded="false" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <div class="dock-menu" id="dockMenu">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a class="active" href="cases.html">Cases</a>
+      <a href="insights.html">Insights</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="podcast.html">Podcast</a>
+      <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
+    </div>
+  </nav>
 
   <main>
     <section class="page-hero">
