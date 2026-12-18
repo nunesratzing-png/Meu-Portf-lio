@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indicadores que enganam — Ratzing Nunes</title>
+  <meta name="description" content="Nem todo número que sobe é boa notícia. Como ler métricas sem cair nas armadilhas do que é fácil de medir." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2309090B'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%2310B981' font-family='sans-serif' font-weight='bold'>RN</text></svg>" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <p class="pre-name">RATZING <em>NUNES</em></p>
+      <p class="pre-count" id="preCount">0</p>
+      <div class="pre-bar" id="preBar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="transition" id="transition" aria-hidden="true">
+    <span class="tr-dot" aria-hidden="true"></span>
+    <div class="tr-plane" aria-hidden="true">
+      <svg class="tr-origami" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M60 14 L6 30 L34 36 Z" fill="#0A7F5B"/>
+        <path d="M60 14 L34 36 L44 52 Z" fill="#10B981"/>
+        <path d="M60 14 L34 36 L37 41 Z" fill="#34D399"/>
+      </svg>
+    </div>
+    <div class="tr-inner">
+      <p class="tr-logo"><span class="brand-mark">RATZING<i class="dot" aria-hidden="true"></i></span><em>Nunes</em></p>
+      <div class="tr-bar"><span></span></div>
+      <p class="tr-tag">carregando</p>
+    </div>
+  </div>
+
+  <div class="progress"></div>
+
+  <nav class="dock" id="dock" aria-label="Navegação principal">
+    <a class="dock-brand" href="index.html" aria-label="Ratzing Nunes — Início"><span class="brand-mark">RATZING<i class="dot" aria-hidden="true"></i></span><em>— consultor</em></a>
+    <div class="dock-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="cases.html">Cases</a>
+      <a class="active" href="insights.html">Insights</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="podcast.html">Podcast</a>
+    </div>
+    <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
+    <button class="dock-burger" id="dockBurger" type="button" aria-expanded="false" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <div class="dock-menu" id="dockMenu">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="cases.html">Cases</a>
+      <a class="active" href="insights.html">Insights</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="podcast.html">Podcast</a>
+      <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroCanvas" data-hero-variant="insights"></canvas>
+      </div>
+      <div class="hero-overlay"></div>
+      <button class="video-toggle" id="videoToggle" aria-label="Pausar animação de fundo" aria-pressed="true">❚❚</button>
+      <div class="hero-glow gold"></div>
+      <div class="container">
+        <p class="tag hero-tagline" style="margin-bottom:26px">Artigo · Gestão · 5 min</p>
+        <h1 class="display"><span class="line"><span>Indicadores que enganam</span></span></h1>
+        <p class="lead">Nem todo número que sobe é boa notícia. Como ler métricas sem cair nas armadilhas do que é fácil de medir.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="sec-head reveal"><span class="sec-num">01</span><p class="tag">Artigo</p></div>
+        <h2 class="reveal">A ideia central</h2>
+        <div class="article-body reveal">
+          <p><strong>A ideia central:</strong> o que é fácil de medir tende a ser gerenciado; o que importa tende a ser ignorado. Receita sem margem, atividade sem avanço, reunião sem decisão.</p>
+          <p>Três perguntas salvam qualquer painel de indicadores: esse número muda minha próxima acção? Ele pode ser manipulado sem esforço? Ele esconde um custo em outro lugar?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container narrow">
+        <div class="sec-head reveal"><span class="sec-num">02</span><p class="tag">Como agir</p></div>
+        <h2 class="reveal">Da leitura à decisão</h2>
+        <div class="article-body reveal">
+          <p><strong>Como agir:</strong> para cada indicador de resultado, mantenha um indicador de causa. Se a receita sobe mas o pipeline seca, o problema só apareceu mais cedo do que o número.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-cta">
+      <div class="container narrow contact">
+        <p class="tag reveal">Próximo passo</p>
+        <h2 class="reveal" style="margin-top:14px">Gostou da leitura? Imagine a <em>conversa.</em></h2>
+        <p class="reveal">O melhor jeito de transformar ideias em resultado é aplicar no seu contexto. Agende 30 minutos, sem compromisso.</p>
+        <div class="contact-grid reveal">
+          <a class="btn btn-emerald" href="contato.html">Agendar uma conversa <span class="arrow">→</span></a>
+          <a class="btn btn-ghost-light" href="insights.html#artigos">Voltar aos artigos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">RATZING NUNES</p>
+      <div class="footer-grid">
+        <p class="footer-tag">Consultor fiscal e contabilístico — decisões melhores, resultados mensuráveis.</p>
+        <div class="footer-links">
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="cases.html">Cases</a>
+          <a href="insights.html">Insights</a>
+          <a href="cursos.html">Cursos</a>
+          <a href="podcast.html">Podcast</a>
+          <a href="contato.html">Contacto</a>
+        </div>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> Ratzing Nunes — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" data-lenis-prevent aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Fechar">×</button>
+    <p class="tag">Agendar conversa</p>
+    <h3 class="drawer-title">Fale comigo <em>agora</em></h3>
+    <form id="drawerForm">
+      <label>Seu nome
+        <input type="text" name="nome" required placeholder="Seu nome" />
+      </label>
+      <label>Seu e-mail
+        <input type="email" name="email" required placeholder="voce@empresa.com" />
+      </label>
+      <label>Seu desafio
+        <textarea name="msg" rows="3" placeholder="Em poucas linhas, o que quer resolver..."></textarea>
+      </label>
+      <button class="btn btn-emerald" type="submit">Enviar via WhatsApp <span class="arrow">→</span></button>
+    </form>
+    <p class="drawer-alt">Ou direto: <a href="https://wa.me/244935592496" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:nunesratzing@gmail.com">E-mail</a></p>
+    <p class="drawer-note">Respondo no prazo máximo de um dia útil.</p>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
