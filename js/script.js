@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const msg = 'Olá! O meu nome é ' + (data.get('nome') || '') + '. '
         + (data.get('msg') || 'Gostaria de agendar uma conversa.')
         + ' (E-mail: ' + (data.get('email') || '') + ')';
-      window.open('https://wa.me/5511999999999?text=' + encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/244935592496?text=' + encodeURIComponent(msg), '_blank');
       drawerForm.reset();
       closeDrawer();
       showToast('Mensagem pronta no WhatsApp — é só enviar ✓');
@@ -640,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (transition && !reduceMotion) {
         transition.classList.add('cover', 'fly');
         sessionStorage.setItem('nav', '1');
-        setTimeout(() => { window.location.href = href; }, 2150);
+        setTimeout(() => { window.location.href = href; }, 2300);
       } else {
         document.body.classList.add('leaving');
         setTimeout(() => { window.location.href = href; }, 350);
