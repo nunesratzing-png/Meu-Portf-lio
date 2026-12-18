@@ -335,6 +335,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const EMERALD = '16, 185, 129';
     const PETROL = '15, 61, 62';
     const LINK_DIST = 130;
+    const POINTER_DIST = 170;
+    const pointer = { x: 0, y: 0, active: false };
     let W = 0;
     let H = 0;
     let raf = null;
@@ -354,6 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
           vy: (Math.random() - 0.5) * 0.22,
           r: Math.random() * 1.5 + 0.4,
           a: Math.random() * 0.45 + 0.15,
+          phase: Math.random() * Math.PI * 2,
         });
       }
     };
@@ -382,9 +385,27 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillStyle = aurora;
       ctx.fillRect(0, 0, W, H);
 
+      const gx2 = W * (0.72 + 0.08 * Math.sin(t / 11000 + 1.4));
+      const gy2 = H * (0.25 + 0.1 * Math.cos(t / 8500));
+      const aurora2 = ctx.createRadialGradient(gx2, gy2, 0, gx2, gy2, Math.max(W, H) * 0.55);
+      aurora2.addColorStop(0, `rgba(${EMERALD}, ${0.04 + pulse * 0.03})`);
+      aurora2.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      ctx.fillStyle = aurora2;
+      ctx.fillRect(0, 0, W, H);
+
       for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx + Math.sin(t / 1700 + p.phase) * 0.09;
+        p.y += p.vy + Math.cos(t / 2100 + p.phase * 1.3) * 0.09;
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > 0 && dist < POINTER_DIST) {
+            const force = (1 - dist / POINTER_DIST) * 0.45;
+            p.x += (dx / dist) * force;
+            p.y += (dy / dist) * force;
+          }
+        }
         if (p.x < -20) p.x = W + 20;
         if (p.x > W + 20) p.x = -20;
         if (p.y < -20) p.y = H + 20;
@@ -400,7 +421,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < LINK_DIST * LINK_DIST) {
-            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.16;
+            const shimmer = 0.72 + 0.28 * Math.sin(t / 1100 + i * 0.8 + j * 0.5);
+            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.18 * shimmer;
             ctx.strokeStyle = `rgba(${EMERALD}, ${alpha})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -411,7 +433,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       for (const p of particles) {
-        ctx.fillStyle = `rgba(${EMERALD}, ${p.a})`;
+        const twinkle = 0.78 + 0.22 * Math.sin(t / 950 + p.phase);
+        ctx.fillStyle = `rgba(${EMERALD}, ${p.a * twinkle})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -468,6 +491,19 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         { threshold: 0.02 }
       ).observe(media);
+    }
+
+    if (interactive && media) {
+      const hero = media.closest('.hero');
+      hero.addEventListener('pointermove', (event) => {
+        const rect = heroCanvas.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      }, { passive: true });
     }
 
     window.addEventListener('resize', resize, { passive: true });
