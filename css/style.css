@@ -427,7 +427,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   padding: 170px 0 96px;
 }
 .hero-media { position: absolute; inset: 0; z-index: 0; }
-.hero-media video { width: 100%; height: 100%; object-fit: cover; }
+.hero-media video, .hero-media canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-media.fallback { display: none; }
 .hero-overlay {
   position: absolute;
