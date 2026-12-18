@@ -343,30 +343,64 @@ document.addEventListener('DOMContentLoaded', () => {
     let visible = true;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const particles = [];
-    const constellations = [
-      {
-        homeX: 0.22, homeY: 0.30, scale: 0.26, rotation: -0.12,
-        vx: 0.32, vy: 0.10, phase: 0.4, x: 0, y: 0,
-        points: [[-0.5, 0.12], [-0.28, -0.08], [-0.06, 0.04], [0.16, -0.14], [0.38, 0.02], [0.58, -0.12]],
-        links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+    const constellationPatterns = {
+      dipper: {
+        points: [[-0.5, 0.1], [-0.3, -0.1], [-0.05, 0], [0.2, -0.18], [0.42, 0], [0.6, -0.15], [0.05, 0.25]],
+        links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6]],
       },
-      {
-        homeX: 0.76, homeY: 0.22, scale: 0.22, rotation: 0.16,
-        vx: -0.26, vy: 0.14, phase: 2.1, x: 0, y: 0,
+      cassiopeia: {
         points: [[-0.45, 0.12], [-0.22, -0.16], [0, 0.14], [0.22, -0.16], [0.45, 0.12]],
         links: [[0, 1], [1, 2], [2, 3], [3, 4]],
       },
-      {
-        homeX: 0.68, homeY: 0.58, scale: 0.24, rotation: -0.08,
-        vx: 0.22, vy: -0.12, phase: 4.2, x: 0, y: 0,
+      orion: {
         points: [[-0.28, -0.28], [0.28, -0.28], [-0.16, 0], [0.16, 0], [-0.28, 0.28], [0.28, 0.28]],
         links: [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5]],
       },
-    ];
+      lyra: {
+        points: [[0, -0.35], [0.28, -0.05], [0.12, 0.32], [-0.18, 0.18], [-0.28, -0.12]],
+        links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]],
+      },
+      cygnus: {
+        points: [[0, -0.38], [0, 0.38], [-0.34, 0], [0.34, 0], [0, 0]],
+        links: [[0, 4], [4, 1], [2, 4], [4, 3]],
+      },
+      pleiades: {
+        points: [[-0.2, -0.1], [0.05, -0.2], [0.22, 0.02], [-0.05, 0.18], [-0.28, 0.15], [0.1, 0.28]],
+        links: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [2, 5]],
+      },
+      sagitta: {
+        points: [[-0.35, 0.2], [0, 0], [0.35, -0.2], [0.1, 0.25]],
+        links: [[0, 1], [1, 2], [1, 3]],
+      },
+      triangulum: {
+        points: [[-0.3, 0.25], [0.32, 0.18], [0, -0.32]],
+        links: [[0, 1], [1, 2], [2, 0]],
+      },
+      andromeda: {
+        points: [[-0.55, 0.18], [-0.35, -0.05], [-0.12, 0.08], [0.1, -0.12], [0.32, 0.04], [0.52, -0.16]],
+        links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+      },
+    };
+    const constellations = [
+      { pattern: 'andromeda', homeX: 0.24, homeY: 0.26, scale: 0.40, rotation: -0.18, vx: 0.16, vy: 0.05, phase: 0.4, alpha: 0.20 },
+      { pattern: 'dipper', homeX: 0.48, homeY: 0.72, scale: 0.34, rotation: 0.10, vx: -0.12, vy: -0.06, phase: 3.9, alpha: 0.18 },
+      { pattern: 'lyra', homeX: 0.88, homeY: 0.54, scale: 0.30, rotation: 0.24, vx: -0.14, vy: 0.08, phase: 1.3, alpha: 0.24 },
+      { pattern: 'cassiopeia', homeX: 0.76, homeY: 0.20, scale: 0.22, rotation: 0.16, vx: -0.26, vy: 0.12, phase: 2.1, alpha: 0.58 },
+      { pattern: 'cygnus', homeX: 0.36, homeY: 0.58, scale: 0.20, rotation: 0.05, vx: 0.22, vy: -0.14, phase: 3.4, alpha: 0.48 },
+      { pattern: 'pleiades', homeX: 0.10, homeY: 0.52, scale: 0.18, rotation: 0.12, vx: 0.28, vy: 0.10, phase: 2.8, alpha: 0.62 },
+      { pattern: 'orion', homeX: 0.52, homeY: 0.42, scale: 0.15, rotation: -0.08, vx: 0.34, vy: -0.10, phase: 4.2, alpha: 0.82 },
+      { pattern: 'sagitta', homeX: 0.92, homeY: 0.32, scale: 0.12, rotation: -0.28, vx: -0.38, vy: 0.16, phase: 5.1, alpha: 0.88 },
+      { pattern: 'triangulum', homeX: 0.62, homeY: 0.12, scale: 0.09, rotation: -0.15, vx: 0.40, vy: -0.08, phase: 0.9, alpha: 0.92 },
+    ].map(({ pattern, ...settings }) => ({
+      ...settings,
+      ...constellationPatterns[pattern],
+      x: 0,
+      y: 0,
+    }));
 
     const seed = () => {
       particles.length = 0;
-      const count = Math.max(30, Math.min(70, Math.floor((W * H) / 22000)));
+      const count = Math.max(40, Math.min(100, Math.floor((W * H) / 18000)));
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * W,
@@ -473,8 +507,8 @@ document.addEventListener('DOMContentLoaded', () => {
           y: c.y + (px * sin + py * cos) * scale,
         }));
 
-        ctx.lineWidth = 1.1;
-        ctx.strokeStyle = `rgba(${EMERALD}, 0.34)`;
+        ctx.lineWidth = 0.8 + c.alpha * 0.5;
+        ctx.strokeStyle = `rgba(${EMERALD}, ${0.34 * c.alpha})`;
         for (const [aIndex, bIndex] of c.links) {
           const a = points[aIndex];
           const b = points[bIndex];
@@ -490,26 +524,26 @@ document.addEventListener('DOMContentLoaded', () => {
           const progress = (t / 2800 + linkIndex * 0.17 + c.phase) % 1;
           const px = a.x + (b.x - a.x) * progress;
           const py = a.y + (b.y - a.y) * progress;
-          const alpha = 0.45 + 0.45 * Math.sin(progress * Math.PI);
+          const alpha = (0.45 + 0.45 * Math.sin(progress * Math.PI)) * c.alpha;
           ctx.fillStyle = `rgba(220, 255, 240, ${alpha})`;
           ctx.beginPath();
-          ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+          ctx.arc(px, py, 1.8 * (0.75 + c.alpha * 0.45), 0, Math.PI * 2);
           ctx.fill();
         });
 
         points.forEach((point, pointIndex) => {
           const twinkle = 0.5 + 0.5 * Math.sin(t / 650 + c.phase + pointIndex * 1.7);
-          const radius = 1.2 + twinkle * 1.3;
-          ctx.fillStyle = `rgba(${EMERALD}, ${0.16 + twinkle * 0.24})`;
+          const radius = (1.2 + twinkle * 1.3) * (0.75 + c.alpha * 0.45);
+          ctx.fillStyle = `rgba(${EMERALD}, ${(0.16 + twinkle * 0.24) * c.alpha})`;
           ctx.beginPath();
           ctx.arc(point.x, point.y, radius * 3, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = `rgba(230, 255, 244, ${0.65 + twinkle * 0.35})`;
+          ctx.fillStyle = `rgba(230, 255, 244, ${(0.65 + twinkle * 0.35) * c.alpha})`;
           ctx.beginPath();
           ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
           ctx.fill();
-          if (twinkle > 0.82) {
-            ctx.strokeStyle = `rgba(230, 255, 244, ${(twinkle - 0.82) * 1.8})`;
+          if (twinkle > 0.82 && c.alpha > 0.45) {
+            ctx.strokeStyle = `rgba(230, 255, 244, ${(twinkle - 0.82) * 1.8 * c.alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(point.x - 4, point.y);
