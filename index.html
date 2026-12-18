@@ -4,311 +4,352 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seu Nome — Consultoria Estratégica</title>
-  <meta name="description" content="Consultoria estratégica para empresas que buscam resultado. Diagnóstico, plano e execução lado a lado." />
+  <meta name="description" content="Consultoria estratégica executiva para empresas que buscam decisões melhores e resultados mensuráveis." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2309090B'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%2310B981' font-family='sans-serif' font-weight='bold'>SN</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-page="home">
+
+  <!-- Preloader cinematográfico -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="pre-inner">
-      <p class="pre-name">SEU <em>NOME</em></p>
-      <p class="pre-count" id="preCount">0</p>
-      <div class="pre-bar" id="preBar"><span></span></div>
-    </div>
+    <p class="preloader__brand">SEU <em>NOME</em></p>
+    <p class="preloader__count" id="preloaderCount">0</p>
   </div>
 
-  <div class="transition" id="transition" aria-hidden="true">
-    <div class="tr-inner">
-      <p class="tr-logo">SEU <em>NOME</em></p>
-      <div class="tr-bar"><span></span></div>
-      <p class="tr-tag">carregando</p>
-    </div>
+  <!-- Cortina de transição entre páginas -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <p class="curtain__brand">SEU <em>NOME</em></p>
+    <span class="curtain__loader" id="curtainLoader"></span>
   </div>
 
-  <nav class="dock" id="dock" aria-label="Navegação principal">
-    <a class="dock-brand" href="index.html">SEU NOME <i>— consultoria</i></a>
-    <div class="dock-links">
-      <a class="active" href="index.html">Início</a>
+  <!-- Cursor personalizado -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- Navegação flutuante -->
+  <header class="navbar" id="navbar">
+    <a class="navbar__brand" href="index.html" aria-label="Seu Nome — Consultoria Estratégica">SEU&nbsp;<em>NOME</em></a>
+    <nav class="navbar__links" aria-label="Navegação principal">
+      <a href="index.html" aria-current="page">Início</a>
       <a href="sobre.html">Sobre</a>
       <a href="servicos.html">Serviços</a>
       <a href="cases.html">Cases</a>
+    </nav>
+    <div class="navbar__actions">
+      <button class="btn btn--solid btn--sm js-open-drawer" type="button">Agendar conversa</button>
+      <button class="navbar__burger" id="navBurger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navDrawer">
+        <span></span><span></span>
+      </button>
     </div>
-    <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
-    <button class="dock-burger" id="dockBurger" type="button" aria-expanded="false" aria-label="Abrir menu">
-      <span></span><span></span>
-    </button>
-    <div class="dock-menu" id="dockMenu">
-      <a class="active" href="index.html">Início</a>
+  </header>
+
+  <!-- Gaveta de menu mobile -->
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <nav aria-label="Navegação mobile">
+      <a href="index.html" aria-current="page">Início</a>
       <a href="sobre.html">Sobre</a>
       <a href="servicos.html">Serviços</a>
       <a href="cases.html">Cases</a>
-      <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
-    </div>
-  </nav>
+      <button class="btn btn--solid js-open-drawer" type="button">Agendar conversa</button>
+    </nav>
+  </div>
 
-  <main>
-    <header class="hero" id="inicio">
-      <div class="hero-media" aria-hidden="true">
-        <video id="heroVideo" autoplay muted loop playsinline poster="img/foto.jpg" src="video/hero.mp4"></video>
-        <div class="hero-overlay"></div>
-      </div>
-      <div class="container hero-content">
-        <p class="tag hero-tagline">Consultoria estratégica</p>
-        <h1 class="display">
-          <span class="line"><span>Decisões melhores.</span></span>
-          <span class="line"><span><em>Resultados</em> mensuráveis.</span></span>
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Apresentação">
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline poster="img/foto.jpg">
+        <source src="video/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__mask" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <p class="label label--light" data-reveal>CONSULTORIA ESTRATÉGICA</p>
+        <h1 class="hero__title" data-reveal data-reveal-delay="80">
+          Decisões melhores.<br />
+          <em>Resultados</em> mensuráveis.
         </h1>
-        <p class="hero-sub">
-          Clareza para decidir, método para executar. Consultoria para empresas
-          que querem sair do improviso e conduzir o negócio com precisão.
+        <p class="hero__subtitle" data-reveal data-reveal-delay="160">
+          Aconselhamento executivo para líderes que precisam transformar
+          ambição em plano — e plano em resultado.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#numeros">Conhecer o trabalho <span class="arrow">→</span></a>
-          <button class="btn btn-ghost-light" type="button" data-drawer>Agendar conversa <span class="arrow">→</span></button>
+        <div class="hero__actions" data-reveal data-reveal-delay="240">
+          <button class="btn btn--solid js-open-drawer" type="button">Agendar conversa</button>
+          <a class="btn btn--glass" href="cases.html">Ver cases de sucesso</a>
         </div>
       </div>
-      <div class="scroll-hint" aria-hidden="true"><span class="sh-line"></span><span class="sh-text">role para explorar</span></div>
-      <button class="video-toggle" id="videoToggle" aria-label="Pausar vídeo de fundo" aria-pressed="true">❚❚</button>
-    </header>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Estratégia</span><span>Execução</span><span>Resultados</span><span>Diagnóstico</span><span>Indicadores</span><span>Liderança</span>
-        <span>Estratégia</span><span>Execução</span><span>Resultados</span><span>Diagnóstico</span><span>Indicadores</span><span>Liderança</span>
+      <button class="hero__video-toggle" id="videoToggle" type="button" aria-label="Pausar vídeo" aria-pressed="false">
+        <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
+        <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11a1 1 0 0 0 1.53.85l8.5-5.5a1 1 0 0 0 0-1.7l-8.5-5.5A1 1 0 0 0 4 2.5Z"/></svg>
+      </button>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Pilares de atuação">
+      <div class="marquee__track">
+        <ul class="marquee__list">
+          <li>Estratégia</li><li>Execução</li><li>Resultados</li><li>Diagnóstico</li><li>Indicadores</li><li>Liderança</li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li>Estratégia</li><li>Execução</li><li>Resultados</li><li>Diagnóstico</li><li>Indicadores</li><li>Liderança</li>
+        </ul>
       </div>
     </div>
 
-    <section class="section" id="numeros">
+    <!-- SECÇÃO 01 — INDICADORES -->
+    <section class="section section--light" id="impacto">
       <div class="container">
-        <div class="sec-head reveal">
-          <span class="sec-num">01</span>
-          <p class="tag">Números</p>
+        <div class="section__head" data-reveal>
+          <p class="label">01 / INDICADORES</p>
+          <h2 class="section__title">Impacto que se mede, <em>não</em> se promete.</h2>
         </div>
-        <h2 class="reveal" style="max-width:22ch;margin-bottom:clamp(28px,4vw,44px)">A trajetória em <em>números</em></h2>
+
         <div class="bento">
-          <article class="bento-card b-dark span5 reveal" data-spot>
-            <p class="tag">Trajetória</p>
-            <p class="b-num"><span data-count="15">0</span>+</p>
-            <p class="b-label">anos de experiência em gestão, estratégia e transformação de negócios</p>
+          <article class="bento__card bento__card--dark span-5" data-reveal>
+            <p class="label label--muted">TRAJETÓRIA</p>
+            <p class="bento__metric"><span class="count" data-count="18">0</span></p>
+            <p class="bento__caption">anos orientando conselhos e comitês executivos em decisões de alto impacto.</p>
           </article>
-          <article class="bento-card b-white span7 reveal" style="--d:0.08s" data-spot>
-            <p class="tag">Entregas</p>
-            <p class="b-num"><span data-count="120">0</span></p>
-            <p class="b-label">projetos entregues com escopo, prazo e resultado definidos</p>
-            <svg class="b-chart" viewBox="0 0 220 90" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.22" />
-                  <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M4 78 L44 64 L84 66 L124 44 L164 30 L216 10 L216 90 L4 90 Z" fill="url(#chartFill)" />
-              <path d="M4 78 L44 64 L84 66 L124 44 L164 30 L216 10" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="216" cy="10" r="4" fill="#10B981" />
-            </svg>
-          </article>
-          <article class="bento-card b-petrol span7 reveal" data-spot>
-            <p class="tag">Clientes</p>
-            <p class="b-num"><span data-count="40">0</span></p>
-            <p class="b-label">empresas atendidas em oito setores diferentes</p>
-            <svg class="b-icon" viewBox="0 0 96 64" fill="none" aria-hidden="true">
-              <rect x="4" y="24" width="16" height="36" rx="3" stroke="#F4F3EE" stroke-width="2.5" />
-              <rect x="28" y="12" width="16" height="48" rx="3" stroke="#F4F3EE" stroke-width="2.5" />
-              <rect x="52" y="32" width="16" height="28" rx="3" stroke="#10B981" stroke-width="2.5" />
-              <path d="M8 16 L36 4 L64 22" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
-          </article>
-          <article class="bento-card b-stone span5 reveal" style="--d:0.08s" data-spot>
-            <p class="tag">Recorrência</p>
-            <p class="b-num"><span data-count="98">0</span>%</p>
-            <p class="b-label">dos clientes voltam para um novo projeto ou indicam a outro</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="servicos" style="padding-top:0">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="sec-num">02</span>
-          <p class="tag">Frentes de trabalho</p>
-        </div>
-        <h2 class="reveal" style="max-width:22ch;margin-bottom:0">Onde eu gero <em>mais valor</em></h2>
-        <div class="split reveal">
-          <div class="split-list" id="splitList" role="tablist" aria-label="Serviços">
-            <button class="split-item active" type="button" data-service="0">
-              <span><span class="s-num">/01</span>Diagnóstico estratégico</span>
-              <span class="s-arrow">→</span>
-            </button>
-            <button class="split-item" type="button" data-service="1">
-              <span><span class="s-num">/02</span>Planejamento e execução</span>
-              <span class="s-arrow">→</span>
-            </button>
-            <button class="split-item" type="button" data-service="2">
-              <span><span class="s-num">/03</span>Eficiência operacional</span>
-              <span class="s-arrow">→</span>
-            </button>
-          </div>
-          <div class="stage" id="stage">
-            <div class="stage-content" id="stageContent">
-              <svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="27" cy="27" r="18" stroke="currentColor" stroke-width="2.5" />
-                <path d="M41 41 L56 56" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M20 27 L26 33 L36 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <article class="bento__card bento__card--white span-7" data-reveal data-reveal-delay="80">
+            <div class="bento__top">
+              <div>
+                <p class="label label--muted">PORTFÓLIO</p>
+                <p class="bento__metric"><span class="count" data-count="120">0</span>+</p>
+              </div>
+              <svg class="bento__chart" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M4 80 C 40 76, 55 66, 80 58 S 130 40, 155 28 S 200 12, 216 8 L 216 90 L 4 90 Z" fill="url(#curveFill)"/>
+                <path d="M4 80 C 40 76, 55 66, 80 58 S 130 40, 155 28 S 200 12, 216 8" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="216" cy="8" r="4" fill="#10B981"/>
               </svg>
-              <h3>Diagnóstico estratégico</h3>
-              <p>Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.</p>
-              <ul class="stage-list">
-                <li>Radiografia completa da operação e das finanças</li>
-                <li>Mapa de gargalos priorizado por impacto</li>
-                <li>Plano de ação com metas e responsáveis</li>
-              </ul>
-              <span class="stage-meta">Formato típico: 3–6 semanas</span>
-              <button class="btn btn-emerald" type="button" data-drawer>Solicitar diagnóstico <span class="arrow">→</span></button>
             </div>
-          </div>
+            <p class="bento__caption">projetos entregues em estratégia, crescimento e eficiência operacional.</p>
+          </article>
+
+          <article class="bento__card bento__card--petrol span-7" data-reveal>
+            <div class="bento__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="18" width="12" height="12" rx="2"/>
+                <rect x="30" y="18" width="12" height="12" rx="2"/>
+                <path d="M18 24h12M24 12v24"/>
+              </svg>
+            </div>
+            <p class="bento__metric"><span class="count" data-count="60">0</span>+</p>
+            <p class="bento__caption">clientes atendidos entre indústria, serviços, varejo e tecnologia.</p>
+          </article>
+
+          <article class="bento__card bento__card--stone span-5" data-reveal data-reveal-delay="80">
+            <p class="label label--muted">RETENÇÃO</p>
+            <p class="bento__metric bento__metric--giant"><span class="count" data-count="98">0</span>%</p>
+            <p class="bento__caption">de retenção e recorrência — clientes que voltam para o próximo ciclo de crescimento.</p>
+          </article>
         </div>
-        <a class="link-more reveal" href="servicos.html">Ver todos os 5 serviços <span class="arrow">→</span></a>
       </div>
     </section>
 
-    <section class="section section-paper" id="metodo">
+    <!-- SECÇÃO 02 — FRENTES DE TRABALHO -->
+    <section class="section section--light section--tight" id="frentes">
       <div class="container">
-        <div class="method-grid">
-          <div class="method-left reveal">
-            <div class="sec-head">
-              <span class="sec-num">03</span>
-              <p class="tag">Método</p>
-            </div>
-            <h2 style="max-width:16ch">Do primeiro contato ao <em>resultado</em></h2>
-            <div class="photo-card">
-              <img src="img/foto.jpg" alt="Seu Nome, consultor estratégico" onerror="this.parentElement.classList.add('no-photo')" />
-              <div class="photo-ph" aria-hidden="true">SN</div>
-              <div class="badge"><span class="dot"></span>Disponível para novos projetos</div>
+        <div class="section__head" data-reveal>
+          <p class="label">02 / FRENTES DE TRABALHO</p>
+          <h2 class="section__title">Três frentes, um mesmo compromisso: <em>execução</em>.</h2>
+        </div>
+
+        <div class="split" data-reveal>
+          <div class="split__list" role="tablist" aria-label="Frentes de atuação">
+            <button class="split__item is-active" role="tab" aria-selected="true" id="tab-0" aria-controls="serviceStage" data-service="0">
+              <span class="split__index">/01</span>
+              <span class="split__name">Diagnóstico estratégico</span>
+              <span class="split__dot" aria-hidden="true"></span>
+            </button>
+            <button class="split__item" role="tab" aria-selected="false" id="tab-1" aria-controls="serviceStage" data-service="1">
+              <span class="split__index">/02</span>
+              <span class="split__name">Planejamento e execução</span>
+              <span class="split__dot" aria-hidden="true"></span>
+            </button>
+            <button class="split__item" role="tab" aria-selected="false" id="tab-2" aria-controls="serviceStage" data-service="2">
+              <span class="split__index">/03</span>
+              <span class="split__name">Eficiência operacional</span>
+              <span class="split__dot" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="split__stage" id="serviceStage" role="tabpanel" aria-live="polite">
+            <div class="split__stage-inner" id="serviceStageInner">
+              <div class="split__stage-icon" id="stageIcon" aria-hidden="true"></div>
+              <h3 class="split__stage-title" id="stageTitle"></h3>
+              <p class="split__stage-desc" id="stageDesc"></p>
+              <ul class="split__stage-list" id="stageList"></ul>
+              <div class="split__stage-foot">
+                <span class="label label--muted" id="stageDuration"></span>
+                <button class="btn btn--emerald js-open-drawer" type="button">Solicitar diagnóstico →</button>
+              </div>
             </div>
           </div>
-          <div class="method-right reveal" style="--d:0.1s">
-            <div class="m-rail" aria-hidden="true"><span id="mFill"></span></div>
-            <ol class="m-steps">
-              <li class="m-step">
-                <span class="m-num">/ ETAPA 01</span>
-                <h3>Escuta e diagnóstico</h3>
-                <p>Entendo o contexto, os números e as pessoas por trás do problema — antes de qualquer recomendação.</p>
-              </li>
-              <li class="m-step">
-                <span class="m-num">/ ETAPA 02</span>
-                <h3>Hipóteses e plano</h3>
-                <p>Traduzo o diagnóstico em um plano com prioridades, prazos e responsáveis definidos com você.</p>
-              </li>
-              <li class="m-step">
-                <span class="m-num">/ ETAPA 03</span>
-                <h3>Execução lado a lado</h3>
-                <p>Acompanho de perto: reuniões de ritmo, indicadores no painel e ajustes de rota quando necessário.</p>
-              </li>
-              <li class="m-step">
-                <span class="m-num">/ ETAPA 04</span>
-                <h3>Resultado e autonomia</h3>
-                <p>Consolido o resultado e deixo o time preparado para sustentá-lo — sem depender de mim.</p>
-              </li>
-            </ol>
-          </div>
+        </div>
+
+        <div class="section__more" data-reveal>
+          <a class="link-arrow" href="servicos.html">Explorar todas as frentes de atuação →</a>
         </div>
       </div>
     </section>
 
-    <section class="cases-block" id="cases">
-      <div class="cases-inner">
-        <div class="sec-head reveal">
-          <span class="sec-num">04</span>
-          <p class="tag">Cases</p>
+    <!-- SECÇÃO 03 — MÉTODO -->
+    <section class="section section--light" id="metodo">
+      <div class="container method">
+        <div class="method__left">
+          <div class="method__sticky">
+            <p class="label" data-reveal>03 / MÉTODO</p>
+            <h2 class="section__title" data-reveal>Do primeiro contato ao <em>resultado</em>.</h2>
+            <figure class="method__photo" data-reveal>
+              <img src="img/foto.jpg" alt="Retrato editorial do consultor" width="800" height="1000" loading="lazy" />
+              <figcaption class="method__badge">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                Agenda aberta para novos projetos
+              </figcaption>
+            </figure>
+          </div>
         </div>
-        <h2 class="reveal" style="max-width:20ch">Resultados que falam <em>por si</em></h2>
-        <div class="cases-grid">
-          <article class="case-card reveal" data-spot>
-            <span class="case-selo">+32%</span>
-            <h3>Receita em 12 meses</h3>
-            <p class="c-sub">Indústria de médio porte · Comercial e pricing</p>
-            <svg class="case-svg" viewBox="0 0 320 88" fill="none" aria-hidden="true">
-              <path d="M6 74 L54 66 L102 68 L150 52 L198 40 L246 26 L314 8" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="314" cy="8" r="4" fill="#10B981" />
-            </svg>
-            <p><strong>Desafio:</strong> margem comprimida e pipeline imprevisível em um mercado em consolidação.</p>
-            <p><strong>Alavancas:</strong> reprecificação da carteira, nova rotina comercial e foco nas contas de maior potencial.</p>
-            <p><strong>Resultado:</strong> crescimento sustentado de receita em 12 meses, com margem preservada.</p>
+
+        <div class="method__right" id="methodSteps">
+          <div class="method__line" aria-hidden="true"><span class="method__progress" id="methodProgress"></span></div>
+
+          <article class="method__step" data-reveal>
+            <span class="method__num">01</span>
+            <h3>Escuta e diagnóstico</h3>
+            <p>Imersão no negócio, conversas com liderança e leitura fria dos números. Nada de palpite: evidência.</p>
           </article>
-          <article class="case-card reveal" style="--d:0.1s" data-spot>
-            <span class="case-selo">-18%</span>
-            <h3>Custos operacionais</h3>
-            <p class="c-sub">Setor de serviços · Operações e compras</p>
-            <svg class="case-svg" viewBox="0 0 320 88" fill="none" aria-hidden="true">
-              <rect x="10" y="14" width="34" height="66" rx="4" fill="#10B981" opacity="0.9" />
-              <rect x="62" y="26" width="34" height="54" rx="4" fill="#10B981" opacity="0.72" />
-              <rect x="114" y="38" width="34" height="42" rx="4" fill="#10B981" opacity="0.55" />
-              <rect x="166" y="48" width="34" height="32" rx="4" fill="#10B981" opacity="0.4" />
-              <rect x="218" y="58" width="34" height="22" rx="4" fill="#10B981" opacity="0.28" />
-              <rect x="270" y="66" width="34" height="14" rx="4" fill="#10B981" opacity="0.18" />
-            </svg>
-            <p><strong>Desafio:</strong> custos crescentes sem visibilidade de onde a margem escapava.</p>
-            <p><strong>Alavancas:</strong> revisão de contratos, simplificação de processos e indicadores de custo por área.</p>
-            <p><strong>Resultado:</strong> economia recorrente a partir do quarto mês de trabalho.</p>
+          <article class="method__step" data-reveal>
+            <span class="method__num">02</span>
+            <h3>Hipóteses e plano</h3>
+            <p>Prioridades hierarquizadas, metas claras e um plano que cabe na rotina real da sua operação.</p>
+          </article>
+          <article class="method__step" data-reveal>
+            <span class="method__num">03</span>
+            <h3>Execução lado a lado</h3>
+            <p>Presença semanal com o time, decisões destravadas e indicadores acompanhados em ritmo de gestão.</p>
+          </article>
+          <article class="method__step" data-reveal>
+            <span class="method__num">04</span>
+            <h3>Resultado e autonomia</h3>
+            <p>Resultados registrados, método internalizado e o time conduzindo o próximo ciclo sem dependência.</p>
           </article>
         </div>
-        <figure class="quote-glass reveal">
+      </div>
+    </section>
+
+    <!-- SECÇÃO 04 — CASES -->
+    <section class="cases-block" id="cases" aria-label="Cases e prova social">
+      <div class="cases-block__inner">
+        <div class="section__head section__head--dark" data-reveal>
+          <p class="label label--emerald">04 / CASES</p>
+          <h2 class="section__title section__title--light">Resultados falam mais alto <em>que</em> promessas.</h2>
+        </div>
+
+        <div class="cases">
+          <article class="case-card" data-reveal data-spotlight>
+            <span class="case-card__badge">+32%</span>
+            <h3 class="case-card__title">Crescimento de receita em 12 meses</h3>
+            <svg class="case-card__chart" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+              <path d="M6 88 C 50 84, 70 74, 100 66 S 160 48, 195 36 S 260 16, 294 10" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="294" cy="10" r="4" fill="#10B981"/>
+            </svg>
+            <dl class="case-card__facts">
+              <div><dt>Contexto</dt><dd>Indústria de médio porte com receita estagnada há três anos.</dd></div>
+              <div><dt>Intervenção</dt><dd>Reposicionamento comercial e nova rotina de gestão de pipeline.</dd></div>
+              <div><dt>Impacto</dt><dd>Receita 32% maior em 12 meses, com margem preservada.</dd></div>
+            </dl>
+          </article>
+
+          <article class="case-card" data-reveal data-reveal-delay="80" data-spotlight>
+            <span class="case-card__badge">-18%</span>
+            <h3 class="case-card__title">Redução de custos operacionais</h3>
+            <svg class="case-card__chart" viewBox="0 0 300 100" fill="none" aria-hidden="true">
+              <rect x="20"  y="14" width="34" height="72" rx="4" fill="rgba(255,255,255,0.18)"/>
+              <rect x="88"  y="28" width="34" height="58" rx="4" fill="rgba(255,255,255,0.28)"/>
+              <rect x="156" y="44" width="34" height="42" rx="4" fill="rgba(255,255,255,0.4)"/>
+              <rect x="224" y="58" width="34" height="28" rx="4" fill="#10B981"/>
+            </svg>
+            <dl class="case-card__facts">
+              <div><dt>Contexto</dt><dd>Operação de serviços com custo crescente e margem em queda.</dd></div>
+              <div><dt>Intervenção</dt><dd>Redesenho de processos e consolidação de fornecedores.</dd></div>
+              <div><dt>Impacto</dt><dd>Custos 18% menores em dois trimestres, sem corte de capacidade.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <figure class="testimonial" data-reveal>
+          <span class="testimonial__quote-mark" aria-hidden="true">“</span>
           <blockquote>
-            Depois do diagnóstico, paramos de reagir e voltamos a conduzir o negócio.
-            A clareza do plano fez tanta diferença quanto os resultados.
+            Em seis meses saímos de um plano genérico para uma estratégia que o time
+            inteiro entende e executa. Os resultados apareceram já no trimestre seguinte.
           </blockquote>
-          <figcaption>Nome do cliente — Cargo, Empresa</figcaption>
+          <figcaption>Maria Fernanda S. — CEO, indústria de bens de capital</figcaption>
         </figure>
       </div>
     </section>
+
   </main>
 
+  <!-- RODAPÉ -->
   <footer class="footer">
-    <div class="container">
-      <p class="tag reveal">Próximo passo</p>
-      <h2 class="footer-h reveal">Vamos conversar sobre o <em>seu desafio?</em></h2>
-      <div class="footer-actions reveal">
-        <button class="btn btn-emerald" type="button" data-drawer>Agendar uma conversa <span class="arrow">→</span></button>
-        <a class="btn btn-ghost-light" href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp <span class="arrow">→</span></a>
-        <a class="btn btn-ghost-light" href="mailto:seuemail@exemplo.com">E-mail</a>
+    <div class="container footer__top">
+      <h2 class="footer__cta" data-reveal>Vamos conversar sobre o seu <em>próximo</em> passo?</h2>
+      <div class="footer__actions" data-reveal>
+        <button class="btn btn--emerald js-open-drawer" type="button">Abrir agenda →</button>
+        <a class="btn btn--glass" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20consultoria%20estrat%C3%A9gica." target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <div class="footer-meta">
-        <span>© <span id="year"></span> Seu Nome</span>
+    </div>
+
+    <div class="container footer__nav" data-reveal>
+      <nav aria-label="Navegação do rodapé">
+        <a href="index.html">Início</a>
         <a href="sobre.html">Sobre</a>
         <a href="servicos.html">Serviços</a>
         <a href="cases.html">Cases</a>
-        <a href="https://linkedin.com/in/seuusuario" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <p class="footer-word" aria-hidden="true">SEU NOME</p>
+      </nav>
+      <p class="footer__note">Consultoria estratégica executiva · Atuação nacional e internacional</p>
     </div>
+
+    <p class="footer__brand" aria-hidden="true">SEU&nbsp;NOME</p>
   </footer>
 
-  <div class="drawer-overlay" id="drawerOverlay"></div>
-  <aside class="drawer" id="drawer" data-lenis-prevent aria-hidden="true">
-    <button class="drawer-close" id="drawerClose" aria-label="Fechar">×</button>
-    <p class="tag">Agendar conversa</p>
-    <h3 class="drawer-title">Fale comigo <em>agora</em></h3>
-    <form id="drawerForm">
-      <label>Seu nome
-        <input type="text" name="nome" required placeholder="Seu nome" />
+  <!-- GAVETA LATERAL DE AGENDAMENTO -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="drawer" id="quickDrawer" aria-hidden="true" aria-label="Agendar conversa">
+    <div class="drawer__head">
+      <p class="label">AGENDAR CONVERSA</p>
+      <button class="drawer__close" id="drawerClose" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+    <p class="drawer__lead">Conte em duas linhas o seu momento. Resposta em até um dia útil.</p>
+    <form class="drawer__form" id="drawerForm" novalidate>
+      <label>
+        <span class="drawer__field-label">Nome</span>
+        <input type="text" name="nome" required autocomplete="name" placeholder="Seu nome completo" />
       </label>
-      <label>Seu e-mail
-        <input type="email" name="email" required placeholder="voce@empresa.com" />
+      <label>
+        <span class="drawer__field-label">E-mail corporativo</span>
+        <input type="email" name="email" required autocomplete="email" placeholder="voce@empresa.com" />
       </label>
-      <label>Seu desafio
-        <textarea name="msg" rows="3" placeholder="Em poucas linhas, o que você quer resolver..."></textarea>
+      <label>
+        <span class="drawer__field-label">Desafio principal</span>
+        <textarea name="desafio" rows="4" required placeholder="Ex.: crescer receita sem comprometer margem"></textarea>
       </label>
-      <button class="btn btn-emerald" type="submit">Enviar via WhatsApp <span class="arrow">→</span></button>
+      <button class="btn btn--emerald btn--full" type="submit">Enviar via WhatsApp →</button>
     </form>
-    <p class="drawer-alt">Ou direto: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:seuemail@exemplo.com">E-mail</a></p>
-    <p class="drawer-note">Respondo em até um dia útil.</p>
   </aside>
 
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-  <script src="js/script.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
