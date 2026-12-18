@@ -99,6 +99,12 @@ document.addEventListener('DOMContentLoaded', () => {
         dockBurger.setAttribute('aria-expanded', 'false');
       });
     });
+    document.addEventListener('click', (e) => {
+      if (dock.classList.contains('open') && !dock.contains(e.target)) {
+        dock.classList.remove('open');
+        dockBurger.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
   const menuBtn = document.getElementById('menuBtn');
@@ -562,14 +568,11 @@ document.addEventListener('DOMContentLoaded', () => {
   searchTrigger.setAttribute('aria-label', 'Pesquisar no site (Ctrl+K)');
   searchTrigger.innerHTML = '<span class="s-icon" aria-hidden="true">⌕</span><span class="s-label">Pesquisar</span><kbd>/</kbd>';
   searchTrigger.addEventListener('click', openSearch);
-  const dockLinks = document.querySelector('.dock-links');
-  const legacyNav = document.getElementById('navLinks');
-  if (dockLinks) {
-    dockLinks.prepend(searchTrigger);
-  } else if (legacyNav) {
-    const li = document.createElement('li');
-    li.append(searchTrigger);
-    legacyNav.prepend(li);
+  const dockBurgerEl = document.getElementById('dockBurger');
+  if (dock && dockBurgerEl) {
+    dock.insertBefore(searchTrigger, dockBurgerEl);
+  } else {
+    document.body.prepend(searchTrigger);
   }
 
   document.addEventListener('keydown', (e) => {

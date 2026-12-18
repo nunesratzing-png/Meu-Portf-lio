@@ -217,7 +217,7 @@ button { font-family: var(--sans); }
 .brand-mark { display: inline-block; font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; line-height: 1; color: var(--text-light); }
 .brand-mark .dot { display: inline-block; width: 5px; height: 5px; margin-left: 3px; background: var(--emerald); border-radius: 50%; vertical-align: baseline; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
 .dock-brand:hover .brand-mark .dot, .dock-brand:focus-visible .brand-mark .dot { transform: scale(1.5); box-shadow: 0 0 12px rgba(16, 185, 129, 0.8); }
-.dock-links { display: flex; align-items: center; gap: 4px; }
+.dock-links { display: none; }
 .dock-links a {
   font-family: var(--mono);
   font-size: 11px;
@@ -245,45 +245,44 @@ button { font-family: var(--sans); }
   white-space: nowrap;
 }
 .dock-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.dock-burger { display: none; background: none; border: 0; cursor: pointer; flex-direction: column; gap: 5px; padding: 12px 10px; }
+.dock-burger { display: flex; background: none; border: 0; cursor: pointer; flex-direction: column; gap: 5px; padding: 12px 10px; }
+.dock > .dock-cta { display: none; }
 .dock-burger span { width: 20px; height: 2px; background: var(--text-light); border-radius: 2px; display: block; transition: transform 0.3s, opacity 0.3s; }
 .dock.open .dock-burger span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
 .dock.open .dock-burger span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
 .dock-menu { display: none; }
 
-@media (max-width: 1140px) {
-  .dock { padding: 6px 6px 6px 20px; }
-  .dock-links, .dock > .dock-cta { display: none; }
-  .dock-burger { display: flex; }
-  .dock-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 12px);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    background: rgba(15, 15, 18, 0.94);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 22px;
-    padding: 12px;
-  }
-  .dock.open .dock-menu { display: flex; }
-  .dock-menu a {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted-light);
-    text-decoration: none;
-    padding: 13px 16px;
-    border-radius: 14px;
-  }
-  .dock-menu a:hover, .dock-menu a.active { color: var(--text-light); background: rgba(255, 255, 255, 0.08); }
-  .dock-menu .dock-cta { margin-top: 6px; padding: 14px; text-align: center; }
+.dock-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  left: auto;
+  min-width: 250px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  background: rgba(15, 15, 18, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(9, 9, 11, 0.4);
 }
+.dock.open .dock-menu { display: flex; }
+.dock-menu a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+  text-decoration: none;
+  padding: 13px 16px;
+  border-radius: 14px;
+}
+.dock-menu a:hover, .dock-menu a.active { color: var(--text-light); background: rgba(255, 255, 255, 0.08); }
+.dock-menu .dock-cta { margin-top: 6px; padding: 14px; text-align: center; }
 
 /* ===== Hero cinematográfico ===== */
 .hero {
