@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Diagnóstico fiscal e contabilístico',
       desc: 'Leitura profunda da situação fiscal e contabilística da empresa — obrigações, riscos, provisões e oportunidades legítimas de economia — com um plano claro de onde atacar primeiro.',
       items: ['Radiografia completa das obrigações fiscais e da contabilidade', 'Mapa de riscos e oportunidades priorizado por impacto', 'Plano de regularização e optimização com prazos'],
-      meta: 'Formato típico: 3–6 semanas',
+      meta: 'Formato típico: até 1 semana',
       cta: 'Solicitar diagnóstico'
     },
     {
@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
   const SEARCH_INDEX = [
     { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
-    { t: 'Diagnóstico fiscal e contabilístico', d: 'Radiografia fiscal e contabilística, mapa de riscos e plano de regularização', u: 'servicos.html', k: 'diagnóstico fiscal contabilístico análise riscos plano 3-6 semanas' },
+    { t: 'Diagnóstico fiscal e contabilístico', d: 'Radiografia fiscal e contabilística, mapa de riscos e plano de regularização', u: 'servicos.html', k: 'diagnóstico fiscal contabilístico análise riscos plano até 1 semana' },
     { t: 'Planeamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'servicos.html', k: 'planeamento execução metas indicadores gestão 3-12 meses' },
     { t: 'Eficiência operacional', d: 'Redução de custos e simplificação de processos', u: 'servicos.html', k: 'eficiência custos processos margem 3-9 meses' },
     { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipas com foco em autonomia', u: 'servicos.html', k: 'mentoria liderança executivos equipas encontros mensais' },
