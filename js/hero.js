@@ -56,14 +56,14 @@ window.initHeroCanvas = () => {
   };
 
   const variants = {
-    inicio: { focus: 'orion', mirror: false, offsetX: 0, offsetY: 0, scale: 1, alpha: 1, density: 1, cometRate: 1, drift: 1 },
-    sobre: { focus: 'andromeda', mirror: true, offsetX: 0.04, offsetY: -0.03, scale: 1.08, alpha: 0.95, density: 0.95, cometRate: 1.1, drift: 0.9 },
-    servicos: { focus: 'cassiopeia', mirror: false, offsetX: -0.05, offsetY: 0.04, scale: 0.92, alpha: 1.05, density: 1.1, cometRate: 0.9, drift: 1.15 },
-    cases: { focus: 'lyra', mirror: true, offsetX: -0.03, offsetY: 0.05, scale: 1.15, alpha: 0.9, density: 0.9, cometRate: 1.2, drift: 0.85 },
-    insights: { focus: 'pleiades', mirror: false, offsetX: 0.06, offsetY: -0.02, scale: 0.85, alpha: 1.1, density: 1.25, cometRate: 0.85, drift: 1.1 },
-    cursos: { focus: 'triangulum', mirror: true, offsetX: 0.02, offsetY: 0.06, scale: 1, alpha: 1, density: 1, cometRate: 1, drift: 1 },
-    podcast: { focus: 'sagitta', mirror: false, offsetX: -0.04, offsetY: -0.04, scale: 1.05, alpha: 1.05, density: 1.15, cometRate: 0.7, drift: 1.2 },
-    contato: { focus: 'orion', mirror: true, offsetX: 0.03, offsetY: 0.02, scale: 0.95, alpha: 0.9, density: 0.85, cometRate: 1.35, drift: 0.8 },
+    inicio: { focus: 'orion', mirror: false, offsetX: 0, offsetY: 0, scale: 1, alpha: 1, density: 1, cometRate: 1, drift: 1, tilt: 0 },
+    sobre: { focus: 'andromeda', mirror: true, offsetX: 0.04, offsetY: -0.05, scale: 1.1, alpha: 1, density: 0.9, cometRate: 1.2, drift: 0.8, tilt: 0.22 },
+    servicos: { focus: 'cassiopeia', mirror: false, offsetX: -0.05, offsetY: 0.06, scale: 0.95, alpha: 1, density: 1.15, cometRate: 0.9, drift: 1.2, tilt: -0.18 },
+    cases: { focus: 'lyra', mirror: true, offsetX: 0.18, offsetY: 0.08, scale: 1.25, alpha: 1.1, density: 0.75, cometRate: 1.5, drift: 0.65, tilt: 0.35 },
+    insights: { focus: 'pleiades', mirror: false, offsetX: 0.06, offsetY: -0.04, scale: 0.8, alpha: 1.1, density: 1.4, cometRate: 0.8, drift: 1.25, tilt: -0.28 },
+    cursos: { focus: 'triangulum', mirror: true, offsetX: 0.02, offsetY: 0.08, scale: 1, alpha: 1, density: 1, cometRate: 1, drift: 1, tilt: 0.16 },
+    podcast: { focus: 'sagitta', mirror: false, offsetX: -0.04, offsetY: -0.06, scale: 1.1, alpha: 1.05, density: 1.25, cometRate: 0.55, drift: 1.4, tilt: -0.24 },
+    contato: { focus: 'orion', mirror: true, offsetX: 0.03, offsetY: 0.03, scale: 0.9, alpha: 0.85, density: 0.7, cometRate: 1.6, drift: 0.6, tilt: 0.1 },
   };
 
   const constellations = [
@@ -81,15 +81,17 @@ window.initHeroCanvas = () => {
     y: 0,
   }));
 
-  const variant = variants[canvas.dataset.heroVariant] || variants.inicio;
+  const variantName = canvas.dataset.heroVariant || 'inicio';
+  const variant = variants[variantName] || variants.inicio;
   for (const c of constellations) {
     const focused = c.pattern === variant.focus;
     c.homeX = (variant.mirror ? 1 - c.homeX : c.homeX) + variant.offsetX;
     c.homeY += variant.offsetY;
     c.homeX = Math.max(0.08, Math.min(0.92, c.homeX));
     c.homeY = Math.max(0.08, Math.min(0.85, c.homeY));
-    c.scale = Math.min(0.46, c.scale * variant.scale * (focused ? 1.18 : 0.92));
-    c.alpha = Math.min(0.95, c.alpha * variant.alpha * (focused ? 1.6 : 0.78));
+    c.scale = Math.min(0.5, c.scale * variant.scale * (focused ? 1.35 : 0.72));
+    c.alpha = Math.min(0.95, c.alpha * variant.alpha * (focused ? 1.9 : 0.45));
+    c.rotation += variant.tilt;
     c.vx *= variant.drift;
     c.vy *= variant.drift;
   }
@@ -127,7 +129,7 @@ window.initHeroCanvas = () => {
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     seed();
-    if (!running) draw(0);
+    draw(0);
   };
 
   const spawnMeteor = (t) => {
@@ -143,6 +145,106 @@ window.initHeroCanvas = () => {
       big,
     });
     nextMeteorAt = t + (2600 + Math.random() * 3800) * variant.cometRate;
+  };
+
+  const drawEarth = (t) => {
+    const mobile = W < 700;
+    const radius = Math.min(W, H) * (mobile ? 0.85 : 0.62);
+    const top = H * (mobile ? 0.78 : 0.70);
+    const cx = mobile ? W * 0.5 : W * 0.82;
+    const cy = top + radius;
+
+    const halo = ctx.createRadialGradient(cx, top, 0, cx, top, radius * 1.4);
+    halo.addColorStop(0, `rgba(${EMERALD}, 0.16)`);
+    halo.addColorStop(0.5, `rgba(${PETROL}, 0.10)`);
+    halo.addColorStop(1, 'rgba(9, 9, 11, 0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.clip();
+
+    const ocean = ctx.createRadialGradient(cx - radius * 0.3, top + radius * 0.1, radius * 0.1, cx, cy, radius * 1.2);
+    ocean.addColorStop(0, '#10B981');
+    ocean.addColorStop(0.45, '#0F3D3E');
+    ocean.addColorStop(1, '#09090B');
+    ctx.fillStyle = ocean;
+    ctx.fillRect(0, 0, W, H);
+
+    const drift = Math.sin(t / 18000) * 0.04;
+    const continents = [
+      { x: -0.38, y: -0.62, rx: 0.22, ry: 0.10, rot: -0.4 },
+      { x: -0.20, y: -0.55, rx: 0.14, ry: 0.08, rot: 0.3 },
+      { x: 0.18, y: -0.60, rx: 0.26, ry: 0.12, rot: 0.2 },
+      { x: 0.42, y: -0.52, rx: 0.18, ry: 0.09, rot: -0.3 },
+      { x: 0.02, y: -0.45, rx: 0.16, ry: 0.08, rot: 0.1 },
+    ];
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.38)';
+    for (const c of continents) {
+      ctx.beginPath();
+      ctx.ellipse(cx + (c.x + drift) * radius, cy + c.y * radius, c.rx * radius, c.ry * radius, c.rot, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = `rgba(${STAR}, 0.08)`;
+    ctx.lineWidth = 1;
+    for (let i = 1; i <= 3; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * (i / 4), radius, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = `rgba(${EMERALD}, 0.12)`;
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(${EMERALD}, 0.65)`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const theta = -Math.PI / 2 + Math.sin(t / 7000) * 0.38;
+    const px = cx + Math.cos(theta) * radius;
+    const py = cy + Math.sin(theta) * radius;
+    const personH = Math.max(20, radius * 0.07);
+    const walk = Math.sin(t / 160);
+
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(theta + Math.PI / 2);
+    ctx.strokeStyle = '#09090B';
+    ctx.fillStyle = '#09090B';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1.5, personH * 0.06);
+
+    ctx.beginPath();
+    ctx.moveTo(0, -personH * 0.35);
+    ctx.lineTo(walk * personH * 0.18, 0);
+    ctx.moveTo(0, -personH * 0.35);
+    ctx.lineTo(-walk * personH * 0.18, 0);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, -personH * 0.35);
+    ctx.lineTo(0, -personH * 0.72);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, -personH * 0.65);
+    ctx.lineTo(walk * personH * 0.16, -personH * 0.42);
+    ctx.moveTo(0, -personH * 0.65);
+    ctx.lineTo(-walk * personH * 0.16, -personH * 0.42);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(0, -personH * 0.86, personH * 0.11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   };
 
   const draw = (t) => {
@@ -204,11 +306,16 @@ window.initHeroCanvas = () => {
       ctx.fill();
     }
 
+    if (variantName === 'inicio') {
+      drawEarth(t);
+    }
+
     const marginX = Math.min(180, W * 0.22);
     const marginY = Math.min(140, H * 0.22);
     const baseScale = Math.max(90, Math.min(W, H));
 
     for (const c of constellations) {
+      if (variantName === 'inicio') continue;
       c.x += c.vx * step + Math.sin(t / 6000 + c.phase) * 0.03 * step;
       c.y += c.vy * step + Math.cos(t / 6800 + c.phase) * 0.03 * step;
       if (c.x < marginX) {
@@ -418,7 +525,7 @@ window.initHeroCanvas = () => {
       visible = entries[0].isIntersecting;
       if (visible) start();
       else stop();
-    }, { threshold: 0.02 }).observe(media);
+    }, { threshold: 0 }).observe(media);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -442,6 +549,5 @@ window.initHeroCanvas = () => {
   window.addEventListener('resize', resize, { passive: true });
   resize();
   setToggle();
-  if (reduceMotion) draw(0);
-  else start();
+  if (!reduceMotion) start();
 };
