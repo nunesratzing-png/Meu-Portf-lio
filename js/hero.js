@@ -22,7 +22,7 @@ window.initHeroCanvas = () => {
   let running = !reduceMotion;
   let visible = true;
   let lastTime = null;
-  let nextMeteorAt = 2200;
+  let nextMeteorAt = 1200;
 
   const patterns = {
     andromeda: {
@@ -91,7 +91,7 @@ window.initHeroCanvas = () => {
       c.x = c.homeX * W;
       c.y = c.homeY * H;
     }
-    nextMeteorAt = 2200;
+    nextMeteorAt = 1200;
     lastTime = null;
   };
 
@@ -107,15 +107,18 @@ window.initHeroCanvas = () => {
   };
 
   const spawnMeteor = (t) => {
+    const big = Math.random() < 0.28;
+    const speed = big ? 1.25 : 1;
     meteors.push({
-      x: W * (0.25 + Math.random() * 0.65),
-      y: H * (0.05 + Math.random() * 0.25),
-      vx: -(6 + Math.random() * 4),
-      vy: 3 + Math.random() * 2,
-      life: 1000,
-      maxLife: 1000,
+      x: W * (0.2 + Math.random() * 0.7),
+      y: H * (0.04 + Math.random() * 0.28),
+      vx: -(6 + Math.random() * 4) * speed,
+      vy: (3 + Math.random() * 2) * speed,
+      life: big ? 1400 : 1100,
+      maxLife: big ? 1400 : 1100,
+      big,
     });
-    nextMeteorAt = t + 4500 + Math.random() * 5000;
+    nextMeteorAt = t + 2600 + Math.random() * 3800;
   };
 
   const draw = (t) => {
@@ -146,6 +149,15 @@ window.initHeroCanvas = () => {
     aurora2.addColorStop(0, `rgba(${EMERALD}, ${0.04 + pulse * 0.03})`);
     aurora2.addColorStop(1, 'rgba(9, 9, 11, 0)');
     ctx.fillStyle = aurora2;
+    ctx.fillRect(0, 0, W, H);
+
+    const nx = W * (0.5 + 0.16 * Math.sin(t / 13000 + 0.8));
+    const ny = H * (0.45 + 0.12 * Math.cos(t / 10500));
+    const nebula = ctx.createRadialGradient(nx, ny, 0, nx, ny, Math.max(W, H) * 0.9);
+    nebula.addColorStop(0, `rgba(${PETROL}, ${0.10 + pulse * 0.04})`);
+    nebula.addColorStop(0.55, `rgba(${EMERALD}, 0.035)`);
+    nebula.addColorStop(1, 'rgba(9, 9, 11, 0)');
+    ctx.fillStyle = nebula;
     ctx.fillRect(0, 0, W, H);
 
     const ease = 1 - Math.pow(0.92, step);
@@ -203,6 +215,13 @@ window.initHeroCanvas = () => {
         y: cy + (px * sin + py * cos) * scale,
       }));
 
+      const auraRadius = scale * 1.1;
+      const aura = ctx.createRadialGradient(cx, cy, 0, cx, cy, auraRadius);
+      aura.addColorStop(0, `rgba(${EMERALD}, ${0.04 * c.alpha})`);
+      aura.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(cx - auraRadius, cy - auraRadius, auraRadius * 2, auraRadius * 2);
+
       const linePulse = 0.75 + 0.25 * Math.sin(t / 5000 + c.phase);
       ctx.lineWidth = 0.6 + c.alpha * 0.4;
       ctx.strokeStyle = `rgba(${EMERALD}, ${0.24 * c.alpha * linePulse})`;
@@ -236,24 +255,33 @@ window.initHeroCanvas = () => {
         ctx.beginPath();
         ctx.arc(point.x, point.y, radius * 2.6, 0, Math.PI * 2);
         ctx.fill();
+        if (c.alpha > 0.6 && twinkle > 0.75) {
+          ctx.fillStyle = `rgba(${STAR}, ${(twinkle - 0.75) * 0.35 * c.alpha})`;
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, radius * 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.fillStyle = `rgba(${STAR}, ${(0.55 + twinkle * 0.45) * c.alpha})`;
         ctx.beginPath();
         ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
         ctx.fill();
-        if (twinkle > 0.9 && c.depth > 0.9) {
-          ctx.strokeStyle = `rgba(${STAR}, ${(twinkle - 0.9) * 2 * c.alpha})`;
-          ctx.lineWidth = 0.8;
+        if (twinkle > 0.86 && c.depth > 0.8) {
+          ctx.strokeStyle = `rgba(${STAR}, ${(twinkle - 0.86) * 2.5 * c.alpha})`;
+          ctx.lineWidth = 0.9;
           ctx.beginPath();
-          ctx.moveTo(point.x - 3, point.y);
-          ctx.lineTo(point.x + 3, point.y);
-          ctx.moveTo(point.x, point.y - 3);
-          ctx.lineTo(point.x, point.y + 3);
+          ctx.moveTo(point.x - 5, point.y);
+          ctx.lineTo(point.x + 5, point.y);
+          ctx.moveTo(point.x, point.y - 5);
+          ctx.lineTo(point.x, point.y + 5);
           ctx.stroke();
         }
       });
     }
 
-    if (t >= nextMeteorAt) spawnMeteor(t);
+    if (t >= nextMeteorAt) {
+      spawnMeteor(t);
+      if (Math.random() < 0.18) spawnMeteor(t);
+    }
     for (let i = meteors.length - 1; i >= 0; i--) {
       const m = meteors[i];
       m.x += m.vx * step;
@@ -263,22 +291,62 @@ window.initHeroCanvas = () => {
         meteors.splice(i, 1);
         continue;
       }
-      const opacity = Math.min(1, m.life / 300);
-      const tailX = m.x - m.vx * 10;
-      const tailY = m.y - m.vy * 10;
-      const trail = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
-      trail.addColorStop(0, `rgba(${EMERALD}, 0)`);
-      trail.addColorStop(1, `rgba(${STAR}, ${0.8 * opacity})`);
-      ctx.strokeStyle = trail;
-      ctx.lineWidth = 1.4;
+      const opacity = Math.min(1, m.life / 300, 0.2 + (m.maxLife - m.life) / 150);
+      const tailLength = m.big ? 16 : 12;
+      const tailX = m.x - m.vx * tailLength;
+      const tailY = m.y - m.vy * tailLength;
+      ctx.strokeStyle = `rgba(${EMERALD}, ${0.12 * opacity})`;
+      ctx.lineWidth = m.big ? 8 : 5;
       ctx.beginPath();
       ctx.moveTo(tailX, tailY);
       ctx.lineTo(m.x, m.y);
       ctx.stroke();
+
+      const trail = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
+      trail.addColorStop(0, `rgba(${EMERALD}, 0)`);
+      trail.addColorStop(0.65, `rgba(${EMERALD}, ${0.25 * opacity})`);
+      trail.addColorStop(1, `rgba(${STAR}, ${0.95 * opacity})`);
+      ctx.strokeStyle = trail;
+      ctx.lineWidth = m.big ? 2.4 : 1.6;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(m.x, m.y);
+      ctx.stroke();
+
+      for (let j = 1; j <= 6; j++) {
+        const tx = m.x - m.vx * j * (m.big ? 1.8 : 1.4);
+        const ty = m.y - m.vy * j * (m.big ? 1.8 : 1.4);
+        const alpha = opacity * (1 - j / 7) * 0.55;
+        ctx.fillStyle = `rgba(${STAR}, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(tx, ty, Math.max(0.4, (m.big ? 1.6 : 1.2) - j * 0.15), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const headRadius = m.big ? 12 : 8;
+      const headGlow = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, headRadius);
+      headGlow.addColorStop(0, `rgba(${STAR}, ${0.5 * opacity})`);
+      headGlow.addColorStop(1, `rgba(${EMERALD}, 0)`);
+      ctx.fillStyle = headGlow;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, headRadius, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.fillStyle = `rgba(${STAR}, ${opacity})`;
       ctx.beginPath();
-      ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
+      ctx.arc(m.x, m.y, m.big ? 2.6 : 2, 0, Math.PI * 2);
       ctx.fill();
+
+      if (m.big) {
+        ctx.strokeStyle = `rgba(${STAR}, ${0.5 * opacity})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(m.x - 8, m.y);
+        ctx.lineTo(m.x + 8, m.y);
+        ctx.moveTo(m.x, m.y - 8);
+        ctx.lineTo(m.x, m.y + 8);
+        ctx.stroke();
+      }
     }
   };
 
