@@ -1359,6 +1359,7 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   flex-direction: column;
   gap: 12px;
   transition: transform 0.3s var(--ease), box-shadow 0.3s;
+  text-decoration: none;
 }
 .article-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); }
 .article-meta { display: flex; gap: 14px; align-items: center; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald); }
@@ -1383,6 +1384,11 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .article-more[open] summary::after { transform: rotate(90deg); }
 .article-more .a-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-light); color: var(--muted-dark); font-size: 0.93rem; display: grid; gap: 10px; }
 .article-more .a-body strong { color: var(--ink); }
+.article-body { display: grid; gap: 16px; margin-top: 24px; }
+.article-body p { color: var(--muted-dark); font-size: 1.02rem; }
+.article-body strong { color: var(--ink); }
+.section-dark .article-body p { color: var(--muted-light); }
+.section-dark .article-body strong { color: var(--text-light); }
 
 .news { list-style: none; margin-top: clamp(28px, 4vw, 44px); max-width: 780px; }
 .news li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line-dark); align-items: baseline; }
@@ -1390,6 +1396,8 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .news .n-date { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald); }
 .news p { color: var(--muted-light); }
 .news p strong { color: var(--text-light); font-weight: 600; }
+.news a { color: var(--emerald); text-decoration: none; }
+.news a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .milestones { margin-top: clamp(28px, 4vw, 44px); }
 
