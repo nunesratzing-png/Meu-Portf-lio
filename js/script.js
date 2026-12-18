@@ -461,7 +461,18 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Artigo: Indicadores que enganam', d: 'Como ler métricas sem cair nas armadilhas', u: 'insights.html', k: 'artigo indicadores métricas gestão kpi' },
     { t: 'Artigo: Consultoria não é relatório', d: 'Condução, ritmo e acompanhamento valem mais que PDF', u: 'insights.html', k: 'artigo consultoria relatório método condução' },
     { t: 'Notícias e novidades', d: 'Cases publicados, agenda e programas novos', u: 'insights.html', k: 'notícias novidades agenda vagas novidade' },
-    { t: 'Biblioteca de livros', d: 'Rumelt, Kahneman, Goldratt e outras leituras essenciais', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' }
+    { t: 'Biblioteca de livros', d: 'Rumelt, Kahneman, Goldratt e outras leituras essenciais', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' },
+    { t: 'Cursos — formação que muda a prática', d: 'Turmas abertas, in-company e mentoria técnica em tributos e contabilidade', u: 'cursos.html', k: 'cursos formação turma treinamento capacitação' },
+    { t: 'Curso: Planejamento Tributário na Prática', d: 'Forma de tributação, elisão lícita e casos reais — 12h, turma aberta', u: 'cursos.html', k: 'curso planejamento tributário imposto elisão lucro real presumido' },
+    { t: 'Curso: Reforma Tributária para Empresas', d: 'CBS, IBS, transição e impacto em preços e sistemas — 8h, in-company', u: 'cursos.html', k: 'curso reforma tributária iva cbs ibs transição' },
+    { t: 'Curso: SPED e Escrituração Digital sem Dor', d: 'Obrigações acessórias, erros comuns e rotina de fechamento — 10h online', u: 'cursos.html', k: 'curso sped escrituração digital obrigações acessórias ecd ecf efd' },
+    { t: 'Curso: Contabilidade Gerencial para Decisores', d: 'Margem, ponto de equilíbrio e o painel do dono — 8h, turma aberta', u: 'cursos.html', k: 'curso contabilidade gerencial indicadores margem fluxo caixa' },
+    { t: 'Curso: Rotina Fiscal Mês a Mês', d: 'Calendário de obrigações e checklist de fechamento — 6h, turma aberta', u: 'cursos.html', k: 'curso rotina fiscal calendário obrigações fechamento guias' },
+    { t: 'Treinamento in-company sob medida', d: 'Diagnóstico do time e trilha personalizada com os seus casos', u: 'cursos.html', k: 'in-company treinamento sob medida empresa time' },
+    { t: 'Talk C-Level — o podcast', d: 'Conversas com quem decide: impostos, gestão e bastidores do C-Level', u: 'podcast.html', k: 'podcast talk c-level episódios ouvir áudio entrevista' },
+    { t: 'Episódios do Talk C-Level', d: 'Reforma tributária, créditos fiscais, contabilidade gerencial e mais', u: 'podcast.html', k: 'episódio podcast reform tributária créditos cfo' },
+    { t: 'Onde ouvir o podcast', d: 'Spotify, YouTube e Apple Podcasts', u: 'podcast.html', k: 'spotify youtube apple podcasts plataformas ouvir' },
+    { t: 'Ser convidado no Talk C-Level', d: 'CFOs, diretores e especialistas com casos reais — entre em contato', u: 'podcast.html', k: 'convidado podcast entrevista c-level caso real' }
   ];
 
   const searchOverlay = document.createElement('div');
@@ -487,6 +498,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (u === 'servicos.html') return 'Serviços';
     if (u === 'cases.html') return 'Cases';
     if (u === 'insights.html') return 'Insights';
+    if (u === 'cursos.html') return 'Cursos';
+    if (u === 'podcast.html') return 'Podcast';
     return 'Contato';
   };
 

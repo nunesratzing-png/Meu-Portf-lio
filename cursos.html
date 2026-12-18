@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursos — Seu Nome</title>
+  <meta name="description" content="Cursos de planejamento tributário, reforma tributária, SPED e contabilidade gerencial para times fiscais, contábeis e financeiros." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2309090B'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%2310B981' font-family='sans-serif' font-weight='bold'>SN</text></svg>" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <p class="pre-name">SEU <em>NOME</em></p>
+      <p class="pre-count" id="preCount">0</p>
+      <div class="pre-bar" id="preBar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="transition" id="transition" aria-hidden="true">
+    <div class="tr-inner">
+      <p class="tr-logo">SEU <em>NOME</em></p>
+      <div class="tr-bar"><span></span></div>
+      <p class="tr-tag">carregando</p>
+    </div>
+  </div>
+
+  <div class="progress"></div>
+
+  <header class="topbar">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Seu&nbsp;Nome<span class="logo-sub">Consultoria</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a class="active" href="cursos.html">Cursos</a></li>
+        <li><a href="podcast.html">Podcast</a></li>
+        <li><a class="nav-cta" href="contato.html">Agendar conversa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-glow gold"></div>
+      <div class="container">
+        <p class="tag hero-tagline" style="margin-bottom:26px">Formação & cursos</p>
+        <h1 class="display">
+          <span class="line"><span>Ensino que muda</span></span>
+          <span class="line"><span>a <em>prática.</em></span></span>
+        </h1>
+        <p class="lead">Turmas abertas, treinamentos in-company e mentoria técnica em tributos, obrigações acessórias e contabilidade gerencial — para quem vive a rotina fiscal de verdade.</p>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <p class="tag">Catálogo</p>
+        </div>
+        <h2 class="reveal" style="max-width:22ch;margin-bottom:0">Cursos que resolvem o <em>mês a mês</em></h2>
+        <div class="articles">
+          <article class="article-card reveal" data-spot>
+            <p class="article-meta"><span class="a-theme">Turma aberta</span><span>12h</span></p>
+            <h3>Planejamento Tributário na Prática</h3>
+            <p>Escolha e revisão da forma de tributação, elisão fiscal lícita e os erros que mais geram autuação — com casos reais de indústria e serviços.</p>
+            <details class="article-more">
+              <summary>Ver programa</summary>
+              <div class="a-body">
+                <p><strong>01 ·</strong> Lucro real, presumido e simples: a decisão que custa milhões</p>
+                <p><strong>02 ·</strong> Créditos, exclusões e benefícios: o que a lei permite (e o que o fisco questiona)</p>
+                <p><strong>03 ·</strong> Estudos de caso: rescisões contratuais e economia tributária documentada</p>
+                <p><strong>04 ·</strong> Checklist de governança tributária para levar para a empresa</p>
+              </div>
+            </details>
+          </article>
+          <article class="article-card reveal" style="--d:0.08s" data-spot>
+            <p class="article-meta"><span class="a-theme">In-company</span><span>8h</span></p>
+            <h3>Reforma Tributária para Empresas</h3>
+            <p>CBS, IBS e o fim do modelo atual: o que muda no caixa, nos preços, nos sistemas e nas obrigações — e como se preparar antes da transição.</p>
+            <details class="article-more">
+              <summary>Ver programa</summary>
+              <div class="a-body">
+                <p><strong>01 ·</strong> A reforma em 60 minutos: o mapa completo da transição</p>
+                <p><strong>02 ·</strong> Impacto em preços, contratos e fluxo de caixa</p>
+                <p><strong>03 ·</strong> Sistemas e escrituração: o que ajustar já</p>
+                <p><strong>04 ·</strong> Plano de preparação por setor, com cronograma real</p>
+              </div>
+            </details>
+          </article>
+          <article class="article-card reveal" style="--d:0.16s" data-spot>
+            <p class="article-meta"><span class="a-theme">Online</span><span>10h</span></p>
+            <h3>SPED e Escrituração Digital sem Dor</h3>
+            <p>Das obrigações acessórias ao registro certo na hora certa: o guia para fechar o mês sem retrabalho e sem autuação por inconsistência.</p>
+            <details class="article-more">
+              <summary>Ver programa</summary>
+              <div class="a-body">
+                <p><strong>01 ·</strong> Panorama das obrigações: ECD, ECF, EFD e as que ninguém lembra</p>
+                <p><strong>02 ·</strong> Os 10 erros de escrituração que mais geram notificação</p>
+                <p><strong>03 ·</strong> Rotina de conferência: fechamento com checklist</p>
+                <p><strong>04 ·</strong>Quando contratar retificadoras — e quando não vale a pena</p>
+              </div>
+            </details>
+          </article>
+          <article class="article-card reveal" style="--d:0.24s" data-spot>
+            <p class="article-meta"><span class="a-theme">Turma aberta</span><span>8h</span></p>
+            <h3>Contabilidade Gerencial para Decisores</h3>
+            <p>Do balanço à decisão: margem por serviço, ponto de equilíbrio e os indicadores que o dono da empresa precisa olhar toda semana.</p>
+            <details class="article-more">
+              <summary>Ver programa</summary>
+              <div class="a-body">
+                <p><strong>01 ·</strong> Ler um balanço em 20 minutos sem ser contabilista</p>
+                <p><strong>02 ·</strong> Margem por cliente, serviço e filial — e onde o lucro se esconde</p>
+                <p><strong>03 ·</strong> Fluxo de caixa projetado: a planilha que evita surpresa</p>
+                <p><strong>04 ·</strong> Painel mensal: os 7 números da reunião de diretoria</p>
+              </div>
+            </details>
+          </article>
+          <article class="article-card reveal" style="--d:0.32s" data-spot>
+            <p class="article-meta"><span class="a-theme">Turma aberta</span><span>6h</span></p>
+            <h3>Rotina Fiscal Mês a Mês</h3>
+            <p>O calendário completo de obrigações federais, estaduais e municipais transformado em rotina de time — com responsáveis e prazos à prova de esquecimento.</p>
+            <details class="article-more">
+              <summary>Ver programa</summary>
+              <div class="a-body">
+                <p><strong>01 ·</strong> O calendário anual fiscal montado dia a dia</p>
+                <p><strong>02 ·</strong> Checklist de fechamento: guias, escrituração e retenções</p>
+                <p><strong>03 ·</strong> Divisão de responsabilidades entre fiscal, contábil e DP</p>
+                <p><strong>04 ·</strong> Rotinas automatizáveis: o que dá para tirar da mão do time</p>
+              </div>
+            </details>
+          </article>
+          <article class="article-card reveal" style="--d:0.4s" data-spot>
+            <p class="article-meta"><span class="a-theme">Sob demanda</span><span>Sob medida</span></p>
+            <h3>Treinamento In-company Personalizado</h3>
+            <p>Diagnóstico do time, trilha sob medida com os seus documentos e os seus casos — do onboarding de juniores à atualização de sêniores.</p>
+            <details class="article-more">
+              <summary>Ver programa</summary>
+              <div class="a-body">
+                <p><strong>01 ·</strong> Diagnóstico do time: lacunas técnicas e de rotina</p>
+                <p><strong>02 ·</strong> Trilha desenhada com os casos e documentos da sua empresa</p>
+                <p><strong>03 ·</strong> Material próprio + gravações das aulas para o time</p>
+                <p><strong>04 ·</strong> Medição de evolução: antes, durante e depois</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="formatos">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <p class="tag">Formatos</p>
+        </div>
+        <h2 class="reveal" style="max-width:22ch;margin-bottom:0">Três formas de <em>aprender</em> comigo</h2>
+        <div class="values milestones">
+          <div class="value reveal" style="--d:0s"><strong>Turmas abertas</strong><p>Datas fixas, grupos mistos de várias empresas — ideal para networking entre pares do setor.</p></div>
+          <div class="value reveal" style="--d:0.08s"><strong>In-company</strong><p>Na sua empresa, com os seus casos e documentos, no horário que menos atrapalha a operação.</p></div>
+          <div class="value reveal" style="--d:0.16s"><strong>Mentoria individual</strong><p>Acompanhamento 1:1 para profissionais que querem acelerar carreira técnica com direção real.</p></div>
+          <div class="value reveal" style="--d:0.24s"><strong>Certificado</strong><p>Todos os cursos emitem certificado com carga horária, conteúdo programático e validação.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas">
+      <div class="container narrow">
+        <div class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <p class="tag">Perguntas frequentes</p>
+        </div>
+        <h2 class="reveal" style="margin-bottom:clamp(28px,4vw,44px)">Antes de matricular</h2>
+        <details class="faq-item reveal">
+          <summary>As aulas ficam gravadas?</summary>
+          <p>Nos formatos online e in-company, sim: o time recebe as gravações e o material por tempo indeterminado. Nas turmas abertas, a gravação depende do formato da edição.</p>
+        </details>
+        <details class="faq-item reveal" style="--d:0.08s">
+          <summary>Como funcionam as turmas in-company?</summary>
+          <p>Antes de qualquer proposta, faço um diagnóstico do time e desenho a trilha com os seus casos. Presencial ou ao vivo online, em blocos que respeitam o fechamento contábil.</p>
+        </details>
+        <details class="faq-item reveal" style="--d:0.16s">
+          <summary>O conteúdo acompanha a reforma tributária?</summary>
+          <p>Sempre. Os materiais são revisados a cada edição com as últimas regras da transição — é o tema que mais muda hoje, e o curso não pode ficar para trás.</p>
+        </details>
+        <details class="faq-item reveal" style="--d:0.24s">
+          <summary>Tem valor para empresa e para pessoa física?</summary>
+          <p>Sim — faturamento para empresas (com nota) ou pagamento direto para profissionais. Explique o modelo comigo na primeira conversa.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-cta">
+      <div class="container narrow contact">
+        <p class="tag reveal">Próxima turma</p>
+        <h2 class="reveal" style="margin-top:14px">Vamos treinar o seu <em>time?</em></h2>
+        <p class="reveal">Me diga o tamanho do time e o desafio técnico. Em até um dia útil envio a proposta com datas e investimento.</p>
+        <div class="contact-grid reveal">
+          <a class="btn btn-emerald" href="contato.html">Falar sobre turmas <span class="arrow">→</span></a>
+          <a class="btn btn-ghost-light" href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">SEU NOME</p>
+      <div class="footer-grid">
+        <p class="footer-tag">Consultoria fiscal e contábil para resultados reais.</p>
+        <div class="footer-links">
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="cases.html">Cases</a>
+          <a href="insights.html">Insights</a>
+          <a href="cursos.html">Cursos</a>
+          <a href="podcast.html">Podcast</a>
+          <a href="contato.html">Contato</a>
+        </div>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> Seu Nome — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" data-lenis-prevent aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Fechar">×</button>
+    <p class="tag">Agendar conversa</p>
+    <h3 class="drawer-title">Fale comigo <em>agora</em></h3>
+    <form id="drawerForm">
+      <label>Seu nome
+        <input type="text" name="nome" required placeholder="Seu nome" />
+      </label>
+      <label>Seu e-mail
+        <input type="email" name="email" required placeholder="voce@empresa.com" />
+      </label>
+      <label>Seu desafio
+        <textarea name="msg" rows="3" placeholder="Em poucas linhas, o que você quer resolver..."></textarea>
+      </label>
+      <button class="btn btn-emerald" type="submit">Enviar via WhatsApp <span class="arrow">→</span></button>
+    </form>
+    <p class="drawer-alt">Ou direto: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:seuemail@exemplo.com">E-mail</a></p>
+    <p class="drawer-note">Respondo em até um dia útil.</p>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
