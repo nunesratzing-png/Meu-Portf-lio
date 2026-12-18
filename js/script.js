@@ -4,6 +4,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   const interactive = finePointer && !reduceMotion;
 
+  /* ===== Hero: campo generativo (canvas) ===== */
+  if (typeof window.initHeroCanvas === 'function') {
+    window.initHeroCanvas();
+  }
+
   /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
 
@@ -324,11 +329,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 220);
       });
     });
-  }
-
-  /* ===== Hero: campo generativo (canvas) ===== */
-  if (typeof window.initHeroCanvas === 'function') {
-    window.initHeroCanvas();
   }
 
   /* ===== Gaveta lateral de agendamento ===== */
