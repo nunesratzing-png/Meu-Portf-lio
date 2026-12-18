@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico estratégico — Ratzing Nunes</title>
+  <meta name="description" content="Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a1826'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23c9a227' font-family='serif'>S</text></svg>" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <p class="pre-name">RATZING <em>NUNES</em></p>
+      <p class="pre-count" id="preCount">0</p>
+      <div class="pre-bar" id="preBar"><span></span></div>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="transition" id="transition" aria-hidden="true">
+    <span class="tr-dot" aria-hidden="true"></span>
+    <div class="tr-plane" aria-hidden="true">
+      <svg class="tr-origami" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M60 14 L6 30 L34 36 Z" fill="#0A7F5B"/>
+        <path d="M60 14 L34 36 L44 52 Z" fill="#10B981"/>
+        <path d="M60 14 L34 36 L37 41 Z" fill="#34D399"/>
+      </svg>
+    </div>
+    <div class="tr-inner">
+      <p class="tr-logo"><span class="brand-mark">RATZING<i class="dot" aria-hidden="true"></i></span><em>Nunes</em></p>
+      <div class="tr-bar"><span></span></div>
+      <p class="tr-tag">carregando</p>
+    </div>
+  </div>
+  <div class="progress"></div>
+
+  <nav class="dock" id="dock" aria-label="Navegação principal">
+    <a class="dock-brand" href="index.html" aria-label="Ratzing Nunes — Início"><span class="brand-mark">RATZING<i class="dot" aria-hidden="true"></i></span><em>— consultor</em></a>
+    <div class="dock-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a class="active" href="servicos.html">Serviços</a>
+      <a href="cases.html">Cases</a>
+      <a href="insights.html">Insights</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="podcast.html">Podcast</a>
+    </div>
+    <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
+    <button class="dock-burger" id="dockBurger" type="button" aria-expanded="false" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <div class="dock-menu" id="dockMenu">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a class="active" href="servicos.html">Serviços</a>
+      <a href="cases.html">Cases</a>
+      <a href="insights.html">Insights</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="podcast.html">Podcast</a>
+      <button class="dock-cta" type="button" data-drawer>Agendar conversa</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroCanvas" data-hero-variant="servicos"></canvas>
+      </div>
+      <div class="hero-overlay"></div>
+      <button class="video-toggle" id="videoToggle" aria-label="Pausar animação de fundo" aria-pressed="true">❚❚</button>
+      <div class="hero-glow gold"></div>
+      <div class="container">
+        <p class="tag hero-tagline" style="margin-bottom:26px">Serviço · Formato típico: até 1 semana</p>
+        <h1 class="display"><span class="line"><span>Diagnóstico estratégico</span></span></h1>
+        <p class="lead">Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <div class="sec-head reveal"><span class="sec-num">01</span><p class="tag">Sobre este serviço</p></div>
+        <h2 class="reveal">Como posso ajudar</h2>
+        <p class="reveal">Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.</p>
+        <p class="reveal">Ideal quando: a empresa sabe que algo não vai bem, mas não consegue nomear exatamente o quê.</p>
+        <p class="row-meta reveal">Formato típico: até 1 semana</p>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container">
+        <div class="sec-head reveal"><span class="sec-num">02</span><p class="tag">Método</p></div>
+        <h2 class="word-reveal" style="max-width:24ch;margin-bottom:clamp(32px,5vw,56px)">Um processo <em>transparente</em></h2>
+        <ol class="steps">
+          <li class="step reveal"><h3>Escuta e diagnóstico</h3><p>Entendo o contexto, os números e as pessoas por trás do problema.</p></li>
+          <li class="step reveal"><h3>Hipóteses e plano</h3><p>Traduzo o diagnóstico em um plano com prioridades, prazos e responsáveis.</p></li>
+          <li class="step reveal"><h3>Execução lado a lado</h3><p>Acompanho de perto: reuniões de ritmo, indicadores e ajustes de rota.</p></li>
+          <li class="step reveal"><h3>Resultado e autonomia</h3><p>Consolido o resultado e deixo a equipa preparada para sustentá-lo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-cta">
+      <div class="container narrow contact">
+        <p class="tag reveal">Próximo passo</p>
+        <h2 class="reveal">Encontrou o serviço <em>certo?</em></h2>
+        <p class="reveal">Conte o seu desafio e eu indico a frente de trabalho mais adequada — ou digo com honestidade se não precisa de consultoria.</p>
+        <div class="contact-grid reveal">
+          <a class="btn btn-primary" href="contato.html">Agendar uma conversa <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="servicos.html">Voltar aos serviços</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">RATZING NUNES</p>
+      <div class="footer-grid">
+        <p class="footer-tag">Consultor fiscal e contabilístico — decisões melhores, resultados mensuráveis.</p>
+        <div class="footer-links">
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="cases.html">Cases</a>
+          <a href="insights.html">Insights</a>
+          <a href="cursos.html">Cursos</a>
+          <a href="podcast.html">Podcast</a>
+          <a href="contato.html">Contacto</a>
+        </div>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> Ratzing Nunes — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" data-lenis-prevent aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Fechar">×</button>
+    <p class="tag">Agendar conversa</p>
+    <h3 class="drawer-title">Fale comigo <em>agora</em></h3>
+    <form id="drawerForm">
+      <label>Seu nome
+        <input type="text" name="nome" required placeholder="Seu nome" />
+      </label>
+      <label>Seu e-mail
+        <input type="email" name="email" required placeholder="voce@empresa.com" />
+      </label>
+      <label>O que quer resolver?
+        <textarea name="msg" rows="3" placeholder="Em poucas linhas..."></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Enviar via WhatsApp <span class="arrow">→</span></button>
+    </form>
+    <p class="drawer-alt">Ou direto: <a href="https://wa.me/244935592496" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:nunesratzing@gmail.com">E-mail</a></p>
+    <p class="drawer-note">Respondo no prazo máximo de um dia útil.</p>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
