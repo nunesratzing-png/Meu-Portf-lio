@@ -1,0 +1,355 @@
+window.initHeroCanvas = () => {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas || canvas.dataset.heroInitialized) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.dataset.heroInitialized = 'true';
+
+  const media = canvas.closest('.hero-media') || canvas.parentElement;
+  const toggle = document.getElementById('videoToggle');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const interactive = window.matchMedia('(pointer: fine)').matches && !reduceMotion;
+  const EMERALD = '16, 185, 129';
+  const PETROL = '15, 61, 62';
+  const STAR = '230, 255, 244';
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const particles = [];
+  const meteors = [];
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  let W = 0;
+  let H = 0;
+  let raf = null;
+  let running = !reduceMotion;
+  let visible = true;
+  let lastTime = null;
+  let nextMeteorAt = 2200;
+
+  const patterns = {
+    andromeda: {
+      points: [[-0.55, 0.18], [-0.35, -0.05], [-0.12, 0.08], [0.1, -0.12], [0.32, 0.04], [0.52, -0.16]],
+      links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+    },
+    lyra: {
+      points: [[0, -0.35], [0.28, -0.05], [0.12, 0.32], [-0.18, 0.18], [-0.28, -0.12]],
+      links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]],
+    },
+    cassiopeia: {
+      points: [[-0.45, 0.12], [-0.22, -0.16], [0, 0.14], [0.22, -0.16], [0.45, 0.12]],
+      links: [[0, 1], [1, 2], [2, 3], [3, 4]],
+    },
+    orion: {
+      points: [[-0.28, -0.28], [0.28, -0.28], [-0.16, 0], [0.16, 0], [-0.28, 0.28], [0.28, 0.28]],
+      links: [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5]],
+    },
+    pleiades: {
+      points: [[-0.2, -0.1], [0.05, -0.2], [0.22, 0.02], [-0.05, 0.18], [-0.28, 0.15], [0.1, 0.28]],
+      links: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [2, 5]],
+    },
+    sagitta: {
+      points: [[-0.35, 0.2], [0, 0], [0.35, -0.2], [0.1, 0.25]],
+      links: [[0, 1], [1, 2], [1, 3]],
+    },
+    triangulum: {
+      points: [[-0.3, 0.25], [0.32, 0.18], [0, -0.32]],
+      links: [[0, 1], [1, 2], [2, 0]],
+    },
+  };
+
+  const constellations = [
+    { pattern: 'andromeda', homeX: 0.24, homeY: 0.26, scale: 0.36, rotation: -0.18, vx: 0.12, vy: 0.04, phase: 0.4, alpha: 0.18, depth: 0.35 },
+    { pattern: 'lyra', homeX: 0.86, homeY: 0.54, scale: 0.30, rotation: 0.24, vx: -0.14, vy: 0.07, phase: 1.3, alpha: 0.22, depth: 0.45 },
+    { pattern: 'cassiopeia', homeX: 0.74, homeY: 0.20, scale: 0.22, rotation: 0.16, vx: -0.22, vy: 0.10, phase: 2.1, alpha: 0.45, depth: 0.65 },
+    { pattern: 'orion', homeX: 0.50, homeY: 0.42, scale: 0.16, rotation: -0.08, vx: 0.28, vy: -0.09, phase: 4.2, alpha: 0.68, depth: 0.85 },
+    { pattern: 'pleiades', homeX: 0.12, homeY: 0.50, scale: 0.13, rotation: 0.12, vx: 0.30, vy: 0.08, phase: 2.8, alpha: 0.72, depth: 1.0 },
+    { pattern: 'sagitta', homeX: 0.92, homeY: 0.32, scale: 0.11, rotation: -0.28, vx: -0.34, vy: 0.12, phase: 5.1, alpha: 0.82, depth: 1.1 },
+    { pattern: 'triangulum', homeX: 0.62, homeY: 0.12, scale: 0.09, rotation: -0.15, vx: 0.36, vy: -0.07, phase: 0.9, alpha: 0.88, depth: 1.2 },
+  ].map(({ pattern, ...settings }) => ({
+    ...settings,
+    ...patterns[pattern],
+    x: 0,
+    y: 0,
+  }));
+
+  const seed = () => {
+    particles.length = 0;
+    meteors.length = 0;
+    const count = Math.max(50, Math.min(140, Math.floor((W * H) / 12000)));
+    for (let i = 0; i < count; i++) {
+      const depth = Math.random();
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.24 * (0.4 + depth),
+        vy: (Math.random() - 0.5) * 0.24 * (0.4 + depth),
+        r: (Math.random() * 0.9 + 0.4) * (0.6 + depth * 0.8),
+        a: (Math.random() * 0.3 + 0.15) * (0.45 + depth * 0.55),
+        phase: Math.random() * Math.PI * 2,
+        depth,
+      });
+    }
+    for (const c of constellations) {
+      c.x = c.homeX * W;
+      c.y = c.homeY * H;
+    }
+    nextMeteorAt = 2200;
+    lastTime = null;
+  };
+
+  const resize = () => {
+    const rect = media.getBoundingClientRect();
+    W = rect.width;
+    H = rect.height;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+    if (!running) draw(0);
+  };
+
+  const spawnMeteor = (t) => {
+    meteors.push({
+      x: W * (0.25 + Math.random() * 0.65),
+      y: H * (0.05 + Math.random() * 0.25),
+      vx: -(6 + Math.random() * 4),
+      vy: 3 + Math.random() * 2,
+      life: 1000,
+      maxLife: 1000,
+    });
+    nextMeteorAt = t + 4500 + Math.random() * 5000;
+  };
+
+  const draw = (t) => {
+    const dt = lastTime === null ? 16.67 : Math.min(50, Math.max(0, t - lastTime));
+    lastTime = t;
+    const step = dt / 16.67;
+
+    const base = ctx.createLinearGradient(0, 0, W, H);
+    base.addColorStop(0, '#09090B');
+    base.addColorStop(0.55, '#0A1518');
+    base.addColorStop(1, '#09090B');
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, W, H);
+
+    const pulse = 0.5 + 0.5 * Math.sin(t / 4200);
+    const gx = W * (0.3 + 0.1 * Math.sin(t / 9000));
+    const gy = H * (0.35 + 0.08 * Math.cos(t / 7000));
+    const aurora = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.75);
+    aurora.addColorStop(0, `rgba(${EMERALD}, ${0.10 + pulse * 0.05})`);
+    aurora.addColorStop(0.45, `rgba(${PETROL}, 0.16)`);
+    aurora.addColorStop(1, 'rgba(9, 9, 11, 0)');
+    ctx.fillStyle = aurora;
+    ctx.fillRect(0, 0, W, H);
+
+    const gx2 = W * (0.72 + 0.08 * Math.sin(t / 11000 + 1.4));
+    const gy2 = H * (0.25 + 0.1 * Math.cos(t / 8500));
+    const aurora2 = ctx.createRadialGradient(gx2, gy2, 0, gx2, gy2, Math.max(W, H) * 0.55);
+    aurora2.addColorStop(0, `rgba(${EMERALD}, ${0.04 + pulse * 0.03})`);
+    aurora2.addColorStop(1, 'rgba(9, 9, 11, 0)');
+    ctx.fillStyle = aurora2;
+    ctx.fillRect(0, 0, W, H);
+
+    const ease = 1 - Math.pow(0.92, step);
+    pointer.x += (pointer.tx - pointer.x) * ease;
+    pointer.y += (pointer.ty - pointer.y) * ease;
+
+    for (const p of particles) {
+      p.x += p.vx * step + Math.sin(t / 2200 + p.phase) * 0.04 * step;
+      p.y += p.vy * step + Math.cos(t / 2600 + p.phase) * 0.04 * step;
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20;
+      if (p.y > H + 20) p.y = -20;
+      const px = p.x + pointer.x * p.depth * 14;
+      const py = p.y + pointer.y * p.depth * 10;
+      const twinkle = 0.7 + 0.3 * Math.sin(t / 900 + p.phase);
+      ctx.fillStyle = `rgba(${EMERALD}, ${p.a * twinkle})`;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const marginX = Math.min(180, W * 0.22);
+    const marginY = Math.min(140, H * 0.22);
+    const baseScale = Math.max(90, Math.min(W, H));
+
+    for (const c of constellations) {
+      c.x += c.vx * step + Math.sin(t / 6000 + c.phase) * 0.03 * step;
+      c.y += c.vy * step + Math.cos(t / 6800 + c.phase) * 0.03 * step;
+      if (c.x < marginX) {
+        c.x = marginX;
+        c.vx = Math.abs(c.vx);
+      }
+      if (c.x > W - marginX) {
+        c.x = W - marginX;
+        c.vx = -Math.abs(c.vx);
+      }
+      if (c.y < marginY) {
+        c.y = marginY;
+        c.vy = Math.abs(c.vy);
+      }
+      if (c.y > H - marginY) {
+        c.y = H - marginY;
+        c.vy = -Math.abs(c.vy);
+      }
+
+      const rotation = c.rotation + Math.sin(t / 9000 + c.phase) * 0.06;
+      const cos = Math.cos(rotation);
+      const sin = Math.sin(rotation);
+      const scale = baseScale * c.scale * (1 + 0.04 * Math.sin(t / 6000 + c.phase));
+      const cx = c.x + pointer.x * c.depth * 18;
+      const cy = c.y + pointer.y * c.depth * 12;
+      const points = c.points.map(([px, py]) => ({
+        x: cx + (px * cos - py * sin) * scale,
+        y: cy + (px * sin + py * cos) * scale,
+      }));
+
+      const linePulse = 0.75 + 0.25 * Math.sin(t / 5000 + c.phase);
+      ctx.lineWidth = 0.6 + c.alpha * 0.4;
+      ctx.strokeStyle = `rgba(${EMERALD}, ${0.24 * c.alpha * linePulse})`;
+      for (const [aIndex, bIndex] of c.links) {
+        const a = points[aIndex];
+        const b = points[bIndex];
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      const linkIndex = Math.floor(c.phase) % c.links.length;
+      const [aIndex, bIndex] = c.links[linkIndex];
+      const a = points[aIndex];
+      const b = points[bIndex];
+      const progress = (t / 3200 + c.phase) % 1;
+      const px = a.x + (b.x - a.x) * progress;
+      const py = a.y + (b.y - a.y) * progress;
+      const alpha = (0.35 + 0.45 * Math.sin(progress * Math.PI)) * c.alpha;
+      ctx.fillStyle = `rgba(${STAR}, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(px, py, 1.4 * (0.7 + c.depth * 0.4), 0, Math.PI * 2);
+      ctx.fill();
+
+      points.forEach((point, pointIndex) => {
+        const twinkle = 0.5 + 0.5 * Math.sin(t / 750 + c.phase + pointIndex * 1.9);
+        const starScale = 0.65 + c.depth * 0.45;
+        const radius = (0.9 + twinkle * 0.9) * starScale;
+        ctx.fillStyle = `rgba(${EMERALD}, ${(0.10 + twinkle * 0.16) * c.alpha})`;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, radius * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(${STAR}, ${(0.55 + twinkle * 0.45) * c.alpha})`;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        if (twinkle > 0.9 && c.depth > 0.9) {
+          ctx.strokeStyle = `rgba(${STAR}, ${(twinkle - 0.9) * 2 * c.alpha})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(point.x - 3, point.y);
+          ctx.lineTo(point.x + 3, point.y);
+          ctx.moveTo(point.x, point.y - 3);
+          ctx.lineTo(point.x, point.y + 3);
+          ctx.stroke();
+        }
+      });
+    }
+
+    if (t >= nextMeteorAt) spawnMeteor(t);
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx * step;
+      m.y += m.vy * step;
+      m.life -= dt;
+      if (m.life <= 0 || m.x < -120 || m.y > H + 120) {
+        meteors.splice(i, 1);
+        continue;
+      }
+      const opacity = Math.min(1, m.life / 300);
+      const tailX = m.x - m.vx * 10;
+      const tailY = m.y - m.vy * 10;
+      const trail = ctx.createLinearGradient(tailX, tailY, m.x, m.y);
+      trail.addColorStop(0, `rgba(${EMERALD}, 0)`);
+      trail.addColorStop(1, `rgba(${STAR}, ${0.8 * opacity})`);
+      ctx.strokeStyle = trail;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(m.x, m.y);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(${STAR}, ${opacity})`;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+
+  const loop = (t) => {
+    if (!running || !visible) {
+      raf = null;
+      return;
+    }
+    draw(t);
+    raf = requestAnimationFrame(loop);
+  };
+
+  const start = () => {
+    if (raf === null && running && visible) {
+      raf = requestAnimationFrame(loop);
+    }
+  };
+
+  const stop = () => {
+    if (raf !== null) {
+      cancelAnimationFrame(raf);
+      raf = null;
+    }
+    lastTime = null;
+  };
+
+  const setToggle = () => {
+    if (!toggle) return;
+    toggle.textContent = running ? '❚❚' : '▶';
+    toggle.setAttribute('aria-pressed', String(running));
+    toggle.setAttribute('aria-label', running ? 'Pausar animação de fundo' : 'Retomar animação de fundo');
+  };
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      running = !running;
+      setToggle();
+      if (running) start();
+      else stop();
+    });
+  }
+
+  if ('IntersectionObserver' in window && media) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+      else stop();
+    }, { threshold: 0.02 }).observe(media);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else if (visible) start();
+  });
+
+  if (interactive && media) {
+    const hero = media.closest('.hero') || media.closest('.page-hero') || media.parentElement;
+    hero.addEventListener('pointermove', (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.tx = (event.clientX - rect.left) / rect.width - 0.5;
+      pointer.ty = (event.clientY - rect.top) / rect.height - 0.5;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      pointer.tx = 0;
+      pointer.ty = 0;
+    }, { passive: true });
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+  setToggle();
+  if (reduceMotion) draw(0);
+  else start();
+};
