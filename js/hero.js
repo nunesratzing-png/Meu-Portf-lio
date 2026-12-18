@@ -356,12 +356,15 @@ window.initHeroCanvas = () => {
     const hominidReady = hominid && hominid.complete && hominid.naturalWidth > 0;
     if (hominidReady) {
       const height = Math.max(140, radius * 0.32);
-      const rotation = theta + Math.PI / 2 + Math.sin(t / 130) * 0.03;
+      const walkX = cx - radius + cycle * 2 * radius;
+      const walkY = cy - Math.sqrt(Math.max(0, radius * radius - (walkX - cx) * (walkX - cx)));
+      const imageBob = Math.abs(Math.sin(t / 130)) * height * 0.025;
+      const sway = Math.sin(t / 130) * 2;
       hominid.style.display = 'block';
       hominid.style.height = `${height}px`;
-      hominid.style.left = `${px}px`;
-      hominid.style.top = `${py - bob}px`;
-      hominid.style.transform = `translate(-50%, -100%) rotate(${rotation}rad) scaleX(-1)`;
+      hominid.style.left = `${walkX}px`;
+      hominid.style.top = `${walkY - imageBob}px`;
+      hominid.style.transform = `translate(-50%, -100%) rotate(${sway}deg) scaleX(-1)`;
       return;
     }
     if (hominid) hominid.style.display = 'none';
