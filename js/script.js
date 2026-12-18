@@ -6,10 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
-  const alreadySeen = sessionStorage.getItem('sn_seen') === '1';
 
-  if (preloader && !alreadySeen && !reduceMotion) {
-    sessionStorage.setItem('sn_seen', '1');
+  if (preloader && !reduceMotion) {
     document.body.style.overflow = 'hidden';
     const preName = preloader.querySelector('.pre-name');
     const preLine = preloader.querySelector('.pre-line');
