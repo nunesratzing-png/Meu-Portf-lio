@@ -455,7 +455,13 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Depoimentos de clientes', d: 'O que dizem quem já trabalhou comigo', u: 'cases.html', k: 'depoimentos clientes recomendações avaliações' },
     { t: 'Showreel em vídeo', d: 'Apresentação em vídeo dos trabalhos e resultados', u: 'cases.html', k: 'vídeo showreel apresentação reel' },
     { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contato calendly whatsapp email e-mail reunião' },
-    { t: 'Canais: LinkedIn, Instagram e YouTube', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais seguir conteúdo' }
+    { t: 'Canais: LinkedIn, Instagram e YouTube', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais seguir conteúdo' },
+    { t: 'Insights — artigos, notícias e biblioteca', d: 'O que penso, o que aprendi e o que recomendo', u: 'insights.html', k: 'insights artigos notícias biblioteca livros feitos' },
+    { t: 'Artigo: O custo invisível da decisão tardia', d: 'Como medir o preço de adiar decisões difíceis', u: 'insights.html', k: 'artigo decisão estratégia custo tardia' },
+    { t: 'Artigo: Indicadores que enganam', d: 'Como ler métricas sem cair nas armadilhas', u: 'insights.html', k: 'artigo indicadores métricas gestão kpi' },
+    { t: 'Artigo: Consultoria não é relatório', d: 'Condução, ritmo e acompanhamento valem mais que PDF', u: 'insights.html', k: 'artigo consultoria relatório método condução' },
+    { t: 'Notícias e novidades', d: 'Cases publicados, agenda e programas novos', u: 'insights.html', k: 'notícias novidades agenda vagas novidade' },
+    { t: 'Biblioteca de livros', d: 'Rumelt, Kahneman, Goldratt e outras leituras essenciais', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' }
   ];
 
   const searchOverlay = document.createElement('div');
@@ -480,6 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (u === 'sobre.html') return 'Sobre';
     if (u === 'servicos.html') return 'Serviços';
     if (u === 'cases.html') return 'Cases';
+    if (u === 'insights.html') return 'Insights';
     return 'Contato';
   };
 
