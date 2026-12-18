@@ -382,6 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.open('https://wa.me/5511999999999?text=' + encodeURIComponent(msg), '_blank');
       drawerForm.reset();
       closeDrawer();
+      showToast('Mensagem pronta no WhatsApp — é só enviar ✓');
     });
   }
 
@@ -433,6 +434,178 @@ document.addEventListener('DOMContentLoaded', () => {
     reel.addEventListener('error', fail);
     if (reel.error) fail();
   }
+
+  /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
+  const SEARCH_INDEX = [
+    { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
+    { t: 'Diagnóstico estratégico', d: 'Radiografia da operação, mapa de gargalos e plano de ação', u: 'servicos.html', k: 'diagnóstico análise gargalos plano 3-6 semanas' },
+    { t: 'Planejamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'servicos.html', k: 'planejamento execução metas indicadores gestão 6-12 meses' },
+    { t: 'Eficiência operacional', d: 'Redução de custos e simplificação de processos', u: 'servicos.html', k: 'eficiência custos processos margem 3-9 meses' },
+    { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipes com foco em autonomia', u: 'servicos.html', k: 'mentoria liderança executivos equipes encontros mensais' },
+    { t: 'Consultoria pontual', d: 'Segunda opinião para decisões relevantes: investimento, expansão, reestruturação', u: 'servicos.html', k: 'segunda opinião decisão investimento expansão reestruturação 1-2 semanas' },
+    { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'servicos.html', k: 'método processo etapas como funciona acompanhamento' },
+    { t: 'Preços e formatos de contratação', d: 'Como funcionam projeto, retainer e hora', u: 'servicos.html', k: 'preço preço valores contratação retainer hora projeto faq orçamento' },
+    { t: 'Primeiro contato — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contato.html', k: 'contato conversa inicial gratuita 30 minutos faq' },
+    { t: 'Sobre mim', d: 'Trajetória, formação e filosofia de trabalho', u: 'sobre.html', k: 'sobre biografia trajetória formação certificações mba' },
+    { t: 'Linha do tempo da carreira', d: 'Marcos da trajetória profissional ano a ano', u: 'sobre.html', k: 'linha do tempo carreira marcos história timeline' },
+    { t: 'Valores', d: 'Rigor, honestidade, parceria e autonomia', u: 'sobre.html', k: 'valores princípios rigor honestidade parceria autonomia' },
+    { t: 'Case: Receita em 12 meses (+32%)', d: 'Reprecificação, rotina comercial e foco nas contas certas', u: 'cases.html', k: 'case receita +32% comercial pricing indústria' },
+    { t: 'Case: Custos operacionais (-18%)', d: 'Revisão de contratos, processos e indicadores por área', u: 'cases.html', k: 'case custos -18% operações serviços compras' },
+    { t: 'Case: Velocidade de entrega (3x)', d: 'Nova rotina de gestão e indicadores no time comercial', u: 'cases.html', k: 'case velocidade entrega 3x ciclo venda comercial' },
+    { t: 'Depoimentos de clientes', d: 'O que dizem quem já trabalhou comigo', u: 'cases.html', k: 'depoimentos clientes recomendações avaliações' },
+    { t: 'Showreel em vídeo', d: 'Apresentação em vídeo dos trabalhos e resultados', u: 'cases.html', k: 'vídeo showreel apresentação reel' },
+    { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contato calendly whatsapp email e-mail reunião' },
+    { t: 'Canais: LinkedIn, Instagram e YouTube', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais seguir conteúdo' }
+  ];
+
+  const searchOverlay = document.createElement('div');
+  searchOverlay.className = 'search-overlay';
+  searchOverlay.innerHTML = '<div class="search-panel" role="dialog" aria-label="Busca do site">'
+    + '<div class="search-head"><span class="s-icon" aria-hidden="true">⌕</span>'
+    + '<input class="search-input" id="searchInput" type="text" placeholder="Buscar serviços, cases, páginas..." autocomplete="off" />'
+    + '<kbd>esc</kbd></div>'
+    + '<div class="search-results" id="searchResults"></div>'
+    + '<div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>'
+    + '</div>';
+  document.body.append(searchOverlay);
+
+  const searchInput = searchOverlay.querySelector('#searchInput');
+  const searchResults = searchOverlay.querySelector('#searchResults');
+  let searchOpen = false;
+  let searchActive = 0;
+  let searchMatches = [];
+
+  const pageLabel = (u) => {
+    if (u === 'index.html') return 'Início';
+    if (u === 'sobre.html') return 'Sobre';
+    if (u === 'servicos.html') return 'Serviços';
+    if (u === 'cases.html') return 'Cases';
+    return 'Contato';
+  };
+
+  const renderSearch = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    searchMatches = q === ''
+      ? SEARCH_INDEX.slice(0, 6)
+      : SEARCH_INDEX.filter((item) => (item.t + ' ' + item.d + ' ' + item.k).toLowerCase().includes(q)).slice(0, 8);
+    searchActive = 0;
+    if (!searchMatches.length) {
+      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "cases" ou "contato".</p>';
+      return;
+    }
+    searchResults.innerHTML = searchMatches.map((item, i) =>
+      '<button class="search-item' + (i === 0 ? ' active' : '') + '" type="button" data-i="' + i + '">'
+      + '<span class="si-title">' + item.t + '</span>'
+      + '<span class="si-desc">' + item.d + '</span>'
+      + '<span class="si-page">' + pageLabel(item.u) + '</span>'
+      + '</button>'
+    ).join('');
+    searchResults.querySelectorAll('.search-item').forEach((btn) => {
+      btn.addEventListener('click', () => goSearch(parseInt(btn.dataset.i, 10)));
+    });
+  };
+
+  const setActiveSearch = () => {
+    searchResults.querySelectorAll('.search-item').forEach((btn, i) => {
+      btn.classList.toggle('active', i === searchActive);
+      if (i === searchActive) btn.scrollIntoView({ block: 'nearest' });
+    });
+  };
+
+  const goSearch = (i) => {
+    const item = searchMatches[i];
+    if (!item) return;
+    closeSearch();
+    sessionStorage.setItem('nav', '1');
+    window.location.href = item.u;
+  };
+
+  const openSearch = () => {
+    searchOpen = true;
+    searchOverlay.classList.add('open');
+    searchInput.value = '';
+    renderSearch();
+    setTimeout(() => searchInput.focus(), 30);
+  };
+  const closeSearch = () => {
+    searchOpen = false;
+    searchOverlay.classList.remove('open');
+  };
+  searchOverlay.addEventListener('click', (e) => {
+    if (e.target === searchOverlay) closeSearch();
+  });
+  searchInput.addEventListener('input', renderSearch);
+
+  const searchTrigger = document.createElement('button');
+  searchTrigger.className = 'search-trigger';
+  searchTrigger.type = 'button';
+  searchTrigger.setAttribute('aria-label', 'Buscar no site (Ctrl+K)');
+  searchTrigger.innerHTML = '<span class="s-icon" aria-hidden="true">⌕</span><span class="s-label">Buscar</span><kbd>/</kbd>';
+  searchTrigger.addEventListener('click', openSearch);
+  const dockLinks = document.querySelector('.dock-links');
+  const legacyNav = document.getElementById('navLinks');
+  if (dockLinks) {
+    dockLinks.prepend(searchTrigger);
+  } else if (legacyNav) {
+    const li = document.createElement('li');
+    li.append(searchTrigger);
+    legacyNav.prepend(li);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (searchOpen) closeSearch(); else openSearch();
+      return;
+    }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    if (e.key === '/' && !typing && !searchOpen) {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (!searchOpen) return;
+    if (e.key === 'Escape') { closeSearch(); return; }
+    if (e.key === 'ArrowDown' && searchMatches.length) {
+      e.preventDefault();
+      searchActive = Math.min(searchActive + 1, searchMatches.length - 1);
+      setActiveSearch();
+    }
+    if (e.key === 'ArrowUp' && searchMatches.length) {
+      e.preventDefault();
+      searchActive = Math.max(searchActive - 1, 0);
+      setActiveSearch();
+    }
+    if (e.key === 'Enter') { goSearch(searchActive); }
+  });
+
+  /* ===== Toast de confirmação ===== */
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  document.body.append(toast);
+  let toastTimer = null;
+  const showToast = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
+  };
+
+  /* ===== Voltar ao topo ===== */
+  const toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.setAttribute('aria-label', 'Voltar ao topo');
+  toTop.innerHTML = '↑';
+  document.body.append(toTop);
+  const toggleToTop = () => toTop.classList.toggle('show', window.scrollY > 600);
+  window.addEventListener('scroll', toggleToTop, { passive: true });
+  toggleToTop();
+  toTop.addEventListener('click', () => {
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   /* ===== Interceptação de links internos (cortina de transição) ===== */
   document.querySelectorAll('a[href]').forEach((link) => {
