@@ -149,9 +149,9 @@ window.initHeroCanvas = () => {
 
   const drawEarth = (t) => {
     const mobile = W < 700;
-    const radius = Math.min(W, H) * (mobile ? 0.85 : 0.62);
-    const top = H * (mobile ? 0.78 : 0.70);
-    const cx = mobile ? W * 0.5 : W * 0.82;
+    const radius = Math.min(W, H) * (mobile ? 1.0 : 0.95);
+    const top = H * (mobile ? 0.66 : 0.48);
+    const cx = mobile ? W * 0.5 : W * 0.68;
     const cy = top + radius;
 
     const halo = ctx.createRadialGradient(cx, top, 0, cx, top, radius * 1.4);
@@ -173,6 +173,18 @@ window.initHeroCanvas = () => {
     ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, W, H);
 
+    const spin = t / 8000;
+    const cosSpin = Math.cos(spin);
+    const sinSpin = Math.sin(spin);
+    const rotatePoint = (x, y) => {
+      const dx = x - cx;
+      const dy = y - cy;
+      return {
+        x: cx + dx * cosSpin - dy * sinSpin,
+        y: cy + dx * sinSpin + dy * cosSpin,
+      };
+    };
+
     const drift = Math.sin(t / 18000) * 0.04;
     const continents = [
       { x: -0.38, y: -0.62, rx: 0.22, ry: 0.10, rot: -0.4 },
@@ -183,8 +195,9 @@ window.initHeroCanvas = () => {
     ];
     ctx.fillStyle = 'rgba(52, 211, 153, 0.38)';
     for (const c of continents) {
+      const center = rotatePoint(cx + (c.x + drift) * radius, cy + c.y * radius);
       ctx.beginPath();
-      ctx.ellipse(cx + (c.x + drift) * radius, cy + c.y * radius, c.rx * radius, c.ry * radius, c.rot, 0, Math.PI * 2);
+      ctx.ellipse(center.x, center.y, c.rx * radius, c.ry * radius, c.rot + spin, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -192,9 +205,16 @@ window.initHeroCanvas = () => {
     ctx.lineWidth = 1;
     for (let i = 1; i <= 3; i++) {
       ctx.beginPath();
-      ctx.ellipse(cx, cy, radius * (i / 4), radius, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, radius * (i / 4), radius, spin + i * 0.3, 0, Math.PI * 2);
       ctx.stroke();
     }
+
+    const shade = ctx.createRadialGradient(cx - radius * 0.35, top + radius * 0.1, radius * 0.15, cx, cy, radius * 1.15);
+    shade.addColorStop(0, 'rgba(9, 9, 11, 0)');
+    shade.addColorStop(0.65, 'rgba(9, 9, 11, 0.12)');
+    shade.addColorStop(1, 'rgba(9, 9, 11, 0.62)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, W, H);
     ctx.restore();
 
     ctx.strokeStyle = `rgba(${EMERALD}, 0.12)`;
@@ -208,11 +228,17 @@ window.initHeroCanvas = () => {
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.stroke();
 
-    const theta = -Math.PI / 2 + Math.sin(t / 7000) * 0.38;
+    const theta = -Math.PI / 2 + Math.sin(t / 7000) * 0.32;
     const px = cx + Math.cos(theta) * radius;
     const py = cy + Math.sin(theta) * radius;
-    const personH = Math.max(20, radius * 0.07);
-    const walk = Math.sin(t / 160);
+    const personH = Math.max(24, radius * 0.05);
+    const walk = Math.sin(t / 150);
+    const direction = Math.cos(t / 7000) >= 0 ? 1 : -1;
+
+    ctx.fillStyle = 'rgba(9, 9, 11, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(px, py, personH * 0.28, personH * 0.09, theta + Math.PI / 2, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.save();
     ctx.translate(px, py);
@@ -223,26 +249,37 @@ window.initHeroCanvas = () => {
     ctx.lineWidth = Math.max(1.5, personH * 0.06);
 
     ctx.beginPath();
-    ctx.moveTo(0, -personH * 0.35);
-    ctx.lineTo(walk * personH * 0.18, 0);
-    ctx.moveTo(0, -personH * 0.35);
-    ctx.lineTo(-walk * personH * 0.18, 0);
+    ctx.moveTo(0, -personH * 0.30);
+    ctx.lineTo(direction * walk * personH * 0.14, -personH * 0.15);
+    ctx.lineTo(direction * walk * personH * 0.22, 0);
+    ctx.moveTo(0, -personH * 0.30);
+    ctx.lineTo(-direction * walk * personH * 0.14, -personH * 0.15);
+    ctx.lineTo(-direction * walk * personH * 0.22, 0);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(0, -personH * 0.35);
-    ctx.lineTo(0, -personH * 0.72);
+    ctx.moveTo(0, -personH * 0.30);
+    ctx.quadraticCurveTo(direction * personH * 0.02, -personH * 0.48, direction * personH * 0.16, -personH * 0.58);
+    ctx.lineTo(direction * personH * 0.26, -personH * 0.54);
+    ctx.quadraticCurveTo(direction * personH * 0.10, -personH * 0.40, 0, -personH * 0.30);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(direction * personH * 0.18, -personH * 0.56);
+    ctx.lineTo(direction * (personH * 0.10 + walk * personH * 0.20), -personH * 0.20);
+    ctx.moveTo(direction * personH * 0.18, -personH * 0.56);
+    ctx.lineTo(direction * (personH * 0.10 - walk * personH * 0.20), -personH * 0.22);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(0, -personH * 0.65);
-    ctx.lineTo(walk * personH * 0.16, -personH * 0.42);
-    ctx.moveTo(0, -personH * 0.65);
-    ctx.lineTo(-walk * personH * 0.16, -personH * 0.42);
-    ctx.stroke();
-
+    ctx.arc(direction * personH * 0.30, -personH * 0.74, personH * 0.11, 0, Math.PI * 2);
+    ctx.fill();
     ctx.beginPath();
-    ctx.arc(0, -personH * 0.86, personH * 0.11, 0, Math.PI * 2);
+    ctx.moveTo(direction * personH * 0.36, -personH * 0.76);
+    ctx.lineTo(direction * personH * 0.44, -personH * 0.73);
+    ctx.lineTo(direction * personH * 0.36, -personH * 0.70);
+    ctx.closePath();
     ctx.fill();
     ctx.restore();
   };
