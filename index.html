@@ -3,48 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seu Nome — Consultoria</title>
-  <meta name="description" content="Consultoria estratégica para empresas que buscam resultado. Conheça minha trajetória, serviços, cases e agende uma conversa." />
+  <title>Seu Nome — Consultoria Estratégica</title>
+  <meta name="description" content="Consultoria estratégica para empresas que buscam resultado. Diagnóstico, plano e execução lado a lado." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B1B2B'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23C9A227' font-family='serif'>S</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a1826'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23c9a227' font-family='serif'>S</text></svg>" />
 </head>
 <body>
+  <div class="curtain"></div>
+
   <header class="topbar">
     <nav class="nav container">
-      <a class="logo" href="#inicio">Seu&nbsp;Nome<span class="logo-sub">Consultoria</span></a>
+      <a class="logo" href="index.html">Seu&nbsp;Nome<span class="logo-sub">Consultoria</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#metodo">Método</a></li>
-        <li><a href="#cases">Cases</a></li>
-        <li><a href="#depoimentos">Depoimentos</a></li>
-        <li><a href="#insights">Insights</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a class="nav-cta" href="#contato">Agendar conversa</a></li>
+        <li><a class="active" href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="cases.html">Cases</a></li>
+        <li><a class="nav-cta" href="contato.html">Agendar conversa</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section class="hero" id="inicio">
+    <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="hero-eyebrow">Consultoria estratégica</p>
-          <h1>Decisões melhores.<br /><span class="highlight">Resultados mensuráveis.</span></h1>
+          <p class="hero-eyebrow reveal visible">Consultoria estratégica</p>
+          <h1>
+            <span class="line"><span>Decisões melhores.</span></span>
+            <span class="line"><span class="highlight">Resultados mensuráveis.</span></span>
+          </h1>
           <p class="hero-sub">
             Ajudo empresas a enxergar com clareza, decidir com método e executar
-            com disciplina. Substitua esta frase pela sua proposta de valor em
-            uma linha — o que você entrega e para quem.
+            com disciplina. Troque esta frase pela sua proposta de valor — o que
+            você entrega e para quem.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contato">Agendar uma conversa</a>
-            <a class="btn btn-ghost" href="#servicos">Conhecer os serviços</a>
+            <a class="btn btn-primary" href="contato.html">Agendar uma conversa</a>
+            <a class="btn btn-ghost" href="servicos.html">Conhecer os serviços</a>
           </div>
           <ul class="socials">
             <li><a href="https://linkedin.com/in/seuusuario" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -54,230 +56,109 @@
         </div>
         <div class="hero-photo">
           <div class="avatar"><img src="img/foto.jpg" alt="Seu Nome, consultor" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'SN'}))" /></div>
-          <p class="avatar-hint">Substitua por sua foto profissional: <code>img/foto.jpg</code></p>
+          <p class="avatar-hint">Sua foto profissional: <code>img/foto.jpg</code></p>
         </div>
       </div>
       <div class="container">
-        <div class="stats">
+        <div class="stats reveal">
           <div class="stat"><strong data-count="15">0</strong><span>anos de experiência</span></div>
           <div class="stat"><strong data-count="120">0</strong><span>projetos entregues</span></div>
           <div class="stat"><strong data-count="40">0</strong><span>clientes atendidos</span></div>
-          <div class="stat"><strong>R$ 0</strong><span>de impacto gerado*</span></div>
-        </div>
-        <p class="stats-note">*Troque os números pelos seus — eles animam quando entram na tela.</p>
-      </div>
-    </section>
-
-    <section class="section" id="sobre">
-      <div class="container about-grid">
-        <div class="about-photo">
-          <div class="frame"><img src="img/foto.jpg" alt="Seu Nome" onerror="this.style.display='none'" /></div>
-        </div>
-        <div>
-          <h2>Quem sou</h2>
-          <p>
-            Escreva aqui sua trajetória em 2–3 parágrafos: de onde vem sua
-            experiência, em que tipo de empresa você atuou, qual problema você
-            resolve melhor e por que os clientes confiam no seu trabalho.
-          </p>
-          <p>
-            Fale de formação, certificações e da sua filosofia de trabalho.
-            Consultoria é confiança — esta seção é onde ela começa a se construir.
-          </p>
-          <ul class="credentials">
-            <li>🎓 Formação / pós-graduação (ex.: MBA em Estratégia)</li>
-            <li>📜 Certificações (ex.: PMP, CFA, LSS Black Belt)</li>
-            <li>🏢 Empresas e setores em que atuou</li>
-            <li>🎤 Palestras, docência ou publicações</li>
-          </ul>
+          <div class="stat"><strong>98%</strong><span>de clientes recorrentes</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark" id="servicos">
-      <div class="container">
-        <p class="kicker">Serviços</p>
-        <h2>Como eu posso ajudar</h2>
-        <p class="section-sub">Substitua os exemplos pelas suas frentes de trabalho reais.</p>
-        <div class="cards">
-          <article class="card">
+    <section class="section">
+      <div class="container center">
+        <p class="kicker reveal">Frentes de trabalho</p>
+        <h2 class="reveal">Onde eu gero mais valor</h2>
+        <p class="section-sub reveal">Três frentes principais — e cada uma com método próprio. <a href="servicos.html"><strong>Ver todos os serviços →</strong></a></p>
+        <div class="cards cards-light">
+          <article class="card reveal" style="--d:0s">
             <p class="card-num">01</p>
             <h3>Diagnóstico estratégico</h3>
             <p>Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.</p>
           </article>
-          <article class="card">
+          <article class="card reveal" style="--d:0.12s">
             <p class="card-num">02</p>
             <h3>Planejamento e execução</h3>
             <p>Do plano à prática: metas, indicadores e rotinas de gestão para que a estratégia saia do papel.</p>
           </article>
-          <article class="card">
+          <article class="card reveal" style="--d:0.24s">
             <p class="card-num">03</p>
             <h3>Eficiência operacional</h3>
             <p>Redução de custos e simplificação de processos, preservando qualidade e a experiência do cliente.</p>
           </article>
-          <article class="card">
-            <p class="card-num">04</p>
-            <h3>Mentoria de lideranças</h3>
-            <p>Desenvolvimento de executivos e equipes, com acompanhamento próximo e foco em autonomia.</p>
-          </article>
-          <article class="card">
-            <p class="card-num">05</p>
-            <h3>Consultoria pontual</h3>
-            <p>Segunda opinião especializada para decisões relevantes: investimento, expansão, reestruturação.</p>
-          </article>
-          <article class="card card-cta">
-            <h3>Não sabe qual é o seu caso?</h3>
-            <p>Uma conversa de 30 minutos, sem compromisso, deixa claro.</p>
-            <a class="btn btn-primary" href="#contato">Agendar agora</a>
-          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="metodo">
+    <section class="section section-dark">
       <div class="container">
-        <p class="kicker">Método</p>
-        <h2>Como eu trabalho</h2>
-        <p class="section-sub">Um processo transparente, do primeiro contato ao resultado.</p>
+        <p class="kicker reveal">Método</p>
+        <h2 class="reveal">Um processo transparente, do primeiro contato ao resultado</h2>
+        <p class="section-sub reveal">Nada de receita de bolo: cada empresa é um caso. Mas o caminho é sempre claro.</p>
         <ol class="steps">
-          <li class="step">
-            <h3>Escuta e diagnóstico</h3>
-            <p>Entendo o contexto, os números e as pessoas. Nada de receita de bolo: cada empresa é um caso.</p>
-          </li>
-          <li class="step">
-            <h3>Hipóteses e plano</h3>
-            <p>Traduzo o diagnóstico em um plano com prioridades, prazos e responsáveis definidos.</p>
-          </li>
-          <li class="step">
-            <h3>Execução lado a lado</h3>
-            <p>Acompanho de perto: reuniões de ritmo, indicadores e ajustes de rota quando necessário.</p>
-          </li>
-          <li class="step">
-            <h3>Resultado e autonomia</h3>
-            <p>Consolido o resultado e deixo o time preparado para sustentá-lo sem depender de mim.</p>
-          </li>
+          <li class="step reveal" style="--d:0s"><h3>Escuta e diagnóstico</h3><p>Entendo o contexto, os números e as pessoas por trás do problema.</p></li>
+          <li class="step reveal" style="--d:0.1s"><h3>Hipóteses e plano</h3><p>Prioridades, prazos e responsáveis definidos com você.</p></li>
+          <li class="step reveal" style="--d:0.2s"><h3>Execução lado a lado</h3><p>Reuniões de ritmo, indicadores e ajustes de rota.</p></li>
+          <li class="step reveal" style="--d:0.3s"><h3>Resultado e autonomia</h3><p>O time fica preparado para sustentar o resultado sozinho.</p></li>
         </ol>
+        <div class="center" style="margin-top:36px">
+          <a class="btn btn-gold reveal" href="servicos.html">Ver o método completo</a>
+        </div>
       </div>
     </section>
 
-    <section class="section section-dark" id="cases">
+    <section class="section">
       <div class="container">
-        <p class="kicker">Cases</p>
-        <h2>Resultados que falam por si</h2>
-        <p class="section-sub">Substitua pelos seus cases reais — sempre com número.</p>
-        <div class="cases">
-          <article class="case">
-            <p class="case-result">+32%</p>
+        <p class="kicker reveal">Cases em destaque</p>
+        <h2 class="reveal">Resultados que falam por si</h2>
+        <p class="section-sub reveal">Cada número abaixo é um trabalho real. <a href="cases.html"><strong>Ver todos os cases →</strong></a></p>
+        <article class="case-wide reveal">
+          <p class="case-result">+32%</p>
+          <div>
             <h3>Receita em 12 meses</h3>
-            <p>Sector, porte da empresa e, em uma linha, o que foi feito para chegar a esse resultado.</p>
-          </article>
-          <article class="case">
-            <p class="case-result">-18%</p>
+            <p>Descreva aqui o contexto: setor, porte da empresa e, em uma linha, o que foi feito para chegar a esse resultado.</p>
+          </div>
+        </article>
+        <article class="case-wide reveal" style="--d:0.1s">
+          <p class="case-result">-18%</p>
+          <div>
             <h3>Custos operacionais</h3>
             <p>Descreva o contexto, a alavanca principal e o prazo da entrega.</p>
-          </article>
-          <article class="case">
-            <p class="case-result">3x</p>
-            <h3>Velocidade de entrega</h3>
-            <p>O que travava o processo e como a nova rotina de gestão mudou o jogo.</p>
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section" id="depoimentos">
+    <section class="section section-paper">
       <div class="container">
-        <p class="kicker">Depoimentos</p>
-        <h2>O que dizem os clientes</h2>
+        <p class="kicker reveal">Depoimentos</p>
+        <h2 class="reveal">O que dizem os clientes</h2>
         <div class="testimonials">
-          <figure class="testimonial">
-            <blockquote>
-              "Escreva aqui um depoimento real de um cliente: o problema que ele
-              tinha, o que mudou depois do trabalho e por que recomendaria."
-            </blockquote>
+          <figure class="testimonial reveal">
+            <blockquote>"Escreva aqui um depoimento real: o problema que o cliente tinha, o que mudou depois do trabalho e por que ele recomendaria."</blockquote>
             <figcaption><strong>Nome do cliente</strong><span>Cargo — Empresa</span></figcaption>
           </figure>
-          <figure class="testimonial">
-            <blockquote>
-              "Segundo depoimento. Peça autorização antes de publicar; nome e
-              empresa real valem mais que elogios anônimos."
-            </blockquote>
+          <figure class="testimonial reveal" style="--d:0.12s">
+            <blockquote>"Segundo depoimento. Nome e empresa real valem mais que elogios anônimos — peça autorização antes de publicar."</blockquote>
             <figcaption><strong>Nome do cliente</strong><span>Cargo — Empresa</span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark" id="insights">
-      <div class="container">
-        <p class="kicker">Insights</p>
-        <h2>Leituras e conteúdo</h2>
-        <p class="section-sub">Artigos, entrevistas e indicações — conteúdo gera autoridade.</p>
-        <ul class="link-list">
-          <li>
-            <a href="https://exemplo.com" target="_blank" rel="noopener">
-              <strong>Título do seu artigo ou post 1</strong>
-              <span>Uma linha sobre o que o leitor vai levar daquele conteúdo.</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://exemplo.com" target="_blank" rel="noopener">
-              <strong>Título do seu artigo ou post 2</strong>
-              <span>Uma linha sobre o que o leitor vai levar daquele conteúdo.</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://exemplo.com" target="_blank" rel="noopener">
-              <strong>Indicação de leitura, podcast ou vídeo</strong>
-              <span>Páginas e conteúdos que você recomenda a quem te segue.</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container narrow">
-        <p class="kicker">Perguntas frequentes</p>
-        <h2>Antes de falar comigo</h2>
-        <details class="faq-item">
-          <summary>Como funciona o primeiro contato?</summary>
-          <p>Explique aqui: uma conversa de 30 minutos, sem custo e sem compromisso, para entender se há encaixe.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Como são os preços?</summary>
-          <p>Descreva seu modelo: por projeto, por mês (retainer) ou por hora. Você não precisa de valores aqui — só do formato.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Você atende remotamente?</summary>
-          <p>Responda se atende presencial, remoto ou híbrido, e em quais cidades/regiões.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Em quanto tempo vejo resultado?</summary>
-          <p>Use esta resposta para alinhar expectativas de prazo com honestidade.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="section section-cta" id="contato">
+    <section class="section-cta">
       <div class="container narrow contact">
-        <p class="kicker kicker-gold">Próximo passo</p>
-        <h2>Vamos conversar sobre o seu desafio?</h2>
-        <p>
-          Me conte em poucas linhas o que você quer resolver. Respondo em até
-          um dia útil — e, se fizer sentido, agendamos 30 minutos.
-        </p>
-        <div class="contact-grid">
-          <a class="btn btn-primary" href="https://calendly.com/seuusuario/30min" target="_blank" rel="noopener">📅 Agendar pelo calendário</a>
-          <a class="btn btn-gold" href="https://wa.me/5511999999999" target="_blank" rel="noopener">💬 WhatsApp</a>
-          <a class="btn btn-ghost-light" href="mailto:seuemail@exemplo.com">✉️ seuemail@exemplo.com</a>
+        <p class="kicker kicker-gold" style="color:var(--gold-soft)">Próximo passo</p>
+        <h2 class="reveal">Vamos conversar sobre o seu desafio?</h2>
+        <p class="reveal">Me conte em poucas linhas o que você quer resolver. Respondo em até um dia útil — e, se fizer sentido, agendamos 30 minutos.</p>
+        <div class="contact-grid reveal">
+          <a class="btn btn-primary" href="contato.html">Agendar pelo calendário</a>
+          <a class="btn btn-ghost" href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
         </div>
-        <ul class="socials socials-center">
-          <li><a href="https://linkedin.com/in/seuusuario" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://instagram.com/seuusuario" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://github.com/seuusuario" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://youtube.com/@seucanal" target="_blank" rel="noopener">YouTube</a></li>
-        </ul>
       </div>
     </section>
   </main>
@@ -289,9 +170,10 @@
         <p class="footer-tag">Consultoria estratégica para resultados reais.</p>
       </div>
       <div class="footer-links">
-        <a href="#servicos">Serviços</a>
-        <a href="#cases">Cases</a>
-        <a href="#contato">Contato</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="cases.html">Cases</a>
+        <a href="contato.html">Contato</a>
       </div>
       <p class="footer-copy">© <span id="year"></span> Seu Nome. Todos os direitos reservados.</p>
     </div>
