@@ -7,6 +7,7 @@ window.initHeroCanvas = () => {
 
   const media = canvas.closest('.hero-media') || canvas.parentElement;
   const toggle = document.getElementById('videoToggle');
+  const hominid = document.getElementById('hominid');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interactive = window.matchMedia('(pointer: fine)').matches && !reduceMotion;
   const EMERALD = '16, 185, 129';
@@ -351,6 +352,19 @@ window.initHeroCanvas = () => {
     const personH = Math.max(48, radius * 0.11);
     const walk = Math.sin(t / 130);
     const bob = Math.abs(Math.sin(t / 130)) * personH * 0.035;
+
+    const hominidReady = hominid && hominid.complete && hominid.naturalWidth > 0;
+    if (hominidReady) {
+      const height = Math.max(140, radius * 0.32);
+      const rotation = theta + Math.PI / 2 + Math.sin(t / 130) * 0.03;
+      hominid.style.display = 'block';
+      hominid.style.height = `${height}px`;
+      hominid.style.left = `${px}px`;
+      hominid.style.top = `${py - bob}px`;
+      hominid.style.transform = `translate(-50%, -100%) rotate(${rotation}rad) scaleX(-1)`;
+      return;
+    }
+    if (hominid) hominid.style.display = 'none';
 
     const aura = ctx.createRadialGradient(px, py - personH * 0.4, 0, px, py - personH * 0.4, personH * 1.1);
     aura.addColorStop(0, 'rgba(52, 211, 153, 0.28)');
