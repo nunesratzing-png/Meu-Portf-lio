@@ -15,6 +15,8 @@ window.initHeroCanvas = () => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const particles = [];
   const meteors = [];
+  let earthTexture = null;
+  let cloudsTexture = null;
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   let W = 0;
   let H = 0;
@@ -23,6 +25,22 @@ window.initHeroCanvas = () => {
   let visible = true;
   let lastTime = null;
   let nextMeteorAt = 1200;
+
+  const prepareTexture = (image) => {
+    const wrapped = document.createElement('canvas');
+    wrapped.width = image.width * 2;
+    wrapped.height = image.height;
+    const wrappedCtx = wrapped.getContext('2d');
+    wrappedCtx.drawImage(image, 0, 0);
+    wrappedCtx.drawImage(image, image.width, 0);
+    return wrapped;
+  };
+
+  const loadTexture = (src, onload) => {
+    const image = new Image();
+    image.onload = () => onload(prepareTexture(image));
+    image.src = src;
+  };
 
   const patterns = {
     andromeda: {
@@ -194,80 +212,111 @@ window.initHeroCanvas = () => {
     ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, W, H);
 
-    const spin = 0.8 + t / 8000;
-    const project = (lon, lat) => {
-      const lambda = lon * Math.PI / 180 + spin;
-      const phi = lat * Math.PI / 180;
-      return {
-        x: Math.cos(phi) * Math.sin(lambda),
-        y: Math.sin(phi),
-        z: Math.cos(phi) * Math.cos(lambda),
-      };
-    };
-    const clipPolygon = (points) => {
-      const result = [];
-      for (let i = 0; i < points.length; i++) {
-        const a = points[i];
-        const b = points[(i + 1) % points.length];
-        const aIn = a.z >= 0;
-        const bIn = b.z >= 0;
-        if (aIn) result.push(a);
-        if (aIn !== bIn) {
-          const ratio = a.z / (a.z - b.z);
-          result.push({
-            x: a.x + (b.x - a.x) * ratio,
-            y: a.y + (b.y - a.y) * ratio,
-            z: 0,
-          });
-        }
+    const drawTextureStrips = (texture, offset, alpha) => {
+      const strips = 160;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      for (let i = 0; i < strips; i++) {
+        const x0 = -1 + (i / strips) * 2;
+        const x1 = -1 + ((i + 1) / strips) * 2;
+        const xMid = (x0 + x1) / 2;
+        const yMax = Math.sqrt(Math.max(0, 1 - xMid * xMid));
+        if (yMax <= 0) continue;
+        let u = (Math.asin(xMid) / (2 * Math.PI) + 0.5 + offset) % 1;
+        if (u < 0) u += 1;
+        const srcX = u * (texture.width / 2);
+        const srcW = texture.width / (4 * strips);
+        const destX = cx + x0 * radius;
+        const destW = (x1 - x0) * radius + 1;
+        const destY = cy - radius * yMax;
+        const destH = 2 * radius * yMax;
+        ctx.drawImage(texture, srcX, 0, srcW, texture.height, destX, destY, destW, destH);
       }
-      return result;
+      ctx.restore();
     };
-    const fills = [
-      'rgba(52, 211, 153, 0.42)',
-      'rgba(16, 185, 129, 0.38)',
-      'rgba(34, 197, 94, 0.36)',
-    ];
-    earthContinents.forEach((continent, index) => {
-      const polygon = clipPolygon(continent.map(([lon, lat]) => project(lon, lat)));
-      if (polygon.length < 3) return;
-      ctx.beginPath();
-      polygon.forEach((point, pointIndex) => {
-        const x = cx + point.x * radius;
-        const y = cy - point.y * radius;
-        if (pointIndex === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fillStyle = fills[index % fills.length];
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(9, 127, 91, 0.35)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    });
 
-    const rotatePoint = (x, y, angle) => {
-      const dx = x - cx;
-      const dy = y - cy;
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
-      return {
-        x: cx + dx * cos - dy * sin,
-        y: cy + dx * sin + dy * cos,
+    const spin = 0.8 + t / 8000;
+    if (earthTexture) {
+      drawTextureStrips(earthTexture, (t / 50000) % 1, 1);
+    } else {
+      const project = (lon, lat) => {
+        const lambda = lon * Math.PI / 180 + spin;
+        const phi = lat * Math.PI / 180;
+        return {
+          x: Math.cos(phi) * Math.sin(lambda),
+          y: Math.sin(phi),
+          z: Math.cos(phi) * Math.cos(lambda),
+        };
       };
-    };
-    const clouds = [
-      { x: -0.42, y: -0.58, rx: 0.24, ry: 0.035, rot: 0.2 },
-      { x: -0.05, y: -0.48, rx: 0.30, ry: 0.04, rot: -0.15 },
-      { x: 0.32, y: -0.60, rx: 0.22, ry: 0.03, rot: 0.25 },
-      { x: 0.48, y: -0.42, rx: 0.18, ry: 0.03, rot: -0.2 },
-    ];
-    ctx.fillStyle = `rgba(${STAR}, 0.10)`;
-    for (const cloud of clouds) {
-      const center = rotatePoint(cx + cloud.x * radius, cy + cloud.y * radius, spin * 0.6);
-      ctx.beginPath();
-      ctx.ellipse(center.x, center.y, cloud.rx * radius, cloud.ry * radius, cloud.rot + spin * 0.6, 0, Math.PI * 2);
-      ctx.fill();
+      const clipPolygon = (points) => {
+        const result = [];
+        for (let i = 0; i < points.length; i++) {
+          const a = points[i];
+          const b = points[(i + 1) % points.length];
+          const aIn = a.z >= 0;
+          const bIn = b.z >= 0;
+          if (aIn) result.push(a);
+          if (aIn !== bIn) {
+            const ratio = a.z / (a.z - b.z);
+            result.push({
+              x: a.x + (b.x - a.x) * ratio,
+              y: a.y + (b.y - a.y) * ratio,
+              z: 0,
+            });
+          }
+        }
+        return result;
+      };
+      const fills = [
+        'rgba(52, 211, 153, 0.42)',
+        'rgba(16, 185, 129, 0.38)',
+        'rgba(34, 197, 94, 0.36)',
+      ];
+      earthContinents.forEach((continent, index) => {
+        const polygon = clipPolygon(continent.map(([lon, lat]) => project(lon, lat)));
+        if (polygon.length < 3) return;
+        ctx.beginPath();
+        polygon.forEach((point, pointIndex) => {
+          const x = cx + point.x * radius;
+          const y = cy - point.y * radius;
+          if (pointIndex === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = fills[index % fills.length];
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(9, 127, 91, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    }
+
+    if (cloudsTexture) {
+      drawTextureStrips(cloudsTexture, (t / 70000 + 0.2) % 1, 0.45);
+    } else {
+      const rotatePoint = (x, y, angle) => {
+        const dx = x - cx;
+        const dy = y - cy;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        return {
+          x: cx + dx * cos - dy * sin,
+          y: cy + dx * sin + dy * cos,
+        };
+      };
+      const clouds = [
+        { x: -0.42, y: -0.58, rx: 0.24, ry: 0.035, rot: 0.2 },
+        { x: -0.05, y: -0.48, rx: 0.30, ry: 0.04, rot: -0.15 },
+        { x: 0.32, y: -0.60, rx: 0.22, ry: 0.03, rot: 0.25 },
+        { x: 0.48, y: -0.42, rx: 0.18, ry: 0.03, rot: -0.2 },
+      ];
+      ctx.fillStyle = `rgba(${STAR}, 0.10)`;
+      for (const cloud of clouds) {
+        const center = rotatePoint(cx + cloud.x * radius, cy + cloud.y * radius, spin * 0.6);
+        ctx.beginPath();
+        ctx.ellipse(center.x, center.y, cloud.rx * radius, cloud.ry * radius, cloud.rot + spin * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     const highlight = ctx.createRadialGradient(cx - radius * 0.35, top + radius * 0.05, 0, cx - radius * 0.35, top + radius * 0.05, radius * 0.8);
@@ -295,13 +344,20 @@ window.initHeroCanvas = () => {
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.stroke();
 
-    const theta = -Math.PI / 2 + Math.sin(t / 7000) * 0.32;
+    const cycle = (0.35 + t / 24000) % 1;
+    const theta = -Math.PI + cycle * Math.PI;
     const px = cx + Math.cos(theta) * radius;
     const py = cy + Math.sin(theta) * radius;
-    const personH = Math.max(34, radius * 0.08);
+    const personH = Math.max(48, radius * 0.11);
     const walk = Math.sin(t / 130);
     const bob = Math.sin(t / 65) * personH * 0.025;
-    const direction = Math.cos(t / 7000) >= 0 ? 1 : -1;
+    const direction = 1;
+
+    const aura = ctx.createRadialGradient(px, py - personH * 0.4, 0, px, py - personH * 0.4, personH * 1.1);
+    aura.addColorStop(0, 'rgba(52, 211, 153, 0.28)');
+    aura.addColorStop(1, 'rgba(52, 211, 153, 0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(px - personH * 1.1, py - personH * 1.5, personH * 2.2, personH * 2.2);
 
     ctx.fillStyle = 'rgba(9, 9, 11, 0.25)';
     ctx.beginPath();
@@ -311,8 +367,8 @@ window.initHeroCanvas = () => {
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(theta + Math.PI / 2);
-    ctx.strokeStyle = '#09090B';
-    ctx.fillStyle = '#09090B';
+    ctx.strokeStyle = '#10B981';
+    ctx.fillStyle = '#34D399';
     ctx.lineCap = 'round';
     ctx.lineWidth = Math.max(1.5, personH * 0.055);
 
@@ -340,9 +396,11 @@ window.initHeroCanvas = () => {
     ctx.lineTo(direction * (personH * 0.10 - walk * personH * 0.28), -personH * 0.22 - bob);
     ctx.stroke();
 
+    ctx.fillStyle = '#A7F3D0';
     ctx.beginPath();
     ctx.arc(direction * personH * 0.30, -personH * 0.74 - bob, personH * 0.11, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = '#34D399';
     ctx.beginPath();
     ctx.moveTo(direction * personH * 0.36, -personH * 0.76 - bob);
     ctx.lineTo(direction * personH * 0.44, -personH * 0.73 - bob);
@@ -654,5 +712,15 @@ window.initHeroCanvas = () => {
   window.addEventListener('resize', resize, { passive: true });
   resize();
   setToggle();
+  if (variantName === 'inicio') {
+    loadTexture('img/earth.jpg', (texture) => {
+      earthTexture = texture;
+      draw(0);
+    });
+    loadTexture('img/earth-clouds.png', (texture) => {
+      cloudsTexture = texture;
+      draw(0);
+    });
+  }
   if (!reduceMotion) start();
 };
