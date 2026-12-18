@@ -12,6 +12,14 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a1826'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23c9a227' font-family='serif'>S</text></svg>" />
 </head>
 <body class="dark-page">
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <p class="pre-name">SEU <em>NOME</em></p>
+      <p class="pre-count" id="preCount">0</p>
+      <div class="pre-bar" id="preBar"><span></span></div>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
   <div class="curtain"></div>
   <div class="progress"></div>
 
@@ -102,10 +110,23 @@
       </div>
     </section>
 
-    <section class="section" style="border-top:1px solid var(--line-light)">
+    <section class="section" style="padding-top:0">
       <div class="container">
         <div class="sec-head reveal">
           <span class="sec-num">03</span>
+          <p class="tag">Showreel</p>
+        </div>
+        <div class="video-frame reveal" id="reelFrame">
+          <video id="reel" playsinline controls preload="metadata" poster="img/reel-poster.jpg" src="video/showreel.mp4"></video>
+        </div>
+        <p class="video-hint">Para publicar seu vídeo: crie a pasta <code>video/</code> e envie o arquivo <code>showreel.mp4</code> — ou me diga o link do YouTube que eu incorporo aqui.</p>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:1px solid var(--line-light)">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-num">04</span>
           <p class="tag">Depoimentos</p>
         </div>
         <figure class="quote-big reveal">
@@ -137,6 +158,13 @@
       </div>
     </section>
   </main>
+
+  <div class="case-float" id="caseFloat" aria-hidden="true">
+    <div class="cf-card">
+      <img src="img/case-1.jpg" alt="" onerror="this.style.display='none'" />
+      <span class="cf-num"></span>
+    </div>
+  </div>
 
   <footer class="footer">
     <div class="container">
