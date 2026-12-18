@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seu Nome — Portfólio</title>
+  <meta name="description" content="Portfólio pessoal: quem sou, o que faço, meus projetos, meus valores e como falar comigo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container">
+      <a class="logo" href="#inicio">seunome<span class="logo-dot">.site</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#valores">Valores</a></li>
+        <li><a href="#faco">O que faço</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#links">Links</a></li>
+        <li><a class="nav-cta" href="#contato">Contato</a></li>
+        <li>
+          <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro/escuro">🌙</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Olá, tudo bem? 👋</p>
+          <h1>Eu sou <span class="highlight">Seu Nome</span></h1>
+          <p class="hero-sub">
+            Escreva aqui uma frase curta sobre você. Ex.: "crio coisas na internet,
+            gosto de tecnologia e de compartilhar o que aprendo."
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">Ver meus projetos</a>
+            <a class="btn btn-ghost" href="#contato">Falar comigo</a>
+          </div>
+          <ul class="socials" id="socials">
+            <li><a href="https://instagram.com/seuusuario" target="_blank" rel="noopener">📷 Instagram</a></li>
+            <li><a href="https://github.com/seuusuario" target="_blank" rel="noopener">💻 GitHub</a></li>
+            <li><a href="https://linkedin.com/in/seuusuario" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+            <li><a href="https://youtube.com/@seucanal" target="_blank" rel="noopener">▶️ YouTube</a></li>
+          </ul>
+        </div>
+        <div class="hero-photo">
+          <div class="avatar">🙂</div>
+          <p class="avatar-hint">(troque por sua foto: <code>img/foto.jpg</code>)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <h2>Sobre mim</h2>
+        <div class="about-grid">
+          <p>
+            Escreva aqui um ou dois parágrafos sobre quem você é, de onde você é e
+            o que te move. Fale como se estivesse conversando com alguém que acabou
+            de conhecer. Este texto é só um exemplo para você substituir depois.
+          </p>
+          <p>
+            Você pode falar dos seus hobbies, do que está estudando agora, do que
+            já fez na vida e do que quer fazer daqui pra frente. Quanto mais
+            "você" o texto for, melhor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="valores">
+      <div class="container">
+        <h2>Meus valores</h2>
+        <p class="section-sub">O que guia o que eu faço, dentro e fora da internet.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon">🤝</span>
+            <h3>Honestidade</h3>
+            <p>Escreva aqui em uma frase o que esse valor significa para você.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">🌱</span>
+            <h3>Crescimento</h3>
+            <p>Escreva aqui em uma frase o que esse valor significa para você.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">🧠</span>
+            <h3>Curiosidade</h3>
+            <p>Escreva aqui em uma frase o que esse valor significa para você.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">❤️</span>
+            <h3>Generosidade</h3>
+            <p>Escreva aqui em uma frase o que esse valor significa para você.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faco">
+      <div class="container">
+        <h2>O que eu faço</h2>
+        <p class="section-sub">Coisas que eu crio, estudo ou pratico no dia a dia.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon">🛠️</span>
+            <h3>Exemplo: faço X</h3>
+            <p>Descreva em 1–2 frases essa atividade. O que você entrega? Para quem?</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">🎬</span>
+            <h3>Exemplo: crio Y</h3>
+            <p>Descreva em 1–2 frases essa atividade. O que você entrega? Para quem?</p>
+          </article>
+          <article class="card">
+            <span class="card-icon">📚</span>
+            <h3>Exemplo: estudo Z</h3>
+            <p>Descreva em 1–2 frases essa atividade. O que você entrega? Para quem?</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projetos">
+      <div class="container">
+        <h2>Projetos</h2>
+        <p class="section-sub">Alguns dos trabalhos e ideias que já coloquei no mundo.</p>
+        <div class="cards">
+          <article class="card project">
+            <h3>Nome do projeto 1</h3>
+            <p>Uma descrição curta do que é o projeto e por que ele existe.</p>
+            <div class="project-links">
+              <a href="https://exemplo.com" target="_blank" rel="noopener">🔗 Ver online</a>
+              <a href="https://exemplo.com" target="_blank" rel="noopener">📂 Repositório</a>
+            </div>
+          </article>
+          <article class="card project">
+            <h3>Nome do projeto 2</h3>
+            <p>Uma descrição curta do que é o projeto e por que ele existe.</p>
+            <div class="project-links">
+              <a href="https://exemplo.com" target="_blank" rel="noopener">🔗 Ver online</a>
+            </div>
+          </article>
+          <article class="card project">
+            <h3>Nome do projeto 3</h3>
+            <p>Uma descrição curta do que é o projeto e por que ele existe.</p>
+            <div class="project-links">
+              <a href="https://exemplo.com" target="_blank" rel="noopener">🔗 Ver online</a>
+              <a href="https://exemplo.com" target="_blank" rel="noopener">📂 Repositório</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <div class="container">
+        <h2>Links interessantes</h2>
+        <p class="section-sub">Coisas que eu gosto de ler, ouvir, assistir ou indicar.</p>
+        <ul class="link-list">
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">
+              <strong>Título do link 1</strong>
+              <span>Uma linha explicando por que vale a pena conferir.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">
+              <strong>Título do link 2</strong>
+              <span>Uma linha explicando por que vale a pena conferir.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://exemplo.com" target="_blank" rel="noopener">
+              <strong>Título do link 3</strong>
+              <span>Uma linha explicando por que vale a pena conferir.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contato">
+      <div class="container contact">
+        <h2>Vamos conversar?</h2>
+        <p>
+          Me chama em qualquer uma dessas redes — respondo quando puder.
+          Se preferir e-mail, é só clicar no botão abaixo.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:seuemail@exemplo.com">✉️ Mandar e-mail</a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://instagram.com/seuusuario" target="_blank" rel="noopener">📷 Instagram</a></li>
+          <li><a href="https://github.com/seuusuario" target="_blank" rel="noopener">💻 GitHub</a></li>
+          <li><a href="https://linkedin.com/in/seuusuario" target="_blank" rel="noopener">💼 LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Seu Nome · Feito com ♥ e HTML puro.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
