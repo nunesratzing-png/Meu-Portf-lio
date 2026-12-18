@@ -55,6 +55,17 @@ window.initHeroCanvas = () => {
     },
   };
 
+  const variants = {
+    inicio: { focus: 'orion', mirror: false, offsetX: 0, offsetY: 0, scale: 1, alpha: 1, density: 1, cometRate: 1, drift: 1 },
+    sobre: { focus: 'andromeda', mirror: true, offsetX: 0.04, offsetY: -0.03, scale: 1.08, alpha: 0.95, density: 0.95, cometRate: 1.1, drift: 0.9 },
+    servicos: { focus: 'cassiopeia', mirror: false, offsetX: -0.05, offsetY: 0.04, scale: 0.92, alpha: 1.05, density: 1.1, cometRate: 0.9, drift: 1.15 },
+    cases: { focus: 'lyra', mirror: true, offsetX: -0.03, offsetY: 0.05, scale: 1.15, alpha: 0.9, density: 0.9, cometRate: 1.2, drift: 0.85 },
+    insights: { focus: 'pleiades', mirror: false, offsetX: 0.06, offsetY: -0.02, scale: 0.85, alpha: 1.1, density: 1.25, cometRate: 0.85, drift: 1.1 },
+    cursos: { focus: 'triangulum', mirror: true, offsetX: 0.02, offsetY: 0.06, scale: 1, alpha: 1, density: 1, cometRate: 1, drift: 1 },
+    podcast: { focus: 'sagitta', mirror: false, offsetX: -0.04, offsetY: -0.04, scale: 1.05, alpha: 1.05, density: 1.15, cometRate: 0.7, drift: 1.2 },
+    contato: { focus: 'orion', mirror: true, offsetX: 0.03, offsetY: 0.02, scale: 0.95, alpha: 0.9, density: 0.85, cometRate: 1.35, drift: 0.8 },
+  };
+
   const constellations = [
     { pattern: 'andromeda', homeX: 0.24, homeY: 0.26, scale: 0.36, rotation: -0.18, vx: 0.12, vy: 0.04, phase: 0.4, alpha: 0.18, depth: 0.35 },
     { pattern: 'lyra', homeX: 0.86, homeY: 0.54, scale: 0.30, rotation: 0.24, vx: -0.14, vy: 0.07, phase: 1.3, alpha: 0.22, depth: 0.45 },
@@ -63,17 +74,30 @@ window.initHeroCanvas = () => {
     { pattern: 'pleiades', homeX: 0.12, homeY: 0.50, scale: 0.13, rotation: 0.12, vx: 0.30, vy: 0.08, phase: 2.8, alpha: 0.72, depth: 1.0 },
     { pattern: 'sagitta', homeX: 0.92, homeY: 0.32, scale: 0.11, rotation: -0.28, vx: -0.34, vy: 0.12, phase: 5.1, alpha: 0.82, depth: 1.1 },
     { pattern: 'triangulum', homeX: 0.62, homeY: 0.12, scale: 0.09, rotation: -0.15, vx: 0.36, vy: -0.07, phase: 0.9, alpha: 0.88, depth: 1.2 },
-  ].map(({ pattern, ...settings }) => ({
+  ].map((settings) => ({
     ...settings,
-    ...patterns[pattern],
+    ...patterns[settings.pattern],
     x: 0,
     y: 0,
   }));
 
+  const variant = variants[canvas.dataset.heroVariant] || variants.inicio;
+  for (const c of constellations) {
+    const focused = c.pattern === variant.focus;
+    c.homeX = (variant.mirror ? 1 - c.homeX : c.homeX) + variant.offsetX;
+    c.homeY += variant.offsetY;
+    c.homeX = Math.max(0.08, Math.min(0.92, c.homeX));
+    c.homeY = Math.max(0.08, Math.min(0.85, c.homeY));
+    c.scale = Math.min(0.46, c.scale * variant.scale * (focused ? 1.18 : 0.92));
+    c.alpha = Math.min(0.95, c.alpha * variant.alpha * (focused ? 1.6 : 0.78));
+    c.vx *= variant.drift;
+    c.vy *= variant.drift;
+  }
+
   const seed = () => {
     particles.length = 0;
     meteors.length = 0;
-    const count = Math.max(50, Math.min(140, Math.floor((W * H) / 12000)));
+    const count = Math.max(40, Math.min(160, Math.floor((W * H) / 12000 * variant.density)));
     for (let i = 0; i < count; i++) {
       const depth = Math.random();
       particles.push({
@@ -91,7 +115,7 @@ window.initHeroCanvas = () => {
       c.x = c.homeX * W;
       c.y = c.homeY * H;
     }
-    nextMeteorAt = 1200;
+    nextMeteorAt = 1200 * variant.cometRate;
     lastTime = null;
   };
 
@@ -118,7 +142,7 @@ window.initHeroCanvas = () => {
       maxLife: big ? 1400 : 1100,
       big,
     });
-    nextMeteorAt = t + 2600 + Math.random() * 3800;
+    nextMeteorAt = t + (2600 + Math.random() * 3800) * variant.cometRate;
   };
 
   const draw = (t) => {

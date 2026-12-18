@@ -66,6 +66,11 @@
 
   <main>
     <section class="page-hero">
+      <div class="hero-media" aria-hidden="true">
+        <canvas id="heroCanvas" data-hero-variant="cases"></canvas>
+      </div>
+      <div class="hero-overlay"></div>
+      <button class="video-toggle" id="videoToggle" aria-label="Pausar animação de fundo" aria-pressed="true">❚❚</button>
       <div class="hero-glow gold"></div>
       <div class="container">
         <p class="tag hero-tagline" style="margin-bottom:26px">Cases</p>
@@ -232,6 +237,7 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="js/hero.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
