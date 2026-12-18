@@ -257,13 +257,13 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="27" cy="27" r="18" stroke="currentColor" stroke-width="2.5"/><path d="M41 41 L56 56" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 27 L26 33 L36 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       title: 'Diagnóstico estratégico',
       desc: 'Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.',
-      items: ['Radiografia completa da operação e das finanças', 'Mapa de gargalos priorizado por impacto', 'Plano de ação com metas e responsáveis'],
+      items: ['Radiografia completa da operação e das finanças', 'Mapa de gargalos priorizado por impacto', 'Plano de acção com metas e responsáveis'],
       meta: 'Formato típico: 3–6 semanas',
       cta: 'Solicitar diagnóstico'
     },
     {
       icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="14" cy="50" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="14" r="6" stroke="currentColor" stroke-width="2.5"/><path d="M18 46 C28 36 30 24 44 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg>',
-      title: 'Planejamento e execução',
+      title: 'Planeamento e execução',
       desc: 'Do plano à prática: metas, indicadores e rotinas de gestão para que a estratégia saia do papel — e vire resultado.',
       items: ['Metas trimestrais conectadas à estratégia', 'Painel de indicadores com ritmo de gestão', 'Acompanhamento semanal lado a lado'],
       meta: 'Formato típico: 6–12 meses',
@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
     drawerForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(drawerForm);
-      const msg = 'Olá! Meu nome é ' + (data.get('nome') || '') + '. '
+      const msg = 'Olá! O meu nome é ' + (data.get('nome') || '') + '. '
         + (data.get('msg') || 'Gostaria de agendar uma conversa.')
         + ' (E-mail: ' + (data.get('email') || '') + ')';
       window.open('https://wa.me/5511999999999?text=' + encodeURIComponent(msg), '_blank');
@@ -438,48 +438,48 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
   const SEARCH_INDEX = [
     { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
-    { t: 'Diagnóstico estratégico', d: 'Radiografia da operação, mapa de gargalos e plano de ação', u: 'servicos.html', k: 'diagnóstico análise gargalos plano 3-6 semanas' },
-    { t: 'Planejamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'servicos.html', k: 'planejamento execução metas indicadores gestão 6-12 meses' },
+    { t: 'Diagnóstico estratégico', d: 'Radiografia da operação, mapa de gargalos e plano de acção', u: 'servicos.html', k: 'diagnóstico análise gargalos plano 3-6 semanas' },
+    { t: 'Planeamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'servicos.html', k: 'planeamento execução metas indicadores gestão 6-12 meses' },
     { t: 'Eficiência operacional', d: 'Redução de custos e simplificação de processos', u: 'servicos.html', k: 'eficiência custos processos margem 3-9 meses' },
-    { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipes com foco em autonomia', u: 'servicos.html', k: 'mentoria liderança executivos equipes encontros mensais' },
+    { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipas com foco em autonomia', u: 'servicos.html', k: 'mentoria liderança executivos equipas encontros mensais' },
     { t: 'Consultoria pontual', d: 'Segunda opinião para decisões relevantes: investimento, expansão, reestruturação', u: 'servicos.html', k: 'segunda opinião decisão investimento expansão reestruturação 1-2 semanas' },
     { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'servicos.html', k: 'método processo etapas como funciona acompanhamento' },
-    { t: 'Preços e formatos de contratação', d: 'Como funcionam projeto, retainer e hora', u: 'servicos.html', k: 'preço preço valores contratação retainer hora projeto faq orçamento' },
-    { t: 'Primeiro contato — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contato.html', k: 'contato conversa inicial gratuita 30 minutos faq' },
+    { t: 'Preços e formatos de contratação', d: 'Como funcionam projecto, retainer e hora', u: 'servicos.html', k: 'preço preço valores contratação retainer hora projecto faq orçamento' },
+    { t: 'Primeiro contacto — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contacto.html', k: 'contacto conversa inicial gratuita 30 minutos faq' },
     { t: 'Sobre mim', d: 'Trajetória, formação e filosofia de trabalho', u: 'sobre.html', k: 'sobre biografia trajetória formação certificações mba' },
     { t: 'Linha do tempo da carreira', d: 'Marcos da trajetória profissional ano a ano', u: 'sobre.html', k: 'linha do tempo carreira marcos história timeline' },
     { t: 'Valores', d: 'Rigor, honestidade, parceria e autonomia', u: 'sobre.html', k: 'valores princípios rigor honestidade parceria autonomia' },
     { t: 'Case: Receita em 12 meses (+32%)', d: 'Reprecificação, rotina comercial e foco nas contas certas', u: 'cases.html', k: 'case receita +32% comercial pricing indústria' },
     { t: 'Case: Custos operacionais (-18%)', d: 'Revisão de contratos, processos e indicadores por área', u: 'cases.html', k: 'case custos -18% operações serviços compras' },
-    { t: 'Case: Velocidade de entrega (3x)', d: 'Nova rotina de gestão e indicadores no time comercial', u: 'cases.html', k: 'case velocidade entrega 3x ciclo venda comercial' },
+    { t: 'Case: Velocidade de entrega (3x)', d: 'Nova rotina de gestão e indicadores na equipa comercial', u: 'cases.html', k: 'case velocidade entrega 3x ciclo venda comercial' },
     { t: 'Depoimentos de clientes', d: 'O que dizem quem já trabalhou comigo', u: 'cases.html', k: 'depoimentos clientes recomendações avaliações' },
     { t: 'Showreel em vídeo', d: 'Apresentação em vídeo dos trabalhos e resultados', u: 'cases.html', k: 'vídeo showreel apresentação reel' },
-    { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contato calendly whatsapp email e-mail reunião' },
-    { t: 'Canais: LinkedIn, Instagram e YouTube', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais seguir conteúdo' },
+    { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contacto.html', k: 'agendar conversa contacto calendly whatsapp email e-mail reunião' },
+    { t: 'Canais: LinkedIn, Instagram e YouTube', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contacto.html', k: 'linkedin instagram youtube redes sociais seguir conteúdo' },
     { t: 'Insights — artigos, notícias e biblioteca', d: 'O que penso, o que aprendi e o que recomendo', u: 'insights.html', k: 'insights artigos notícias biblioteca livros feitos' },
     { t: 'Artigo: O custo invisível da decisão tardia', d: 'Como medir o preço de adiar decisões difíceis', u: 'insights.html', k: 'artigo decisão estratégia custo tardia' },
     { t: 'Artigo: Indicadores que enganam', d: 'Como ler métricas sem cair nas armadilhas', u: 'insights.html', k: 'artigo indicadores métricas gestão kpi' },
     { t: 'Artigo: Consultoria não é relatório', d: 'Condução, ritmo e acompanhamento valem mais que PDF', u: 'insights.html', k: 'artigo consultoria relatório método condução' },
     { t: 'Notícias e novidades', d: 'Cases publicados, agenda e programas novos', u: 'insights.html', k: 'notícias novidades agenda vagas novidade' },
     { t: 'Biblioteca de livros', d: 'Rumelt, Kahneman, Goldratt e outras leituras essenciais', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' },
-    { t: 'Cursos — formação que muda a prática', d: 'Turmas abertas, in-company e mentoria técnica em tributos e contabilidade', u: 'cursos.html', k: 'cursos formação turma treinamento capacitação' },
-    { t: 'Curso: Planejamento Tributário na Prática', d: 'Forma de tributação, elisão lícita e casos reais — 12h, turma aberta', u: 'cursos.html', k: 'curso planejamento tributário imposto elisão lucro real presumido' },
+    { t: 'Cursos — formação que muda a prática', d: 'Turmas abertas, in-company e mentoria técnica em tributos e contabilidade', u: 'cursos.html', k: 'cursos formação turma formação capacitação' },
+    { t: 'Curso: Planeamento Tributário na Prática', d: 'Forma de tributação, elisão lícita e casos reais — 12h, turma aberta', u: 'cursos.html', k: 'curso planeamento tributário imposto elisão lucro real presumido' },
     { t: 'Curso: Reforma Tributária para Empresas', d: 'CBS, IBS, transição e impacto em preços e sistemas — 8h, in-company', u: 'cursos.html', k: 'curso reforma tributária iva cbs ibs transição' },
-    { t: 'Curso: SPED e Escrituração Digital sem Dor', d: 'Obrigações acessórias, erros comuns e rotina de fechamento — 10h online', u: 'cursos.html', k: 'curso sped escrituração digital obrigações acessórias ecd ecf efd' },
-    { t: 'Curso: Contabilidade Gerencial para Decisores', d: 'Margem, ponto de equilíbrio e o painel do dono — 8h, turma aberta', u: 'cursos.html', k: 'curso contabilidade gerencial indicadores margem fluxo caixa' },
-    { t: 'Curso: Rotina Fiscal Mês a Mês', d: 'Calendário de obrigações e checklist de fechamento — 6h, turma aberta', u: 'cursos.html', k: 'curso rotina fiscal calendário obrigações fechamento guias' },
-    { t: 'Treinamento in-company sob medida', d: 'Diagnóstico do time e trilha personalizada com os seus casos', u: 'cursos.html', k: 'in-company treinamento sob medida empresa time' },
+    { t: 'Curso: SPED e Escrituração Digital sem Dor', d: 'Obrigações acessórias, erros comuns e rotina de fecho — 10h online', u: 'cursos.html', k: 'curso sped escrituração digital obrigações acessórias ecd ecf efd' },
+    { t: 'Curso: Contabilidade de Gestão para Decisores', d: 'Margem, ponto de equilíbrio e o painel do dono — 8h, turma aberta', u: 'cursos.html', k: 'curso contabilidade de gestão indicadores margem fluxo caixa' },
+    { t: 'Curso: Rotina Fiscal Mês a Mês', d: 'Calendário de obrigações e checklist de fecho — 6h, turma aberta', u: 'cursos.html', k: 'curso rotina fiscal calendário obrigações fecho guias' },
+    { t: 'Formação in-company à medida', d: 'Diagnóstico da equipa e percurso personalizado com os seus casos', u: 'cursos.html', k: 'in-company formação à medida empresa equipa' },
     { t: 'Talk C-Level — o podcast', d: 'Conversas com quem decide: impostos, gestão e bastidores do C-Level', u: 'podcast.html', k: 'podcast talk c-level episódios ouvir áudio entrevista' },
-    { t: 'Episódios do Talk C-Level', d: 'Reforma tributária, créditos fiscais, contabilidade gerencial e mais', u: 'podcast.html', k: 'episódio podcast reform tributária créditos cfo' },
+    { t: 'Episódios do Talk C-Level', d: 'Reforma tributária, créditos fiscais, contabilidade de gestão e mais', u: 'podcast.html', k: 'episódio podcast reform tributária créditos cfo' },
     { t: 'Onde ouvir o podcast', d: 'Spotify, YouTube e Apple Podcasts', u: 'podcast.html', k: 'spotify youtube apple podcasts plataformas ouvir' },
-    { t: 'Ser convidado no Talk C-Level', d: 'CFOs, diretores e especialistas com casos reais — entre em contato', u: 'podcast.html', k: 'convidado podcast entrevista c-level caso real' }
+    { t: 'Ser convidado no Talk C-Level', d: 'CFOs, directores e especialistas com casos reais — entre em contacto', u: 'podcast.html', k: 'convidado podcast entrevista c-level caso real' }
   ];
 
   const searchOverlay = document.createElement('div');
   searchOverlay.className = 'search-overlay';
   searchOverlay.innerHTML = '<div class="search-panel" role="dialog" aria-label="Busca do site">'
     + '<div class="search-head"><span class="s-icon" aria-hidden="true">⌕</span>'
-    + '<input class="search-input" id="searchInput" type="text" placeholder="Buscar serviços, cases, páginas..." autocomplete="off" />'
+    + '<input class="search-input" id="searchInput" type="text" placeholder="Pesquisar serviços, cases, páginas..." autocomplete="off" />'
     + '<kbd>esc</kbd></div>'
     + '<div class="search-results" id="searchResults"></div>'
     + '<div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>'
@@ -500,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (u === 'insights.html') return 'Insights';
     if (u === 'cursos.html') return 'Cursos';
     if (u === 'podcast.html') return 'Podcast';
-    return 'Contato';
+    return 'Contacto';
   };
 
   const renderSearch = () => {
@@ -510,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : SEARCH_INDEX.filter((item) => (item.t + ' ' + item.d + ' ' + item.k).toLowerCase().includes(q)).slice(0, 8);
     searchActive = 0;
     if (!searchMatches.length) {
-      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "cases" ou "contato".</p>';
+      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "cases" ou "contacto".</p>';
       return;
     }
     searchResults.innerHTML = searchMatches.map((item, i) =>
@@ -559,8 +559,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchTrigger = document.createElement('button');
   searchTrigger.className = 'search-trigger';
   searchTrigger.type = 'button';
-  searchTrigger.setAttribute('aria-label', 'Buscar no site (Ctrl+K)');
-  searchTrigger.innerHTML = '<span class="s-icon" aria-hidden="true">⌕</span><span class="s-label">Buscar</span><kbd>/</kbd>';
+  searchTrigger.setAttribute('aria-label', 'Pesquisar no site (Ctrl+K)');
+  searchTrigger.innerHTML = '<span class="s-icon" aria-hidden="true">⌕</span><span class="s-label">Pesquisar</span><kbd>/</kbd>';
   searchTrigger.addEventListener('click', openSearch);
   const dockLinks = document.querySelector('.dock-links');
   const legacyNav = document.getElementById('navLinks');
