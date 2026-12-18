@@ -20,7 +20,13 @@
     </div>
   </div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="curtain"></div>
+  <div class="transition" id="transition" aria-hidden="true">
+    <div class="tr-inner">
+      <p class="tr-logo">SEU <em>NOME</em></p>
+      <div class="tr-bar"><span></span></div>
+      <p class="tr-tag">carregando</p>
+    </div>
+  </div>
   <div class="progress"></div>
 
   <header class="topbar">
@@ -92,7 +98,7 @@
           <span class="sec-num">02</span>
           <p class="tag">Como funciona depois</p>
         </div>
-        <h2 class="reveal" style="max-width:22ch;margin-bottom:clamp(32px,5vw,56px)">Do primeiro "olá" ao primeiro <em>resultado</em></h2>
+        <h2 class="word-reveal" style="max-width:22ch;margin-bottom:clamp(32px,5vw,56px)">Do primeiro "olá" ao primeiro <em>resultado</em></h2>
         <ol class="steps">
           <li class="step reveal" style="--d:0s"><h3>Conversa inicial</h3><p>30 minutos para entender seu contexto — sem custo.</p></li>
           <li class="step reveal" style="--d:0.08s"><h3>Proposta</h3><p>Escopo, prazo e valor claros, por escrito.</p></li>
@@ -152,6 +158,28 @@
     </div>
   </footer>
 
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" data-lenis-prevent aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Fechar">×</button>
+    <p class="tag">Agendar conversa</p>
+    <h3 class="drawer-title">Fale comigo <em>agora</em></h3>
+    <form id="drawerForm">
+      <label>Seu nome
+        <input type="text" name="nome" required placeholder="Seu nome" />
+      </label>
+      <label>Seu e-mail
+        <input type="email" name="email" required placeholder="voce@empresa.com" />
+      </label>
+      <label>O que você quer resolver?
+        <textarea name="msg" rows="3" placeholder="Em poucas linhas..."></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Enviar via WhatsApp <span class="arrow">→</span></button>
+    </form>
+    <p class="drawer-alt">Ou direto: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:seuemail@exemplo.com">E-mail</a></p>
+    <p class="drawer-note">Respondo em até um dia útil.</p>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

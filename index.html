@@ -20,7 +20,13 @@
     </div>
   </div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="curtain"></div>
+  <div class="transition" id="transition" aria-hidden="true">
+    <div class="tr-inner">
+      <p class="tr-logo">SEU <em>NOME</em></p>
+      <div class="tr-bar"><span></span></div>
+      <p class="tr-tag">carregando</p>
+    </div>
+  </div>
   <div class="progress"></div>
 
   <header class="topbar">
@@ -40,33 +46,32 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <video id="heroVideo" autoplay muted loop playsinline poster="img/foto.jpg" src="video/hero.mp4"></video>
+        <div class="hero-overlay"></div>
+      </div>
       <div class="hero-glow gold"></div>
       <div class="hero-glow blue"></div>
-      <div class="container hero-top">
-        <div>
-          <p class="tag hero-tagline">Consultoria estratégica</p>
-          <h1 class="display">
-            <span class="line"><span>Decisões melhores.</span></span>
-            <span class="line"><span><em>Resultados</em></span></span>
-            <span class="line"><span>mensuráveis.</span></span>
-          </h1>
-          <p class="hero-sub">
-            Ajudo empresas a enxergar com clareza, decidir com método e executar
-            com disciplina. Troque esta frase pela sua proposta de valor — o que
-            você entrega e para quem.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="contato.html">Agendar uma conversa <span class="arrow">→</span></a>
-            <a class="btn btn-ghost" href="servicos.html">Conhecer os serviços <span class="arrow">→</span></a>
-          </div>
-        </div>
-        <div class="hero-photo">
-          <div class="avatar"><img src="img/foto.jpg" alt="Seu Nome, consultor" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar-fallback',textContent:'SN'}))" /></div>
-          <p class="avatar-hint">foto profissional → <code>img/foto.jpg</code></p>
+      <div class="container hero-content">
+        <p class="tag hero-tagline">Consultoria estratégica</p>
+        <h1 class="display">
+          <span class="line"><span>Decisões melhores.</span></span>
+          <span class="line"><span><em>Resultados</em></span></span>
+          <span class="line"><span>mensuráveis.</span></span>
+        </h1>
+        <p class="hero-sub">
+          Ajudo empresas a enxergar com clareza, decidir com método e executar
+          com disciplina. Troque esta frase pela sua proposta de valor — o que
+          você entrega e para quem.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="contato.html">Agendar uma conversa <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="servicos.html">Conhecer os serviços <span class="arrow">→</span></a>
         </div>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span class="sh-line"></span><span class="sh-text">role para explorar</span></div>
+      <button class="video-toggle" id="videoToggle" aria-label="Pausar vídeo de fundo" aria-pressed="true">❚❚</button>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -133,7 +138,7 @@
           <span class="sec-num">03</span>
           <p class="tag">Método</p>
         </div>
-        <h2 class="reveal" style="max-width:24ch;margin-bottom:clamp(32px,5vw,56px)">Do primeiro contato ao <em>resultado</em></h2>
+        <h2 class="word-reveal" style="max-width:24ch;margin-bottom:clamp(32px,5vw,56px)">Do primeiro contato ao <em>resultado</em></h2>
         <ol class="steps">
           <li class="step reveal" style="--d:0s"><h3>Escuta e diagnóstico</h3><p>Entendo o contexto, os números e as pessoas por trás do problema.</p></li>
           <li class="step reveal" style="--d:0.08s"><h3>Hipóteses e plano</h3><p>Prioridades, prazos e responsáveis definidos com você.</p></li>
@@ -216,6 +221,28 @@
     </div>
   </footer>
 
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" data-lenis-prevent aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Fechar">×</button>
+    <p class="tag">Agendar conversa</p>
+    <h3 class="drawer-title">Fale comigo <em>agora</em></h3>
+    <form id="drawerForm">
+      <label>Seu nome
+        <input type="text" name="nome" required placeholder="Seu nome" />
+      </label>
+      <label>Seu e-mail
+        <input type="email" name="email" required placeholder="voce@empresa.com" />
+      </label>
+      <label>O que você quer resolver?
+        <textarea name="msg" rows="3" placeholder="Em poucas linhas..."></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Enviar via WhatsApp <span class="arrow">→</span></button>
+    </form>
+    <p class="drawer-alt">Ou direto: <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:seuemail@exemplo.com">E-mail</a></p>
+    <p class="drawer-note">Respondo em até um dia útil.</p>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
