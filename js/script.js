@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.add('js');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   const interactive = finePointer && !reduceMotion;
@@ -22,16 +23,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (p < 1) {
         requestAnimationFrame(step);
       } else {
-        preloader.classList.add('done');
-        document.body.classList.add('loaded');
-        document.body.style.overflow = '';
-        setTimeout(() => preloader.remove(), 900);
+        preloader.classList.add('dot-in');
+        document.documentElement.classList.add('ready');
+        setTimeout(() => {
+          preloader.classList.add('done');
+          document.body.classList.add('loaded');
+          document.body.style.overflow = '';
+          setTimeout(() => preloader.remove(), 900);
+        }, 780);
       }
     };
     requestAnimationFrame(step);
   } else {
     if (preloader) preloader.remove();
     document.body.classList.add('loaded');
+    document.documentElement.classList.add('ready');
   }
 
   /* ===== Cortina de transição: abertura no destino ===== */
@@ -39,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const justNav = sessionStorage.getItem('nav') === '1';
   if (transition && justNav) {
     sessionStorage.removeItem('nav');
+    document.documentElement.classList.add('ready');
     transition.classList.add('instant', 'cover');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       transition.classList.remove('instant');

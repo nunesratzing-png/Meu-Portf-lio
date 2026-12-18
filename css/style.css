@@ -150,6 +150,25 @@ button { font-family: var(--sans); }
   transition: transform 0.8s var(--ease);
 }
 .preloader.done { transform: translateY(-101%); }
+.pre-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 30px auto 0;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.65);
+  opacity: 0;
+  transform: scale(0.4);
+}
+.preloader.dot-in .pre-dot { animation: preDot 0.75s var(--ease) both; }
+@keyframes preDot {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 1; transform: scale(1.7); }
+  55% { transform: scale(1); }
+  80% { transform: scale(1.35); opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
 .pre-inner { text-align: center; }
 .pre-name { font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: -0.03em; color: var(--text-light); margin-bottom: 16px; }
 .pre-name em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--emerald); }
@@ -360,6 +379,16 @@ button { font-family: var(--sans); }
 .dock-menu a:hover, .dock-menu a.active { color: var(--text-light); background: rgba(255, 255, 255, 0.08); }
 .dock-menu a:hover::after, .dock-menu a.active::after { opacity: 1; transform: none; }
 .dock-menu .dock-cta { grid-column: 1 / -1; margin-top: 4px; padding: 16px; text-align: center; font-size: 0.9rem; }
+
+/* ===== Entrada coreografada ===== */
+html.js .dock { opacity: 0; transform: translate(-50%, -18px); transition: opacity 0.7s var(--ease) 0.2s, transform 0.7s var(--ease) 0.2s; }
+html.js.ready .dock { opacity: 1; transform: translate(-50%, 0); }
+html.js .hero .tag, html.js .hero .hero-sub, html.js .hero .hero-actions, html.js .hero .scroll-hint, html.js .hero .video-toggle { opacity: 0; transform: translateY(16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+html.js.ready .hero .tag { opacity: 1; transform: none; transition-delay: 0.3s; }
+html.js.ready .hero .hero-sub { opacity: 1; transform: none; transition-delay: 0.6s; }
+html.js.ready .hero .hero-actions { opacity: 1; transform: none; transition-delay: 0.7s; }
+html.js.ready .hero .scroll-hint { opacity: 1; transform: none; transition-delay: 0.95s; }
+html.js.ready .hero .video-toggle { opacity: 1; transform: none; transition-delay: 0.95s; }
 
 /* ===== Hero cinematográfico ===== */
 .hero {
@@ -1385,4 +1414,6 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   .word-reveal .w { opacity: 1; }
+  html.js .dock { opacity: 1; transform: translateX(-50%); }
+  html.js .hero .tag, html.js .hero .hero-sub, html.js .hero .hero-actions, html.js .hero .scroll-hint, html.js .hero .video-toggle { opacity: 1; transform: none; }
 }
