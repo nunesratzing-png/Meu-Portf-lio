@@ -1,6 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.curtain').forEach((c) => c.remove());
 
+  const progress = document.querySelector('.progress');
+  if (progress) {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
 
@@ -10,8 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuBtn.setAttribute('aria-expanded', String(open));
   });
 
-  const links = navLinks.querySelectorAll('a');
-  links.forEach((link) => {
+  navLinks.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
       menuBtn.classList.remove('open');
@@ -26,19 +36,19 @@ document.addEventListener('DOMContentLoaded', () => {
         reveal.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
 
   document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
   const counters = document.querySelectorAll('[data-count]');
   const animate = (el) => {
     const target = parseInt(el.dataset.count, 10);
-    const duration = 1400;
+    const duration = 1500;
     const start = performance.now();
     const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
-      if (progress < 1) requestAnimationFrame(tick);
+      const p = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };

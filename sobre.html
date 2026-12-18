@@ -7,12 +7,13 @@
   <meta name="description" content="Trajetória, formação e filosofia de trabalho de Seu Nome, consultor estratégico." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a1826'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23c9a227' font-family='serif'>S</text></svg>" />
 </head>
 <body>
   <div class="curtain"></div>
+  <div class="progress"></div>
 
   <header class="topbar">
     <nav class="nav container">
@@ -31,62 +32,83 @@
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero offset">
+      <div class="hero-glow gold"></div>
       <div class="container">
-        <p class="hero-eyebrow">Sobre mim</p>
-        <h1><span class="line"><span>Experiência com método.</span></span></h1>
-        <p class="lead">Quem sou, de onde venho e por que empresas me chamam quando a decisão importa.</p>
+        <div>
+          <p class="tag hero-tagline" style="margin-bottom:26px">Sobre mim</p>
+          <h1 class="display">
+            <span class="line"><span>Experiência</span></span>
+            <span class="line"><span>com <em>método.</em></span></span>
+          </h1>
+          <p class="lead">Quem sou, de onde venho e por que empresas me chamam quando a decisão importa.</p>
+        </div>
+        <div class="hero-meta reveal">
+          <b>Em resumo</b>
+          15 anos de estrada · 120 projetos · 40 clientes — substitua pelos seus números.
+        </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container about-grid" style="display:grid;grid-template-columns:0.9fr 1.4fr;gap:56px;align-items:start">
-        <div class="reveal">
-          <div class="frame"><img src="img/foto.jpg" alt="Seu Nome" onerror="this.style.display='none'" /></div>
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <p class="tag">Trajetória</p>
         </div>
-        <div>
-          <p class="kicker reveal">Trajetória</p>
-          <h2 class="reveal">Uma carreira construída resolvendo problemas reais</h2>
-          <p class="reveal" style="color:var(--muted);margin-bottom:16px">
-            Escreva aqui sua história em 2–3 parágrafos: de onde vem sua experiência,
-            em que tipo de empresa você atuou, qual problema você resolve melhor e
-            por que os clientes confiam no seu trabalho.
+        <div class="editorial reveal">
+          <p>
+            Escreva aqui sua história em dois ou três parágrafos: de onde vem sua
+            experiência, em que tipo de empresa você atuou, qual problema você resolve
+            melhor e por que os clientes confiam no seu trabalho. Consultoria é
+            confiança — e confiança se constrói com contexto.
           </p>
-          <p class="reveal" style="color:var(--muted);margin-bottom:24px">
-            Fale de formação, certificações e da sua filosofia de trabalho.
-            Consultoria é confiança — esta página é onde ela começa a se construir.
+          <p>
+            Fale da sua formação, das certificações e da sua filosofia de trabalho.
+            Evite jargão: escreva como se estivesse conversando com um potencial
+            cliente inteligente, mas que não conhece os termos técnicos da sua área.
           </p>
-          <ul class="credentials reveal">
-            <li><strong>Formação</strong>Graduação e pós-graduação (ex.: MBA em Estratégia)</li>
-            <li><strong>Certificações</strong>Ex.: PMP, CFA, Lean Six Sigma Black Belt</li>
-            <li><strong>Setores</strong>Indústrias e mercados em que você já atuou</li>
-            <li><strong>Além da consultoria</strong>Palestras, docência, publicações</li>
-          </ul>
+          <p>
+            Um bom teste: se um concorrente seu pudesse assinar o mesmo texto,
+            ele ainda está genérico demais. Adicione o detalhe que só você tem.
+          </p>
         </div>
+        <blockquote class="pull reveal">
+          Uma frase sua que resume sua filosofia de trabalho — o lema que te define.
+        </blockquote>
+        <ul class="values reveal" style="margin-top:clamp(36px,5vw,56px)">
+          <li class="value"><strong>Formação</strong><p>Graduação e pós-graduação — ex.: MBA em Estratégia.</p></li>
+          <li class="value"><strong>Certificações</strong><p>Ex.: PMP, CFA, Lean Six Sigma Black Belt.</p></li>
+          <li class="value"><strong>Setores</strong><p>Indústrias e mercados em que você já atuou.</p></li>
+          <li class="value"><strong>Além da consultoria</strong><p>Palestras, docência, publicações.</p></li>
+        </ul>
       </div>
     </section>
 
     <section class="section section-paper">
       <div class="container narrow">
-        <p class="kicker reveal">Linha do tempo</p>
-        <h2 class="reveal">Marcos da minha carreira</h2>
+        <div class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <p class="tag">Linha do tempo</p>
+        </div>
+        <h2 class="reveal" style="margin-bottom:clamp(32px,5vw,52px)">Marcos da carreira</h2>
         <ol class="timeline">
           <li class="reveal">
             <span class="tl-year">20XX — 20XX</span>
             <h3>Cargo ou marco inicial</h3>
             <p>O que você fez, onde, e o que aprendeu ou entregou nesse período.</p>
           </li>
-          <li class="reveal" style="--d:0.1s">
+          <li class="reveal" style="--d:0.08s">
             <span class="tl-year">20XX — 20XX</span>
             <h3>Cargo ou marco seguinte</h3>
             <p>Descreva a transição ou promoção e os resultados do período.</p>
           </li>
-          <li class="reveal" style="--d:0.2s">
+          <li class="reveal" style="--d:0.16s">
             <span class="tl-year">20XX</span>
             <h3>Início da consultoria própria</h3>
             <p>Por que decidi empreender e como foi o início do seu negócio.</p>
           </li>
-          <li class="reveal" style="--d:0.3s">
+          <li class="reveal" style="--d:0.24s">
             <span class="tl-year">Hoje</span>
             <h3>Onde você está agora</h3>
             <p>Sua atuação atual, tipos de cliente e o que busca para os próximos anos.</p>
@@ -97,44 +119,46 @@
 
     <section class="section">
       <div class="container">
-        <p class="kicker reveal">Valores</p>
-        <h2 class="reveal center">Os princípios que guiam meu trabalho</h2>
-        <p class="section-sub center reveal">Consultoria é uma relação de confiança. Estes valores são a base dela.</p>
+        <div class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <p class="tag">Valores</p>
+        </div>
+        <h2 class="reveal" style="max-width:22ch;margin-bottom:clamp(32px,5vw,56px)">Os princípios que <em>guiam</em> meu trabalho</h2>
         <div class="values">
           <div class="value reveal" style="--d:0s"><strong>Rigor</strong><p>Decisões apoiadas em dados e método — não em achismo.</p></div>
-          <div class="value reveal" style="--d:0.1s"><strong>Honestidade</strong><p>Digo o que precisa ser dito, mesmo quando não é o que se quer ouvir.</p></div>
-          <div class="value reveal" style="--d:0.2s"><strong>Parceria</strong><p>Trabalho dentro do problema, lado a lado com o time.</p></div>
-          <div class="value reveal" style="--d:0.3s"><strong>Autonomia</strong><p>Meu objetivo é que você não precise mais de mim.</p></div>
+          <div class="value reveal" style="--d:0.08s"><strong>Honestidade</strong><p>Digo o que precisa ser dito, mesmo quando não é o que se quer ouvir.</p></div>
+          <div class="value reveal" style="--d:0.16s"><strong>Parceria</strong><p>Trabalho dentro do problema, lado a lado com o time.</p></div>
+          <div class="value reveal" style="--d:0.24s"><strong>Autonomia</strong><p>Meu objetivo é que você não precise mais de mim.</p></div>
         </div>
       </div>
     </section>
 
     <section class="section-cta">
       <div class="container narrow contact">
-        <p class="kicker" style="color:var(--gold-soft)">Vamos conversar?</p>
-        <h2 class="reveal">Gostou do que leu?</h2>
-        <p class="reveal">O melhor jeito de me conhecer é uma conversa de 30 minutos, sem compromisso.</p>
+        <p class="tag reveal">Vamos conversar?</p>
+        <h2 class="reveal" style="margin-top:14px">O melhor jeito de me conhecer é <em>conversando</em></h2>
+        <p class="reveal">30 minutos, sem compromisso. Se eu não for a pessoa certa, indico quem é.</p>
         <div class="contact-grid reveal">
-          <a class="btn btn-primary" href="contato.html">Agendar uma conversa</a>
-          <a class="btn btn-ghost" href="cases.html">Ver meus cases</a>
+          <a class="btn btn-primary" href="contato.html">Agendar uma conversa <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="cases.html">Ver meus cases <span class="arrow">→</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-logo">Seu Nome</p>
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">SEU NOME</p>
+      <div class="footer-grid">
         <p class="footer-tag">Consultoria estratégica para resultados reais.</p>
+        <div class="footer-links">
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="cases.html">Cases</a>
+          <a href="contato.html">Contato</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="sobre.html">Sobre</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="cases.html">Cases</a>
-        <a href="contato.html">Contato</a>
-      </div>
-      <p class="footer-copy">© <span id="year"></span> Seu Nome. Todos os direitos reservados.</p>
+      <p class="footer-copy">© <span id="year"></span> Seu Nome — Todos os direitos reservados.</p>
     </div>
   </footer>
 

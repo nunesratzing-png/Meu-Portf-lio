@@ -7,12 +7,13 @@
   <meta name="description" content="Serviços de consultoria: diagnóstico estratégico, planejamento, eficiência operacional, mentoria e consultoria pontual." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a1826'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23c9a227' font-family='serif'>S</text></svg>" />
 </head>
 <body>
   <div class="curtain"></div>
+  <div class="progress"></div>
 
   <header class="topbar">
     <nav class="nav container">
@@ -32,90 +33,108 @@
 
   <main>
     <section class="page-hero">
+      <div class="hero-glow gold"></div>
       <div class="container">
-        <p class="hero-eyebrow">Serviços</p>
-        <h1><span class="line"><span>Como eu posso ajudar</span></span></h1>
-        <p class="lead">Cinco frentes de trabalho — cada uma com escopo, prazo e resultado definidos antes de começar.</p>
-      </div>
-    </section>
-
-    <section class="section section-dark">
-      <div class="container">
-        <div class="cards">
-          <article class="card reveal" style="--d:0s">
-            <p class="card-num">01</p>
-            <h3>Diagnóstico estratégico</h3>
-            <p>Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.</p>
-            <p style="margin-top:14px;font-size:0.85rem;color:var(--gold-soft)">Formato típico: 3–6 semanas</p>
-          </article>
-          <article class="card reveal" style="--d:0.08s">
-            <p class="card-num">02</p>
-            <h3>Planejamento e execução</h3>
-            <p>Do plano à prática: metas, indicadores e rotinas de gestão para que a estratégia saia do papel.</p>
-            <p style="margin-top:14px;font-size:0.85rem;color:var(--gold-soft)">Formato típico: 6–12 meses</p>
-          </article>
-          <article class="card reveal" style="--d:0.16s">
-            <p class="card-num">03</p>
-            <h3>Eficiência operacional</h3>
-            <p>Redução de custos e simplificação de processos, preservando qualidade e a experiência do cliente.</p>
-            <p style="margin-top:14px;font-size:0.85rem;color:var(--gold-soft)">Formato típico: 3–9 meses</p>
-          </article>
-          <article class="card reveal" style="--d:0.24s">
-            <p class="card-num">04</p>
-            <h3>Mentoria de lideranças</h3>
-            <p>Desenvolvimento de executivos e equipes, com acompanhamento próximo e foco em autonomia.</p>
-            <p style="margin-top:14px;font-size:0.85rem;color:var(--gold-soft)">Formato típico: encontros mensais</p>
-          </article>
-          <article class="card reveal" style="--d:0.32s">
-            <p class="card-num">05</p>
-            <h3>Consultoria pontual</h3>
-            <p>Segunda opinião especializada para decisões relevantes: investimento, expansão, reestruturação.</p>
-            <p style="margin-top:14px;font-size:0.85rem;color:var(--gold-soft)">Formato típico: 1–2 semanas</p>
-          </article>
-          <article class="card card-cta reveal" style="--d:0.4s">
-            <h3>Não sabe qual é o seu caso?</h3>
-            <p>Uma conversa de 30 minutos, sem compromisso, deixa claro.</p>
-            <a class="btn btn-primary" href="contato.html">Agendar agora</a>
-          </article>
-        </div>
+        <p class="tag hero-tagline" style="margin-bottom:26px">Serviços</p>
+        <h1 class="display">
+          <span class="line"><span>Cinco frentes,</span></span>
+          <span class="line"><span>um <em>compromisso.</em></span></span>
+        </h1>
+        <p class="lead">Cada frente com escopo, prazo e resultado definidos antes de começar. Clique em cada uma para abrir os detalhes.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <p class="kicker reveal">Método</p>
-        <h2 class="reveal">Como eu trabalho</h2>
-        <p class="section-sub reveal">Um processo transparente, do primeiro contato ao resultado.</p>
+        <div class="rows reveal">
+          <details class="row-item" open>
+            <summary class="row-head"><span class="row-num">/01</span><h3>Diagnóstico estratégico</h3><span class="plus">+</span></summary>
+            <div class="row-body">
+              <p>Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.</p>
+              <p>Ideal quando: a empresa sabe que algo não vai bem, mas não consegue nomear exatamente o quê.</p>
+              <span class="row-meta">Formato típico: 3–6 semanas</span>
+            </div>
+          </details>
+          <details class="row-item">
+            <summary class="row-head"><span class="row-num">/02</span><h3>Planejamento e execução</h3><span class="plus">+</span></summary>
+            <div class="row-body">
+              <p>Do plano à prática: metas, indicadores e rotinas de gestão para que a estratégia saia do papel.</p>
+              <p>Ideal quando: existe um plano, mas ele não vira ação — ou vira, mas não vira resultado.</p>
+              <span class="row-meta">Formato típico: 6–12 meses</span>
+            </div>
+          </details>
+          <details class="row-item">
+            <summary class="row-head"><span class="row-num">/03</span><h3>Eficiência operacional</h3><span class="plus">+</span></summary>
+            <div class="row-body">
+              <p>Redução de custos e simplificação de processos, preservando qualidade e a experiência do cliente.</p>
+              <p>Ideal quando: a margem aperta e ninguém consegue explicar exatamente para onde o dinheiro vai.</p>
+              <span class="row-meta">Formato típico: 3–9 meses</span>
+            </div>
+          </details>
+          <details class="row-item">
+            <summary class="row-head"><span class="row-num">/04</span><h3>Mentoria de lideranças</h3><span class="plus">+</span></summary>
+            <div class="row-body">
+              <p>Desenvolvimento de executivos e equipes, com acompanhamento próximo e foco em autonomia.</p>
+              <p>Ideal quando: o time cresceu rápido e a gestão precisa amadurecer na mesma velocidade.</p>
+              <span class="row-meta">Formato típico: encontros mensais</span>
+            </div>
+          </details>
+          <details class="row-item">
+            <summary class="row-head"><span class="row-num">/05</span><h3>Consultoria pontual</h3><span class="plus">+</span></summary>
+            <div class="row-body">
+              <p>Segunda opinião especializada para decisões relevantes: investimento, expansão, reestruturação.</p>
+              <p>Ideal quando: a decisão é grande, irreversível e você quer conferir o raciocínio com alguém de fora.</p>
+              <span class="row-meta">Formato típico: 1–2 semanas</span>
+            </div>
+          </details>
+        </div>
+        <div class="center" style="margin-top:clamp(32px,5vw,52px)" >
+          <p class="reveal" style="color:var(--muted);margin-bottom:20px">Não sabe qual é o seu caso? Uma conversa de 30 minutos deixa claro.</p>
+          <a class="btn btn-ink reveal" href="contato.html">Agendar agora <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-num">06</span>
+          <p class="tag">Método</p>
+        </div>
+        <h2 class="reveal" style="max-width:24ch;margin-bottom:clamp(32px,5vw,56px)">Um processo <em>transparente</em>, do início ao fim</h2>
         <ol class="steps">
           <li class="step reveal" style="--d:0s"><h3>Escuta e diagnóstico</h3><p>Entendo o contexto, os números e as pessoas por trás do problema.</p></li>
-          <li class="step reveal" style="--d:0.1s"><h3>Hipóteses e plano</h3><p>Traduzo o diagnóstico em um plano com prioridades, prazos e responsáveis.</p></li>
-          <li class="step reveal" style="--d:0.2s"><h3>Execução lado a lado</h3><p>Acompanho de perto: reuniões de ritmo, indicadores e ajustes de rota.</p></li>
-          <li class="step reveal" style="--d:0.3s"><h3>Resultado e autonomia</h3><p>Consolido o resultado e deixo o time preparado para sustentá-lo.</p></li>
+          <li class="step reveal" style="--d:0.08s"><h3>Hipóteses e plano</h3><p>Traduzo o diagnóstico em um plano com prioridades, prazos e responsáveis.</p></li>
+          <li class="step reveal" style="--d:0.16s"><h3>Execução lado a lado</h3><p>Acompanho de perto: reuniões de ritmo, indicadores e ajustes de rota.</p></li>
+          <li class="step reveal" style="--d:0.24s"><h3>Resultado e autonomia</h3><p>Consolido o resultado e deixo o time preparado para sustentá-lo.</p></li>
         </ol>
       </div>
     </section>
 
     <section class="section section-paper">
       <div class="container narrow">
-        <p class="kicker reveal">Perguntas frequentes</p>
-        <h2 class="reveal">Antes de falar comigo</h2>
+        <div class="sec-head reveal">
+          <span class="sec-num">07</span>
+          <p class="tag">Perguntas frequentes</p>
+        </div>
+        <h2 class="reveal" style="margin-bottom:clamp(28px,4vw,44px)">Antes de falar comigo</h2>
         <details class="faq-item reveal">
           <summary>Como funciona o primeiro contato?</summary>
           <p>Explique aqui: uma conversa de 30 minutos, sem custo e sem compromisso, para entender se há encaixe.</p>
         </details>
-        <details class="faq-item reveal" style="--d:0.08s">
+        <details class="faq-item reveal" style="--d:0.06s">
           <summary>Como são os preços?</summary>
           <p>Descreva seu modelo: por projeto, por mês (retainer) ou por hora. Você não precisa de valores aqui — só do formato.</p>
         </details>
-        <details class="faq-item reveal" style="--d:0.16s">
+        <details class="faq-item reveal" style="--d:0.12s">
           <summary>Você atende remotamente?</summary>
           <p>Responda se atende presencial, remoto ou híbrido, e em quais cidades/regiões.</p>
         </details>
-        <details class="faq-item reveal" style="--d:0.24s">
+        <details class="faq-item reveal" style="--d:0.18s">
           <summary>Em quanto tempo vejo resultado?</summary>
           <p>Use esta resposta para alinhar expectativas de prazo com honestidade.</p>
         </details>
-        <details class="faq-item reveal" style="--d:0.32s">
+        <details class="faq-item reveal" style="--d:0.24s">
           <summary>Trabalha com empresas pequenas?</summary>
           <p>Explique para qual porte de empresa seu trabalho gera mais valor.</p>
         </details>
@@ -124,11 +143,11 @@
 
     <section class="section-cta">
       <div class="container narrow contact">
-        <p class="kicker" style="color:var(--gold-soft)">Próximo passo</p>
-        <h2 class="reveal">Encontrou o serviço certo?</h2>
+        <p class="tag reveal">Próximo passo</p>
+        <h2 class="reveal" style="margin-top:14px">Encontrou o serviço <em>certo?</em></h2>
         <p class="reveal">Conte o seu desafio e eu indico a frente de trabalho mais adequada — ou digo com honestidade se você não precisa de consultoria.</p>
         <div class="contact-grid reveal">
-          <a class="btn btn-primary" href="contato.html">Agendar uma conversa</a>
+          <a class="btn btn-primary" href="contato.html">Agendar uma conversa <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
@@ -136,18 +155,18 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-logo">Seu Nome</p>
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">SEU NOME</p>
+      <div class="footer-grid">
         <p class="footer-tag">Consultoria estratégica para resultados reais.</p>
+        <div class="footer-links">
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="cases.html">Cases</a>
+          <a href="contato.html">Contato</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="sobre.html">Sobre</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="cases.html">Cases</a>
-        <a href="contato.html">Contato</a>
-      </div>
-      <p class="footer-copy">© <span id="year"></span> Seu Nome. Todos os direitos reservados.</p>
+      <p class="footer-copy">© <span id="year"></span> Seu Nome — Todos os direitos reservados.</p>
     </div>
   </footer>
 

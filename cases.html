@@ -7,12 +7,13 @@
   <meta name="description" content="Cases e resultados de consultoria: projetos entregues com impacto mensurável." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a1826'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23c9a227' font-family='serif'>S</text></svg>" />
 </head>
-<body>
+<body class="dark-page">
   <div class="curtain"></div>
+  <div class="progress"></div>
 
   <header class="topbar">
     <nav class="nav container">
@@ -32,103 +33,124 @@
 
   <main>
     <section class="page-hero">
+      <div class="hero-glow gold"></div>
       <div class="container">
-        <p class="hero-eyebrow">Cases</p>
-        <h1><span class="line"><span>Resultados que falam por si</span></span></h1>
+        <p class="tag hero-tagline" style="margin-bottom:26px">Cases</p>
+        <h1 class="display">
+          <span class="line"><span>Resultados que</span></span>
+          <span class="line"><span>falam <em>por si.</em></span></span>
+        </h1>
         <p class="lead">Trabalhos reais, com números e contexto. Nomes preservados quando o cliente pede confidencialidade.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <p class="kicker reveal">Cases selecionados</p>
-        <h2 class="reveal">Desafio, caminho e número final</h2>
-        <p class="section-sub reveal">Substitua pelos seus cases reais — sempre com o resultado em destaque.</p>
-
-        <article class="case-wide reveal">
-          <p class="case-result">+32%</p>
-          <div>
-            <h3>Receita em 12 meses — indústria de médio porte</h3>
-            <p><strong>Desafio:</strong> descreva em uma linha. <strong>O que foi feito:</strong> as 1–2 alavancas principais. <strong>Resultado:</strong> o número acima, no prazo informado.</p>
+        <div class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <p class="tag">Panorama</p>
+        </div>
+        <div class="big-grid">
+          <div class="big-cell reveal" style="--d:0s">
+            <span class="case-result">+32%</span>
+            <h3>Receita em 12 meses</h3>
+            <p>Indústria de médio porte — descreva o caso em uma linha.</p>
           </div>
-        </article>
-        <article class="case-wide reveal" style="--d:0.08s">
-          <p class="case-result">-18%</p>
-          <div>
-            <h3>Custos operacionais — setor de serviços</h3>
-            <p><strong>Desafio:</strong> uma linha. <strong>O que foi feito:</strong> revisão de processos e contratos. <strong>Resultado:</strong> economia recorrente a partir do 4º mês.</p>
+          <div class="big-cell reveal" style="--d:0.08s">
+            <span class="case-result">-18%</span>
+            <h3>Custos operacionais</h3>
+            <p>Serviços — descreva o caso em uma linha.</p>
           </div>
-        </article>
-        <article class="case-wide reveal" style="--d:0.16s">
-          <p class="case-result">3x</p>
-          <div>
-            <h3>Velocidade de entrega — time comercial</h3>
-            <p><strong>Desafio:</strong> uma linha. <strong>O que foi feito:</strong> nova rotina de gestão e indicadores. <strong>Resultado:</strong> ciclo de venda reduzido pela metade.</p>
+          <div class="big-cell reveal" style="--d:0.16s">
+            <span class="case-result">3x</span>
+            <h3>Velocidade de entrega</h3>
+            <p>Time comercial — descreva o caso em uma linha.</p>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section-dark">
-      <div class="container">
-        <p class="kicker reveal">Depoimentos</p>
-        <h2 class="reveal">Na palavra de quem contratou</h2>
-        <div class="testimonials">
-          <figure class="testimonial reveal" style="background:var(--navy-2);border-color:rgba(201,162,39,0.2);box-shadow:none">
-            <blockquote style="color:#fff">"Escreva aqui um depoimento real: o problema que o cliente tinha, o que mudou depois do trabalho e por que ele recomendaria."</blockquote>
-            <figcaption><strong style="color:#fff">Nome do cliente</strong><span style="color:var(--muted-light)">Cargo — Empresa</span></figcaption>
-          </figure>
-          <figure class="testimonial reveal" style="--d:0.12s;background:var(--navy-2);border-color:rgba(201,162,39,0.2);box-shadow:none">
-            <blockquote style="color:#fff">"Segundo depoimento. Peça autorização antes de publicar; nome e empresa real valem mais que elogios anônimos."</blockquote>
-            <figcaption><strong style="color:#fff">Nome do cliente</strong><span style="color:var(--muted-light)">Cargo — Empresa</span></figcaption>
-          </figure>
-          <figure class="testimonial reveal" style="--d:0.24s;background:var(--navy-2);border-color:rgba(201,162,39,0.2);box-shadow:none">
-            <blockquote style="color:#fff">"Terceiro depoimento — quanto mais específico sobre o resultado, mais forte."</blockquote>
-            <figcaption><strong style="color:#fff">Nome do cliente</strong><span style="color:var(--muted-light)">Cargo — Empresa</span></figcaption>
-          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section section-paper">
+    <section class="section" style="padding-top:0">
       <div class="container">
-        <p class="kicker reveal">Números gerais</p>
-        <h2 class="reveal">A soma de todos os trabalhos</h2>
-        <div class="values" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-          <div class="value reveal" style="--d:0s"><strong style="font-size:2.2rem;color:var(--gold)">15+</strong><p>anos de experiência</p></div>
-          <div class="value reveal" style="--d:0.1s"><strong style="font-size:2.2rem;color:var(--gold)">120</strong><p>projetos entregues</p></div>
-          <div class="value reveal" style="--d:0.2s"><strong style="font-size:2.2rem;color:var(--gold)">40</strong><p>clientes atendidos</p></div>
-          <div class="value reveal" style="--d:0.3s"><strong style="font-size:2.2rem;color:var(--gold)">98%</strong><p>de clientes recorrentes</p></div>
+        <div class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <p class="tag">Cases detalhados</p>
         </div>
+        <div class="reveal">
+          <article class="case-row">
+            <p class="case-result">+32%</p>
+            <div>
+              <h3>Receita em 12 meses — indústria de médio porte</h3>
+              <p><strong>Desafio:</strong> descreva em uma linha. <strong>O que foi feito:</strong> as 1–2 alavancas principais. <strong>Resultado:</strong> o número ao lado, no prazo informado.</p>
+            </div>
+          </article>
+          <article class="case-row">
+            <p class="case-result">-18%</p>
+            <div>
+              <h3>Custos operacionais — setor de serviços</h3>
+              <p><strong>Desafio:</strong> uma linha. <strong>O que foi feito:</strong> revisão de processos e contratos. <strong>Resultado:</strong> economia recorrente a partir do 4º mês.</p>
+            </div>
+          </article>
+          <article class="case-row">
+            <p class="case-result">3x</p>
+            <div>
+              <h3>Velocidade de entrega — time comercial</h3>
+              <p><strong>Desafio:</strong> uma linha. <strong>O que foi feito:</strong> nova rotina de gestão e indicadores. <strong>Resultado:</strong> ciclo de venda reduzido pela metade.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:1px solid var(--line-light)">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <p class="tag">Depoimentos</p>
+        </div>
+        <figure class="quote-big reveal">
+          <blockquote>
+            Escreva aqui o depoimento mais forte que você já recebeu: o problema, a
+            mudança e o porquê da recomendação. Nome e empresa real valem mais que
+            elogios anônimos.
+          </blockquote>
+          <figcaption><strong style="color:#fff">Nome do cliente</strong><span>Cargo — Empresa</span></figcaption>
+        </figure>
+        <figure class="quote-big reveal" style="--d:0.1s;margin-top:clamp(40px,6vw,72px)">
+          <blockquote>
+            Segundo depoimento — quanto mais específico sobre o resultado, mais forte.
+          </blockquote>
+          <figcaption><strong style="color:#fff">Nome do cliente</strong><span>Cargo — Empresa</span></figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section-cta">
       <div class="container narrow contact">
-        <p class="kicker" style="color:var(--gold-soft)">Próximo case</p>
-        <h2 class="reveal">O próximo número pode ser o seu</h2>
+        <p class="tag reveal">Próximo case</p>
+        <h2 class="reveal" style="margin-top:14px">O próximo número pode ser o <em>seu</em></h2>
         <p class="reveal">Me conte o desafio da sua empresa. Se eu não for a pessoa certa, indico quem é.</p>
         <div class="contact-grid reveal">
-          <a class="btn btn-primary" href="contato.html">Agendar uma conversa</a>
-          <a class="btn btn-ghost" href="servicos.html">Ver os serviços</a>
+          <a class="btn btn-primary" href="contato.html">Agendar uma conversa <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="servicos.html">Ver os serviços <span class="arrow">→</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-logo">Seu Nome</p>
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">SEU NOME</p>
+      <div class="footer-grid">
         <p class="footer-tag">Consultoria estratégica para resultados reais.</p>
+        <div class="footer-links">
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="cases.html">Cases</a>
+          <a href="contato.html">Contato</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="sobre.html">Sobre</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="cases.html">Cases</a>
-        <a href="contato.html">Contato</a>
-      </div>
-      <p class="footer-copy">© <span id="year"></span> Seu Nome. Todos os direitos reservados.</p>
+      <p class="footer-copy">© <span id="year"></span> Seu Nome — Todos os direitos reservados.</p>
     </div>
   </footer>
 

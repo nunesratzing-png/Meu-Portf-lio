@@ -7,12 +7,13 @@
   <meta name="description" content="Fale com Seu Nome: agende uma conversa de 30 minutos, sem compromisso. WhatsApp, e-mail e calendário." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a1826'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='%23c9a227' font-family='serif'>S</text></svg>" />
 </head>
 <body>
   <div class="curtain"></div>
+  <div class="progress"></div>
 
   <header class="topbar">
     <nav class="nav container">
@@ -32,79 +33,74 @@
 
   <main>
     <section class="page-hero">
+      <div class="hero-glow gold"></div>
       <div class="container">
-        <p class="hero-eyebrow">Contato</p>
-        <h1><span class="line"><span>Vamos conversar?</span></span></h1>
-        <p class="lead">Uma conversa de 30 minutos, sem custo e sem compromisso, para entender se há encaixe.</p>
+        <p class="tag hero-tagline" style="margin-bottom:26px">Contato</p>
+        <h1 class="display">
+          <span class="line"><span>Vamos</span></span>
+          <span class="line"><span><em>conversar?</em></span></span>
+        </h1>
+        <p class="lead">Uma conversa de 30 minutos, sem custo e sem compromisso, para entender se há encaixe. Escolha o canal.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="cards cards-light" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-          <a class="card reveal" style="--d:0s;text-decoration:none" href="https://calendly.com/seuusuario/30min" target="_blank" rel="noopener">
-            <p class="card-num">📅</p>
-            <h3>Agendar pelo calendário</h3>
+        <div class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <p class="tag">Canais diretos</p>
+        </div>
+        <div class="chan-grid reveal">
+          <a class="chan" href="https://calendly.com/seuusuario/30min" target="_blank" rel="noopener">
+            <span class="go">→</span>
+            <span class="icon">📅</span>
+            <h3>Calendário</h3>
             <p>Escolha o melhor horário direto na minha agenda (Calendly).</p>
           </a>
-          <a class="card reveal" style="--d:0.1s;text-decoration:none" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
-            <p class="card-num">💬</p>
+          <a class="chan" href="https://wa.me/5511999999999" target="_blank" rel="noopener">
+            <span class="go">→</span>
+            <span class="icon">💬</span>
             <h3>WhatsApp</h3>
             <p>Para uma primeira conversa rápida e direta.</p>
           </a>
-          <a class="card reveal" style="--d:0.2s;text-decoration:none" href="mailto:seuemail@exemplo.com">
-            <p class="card-num">✉️</p>
+          <a class="chan" href="mailto:seuemail@exemplo.com">
+            <span class="go">→</span>
+            <span class="icon">✉️</span>
             <h3>E-mail</h3>
             <p>seuemail@exemplo.com — respondo em até um dia útil.</p>
           </a>
         </div>
+        <ul class="values reveal" style="grid-template-columns:repeat(3,1fr);margin-top:1px;border:1px solid var(--line);border-top:0">
+          <li class="value"><strong>LinkedIn</strong><p>Conteúdos e bastidores — <a href="https://linkedin.com/in/seuusuario" target="_blank" rel="noopener">seguir</a></p></li>
+          <li class="value"><strong>Instagram</strong><p>Resumos e novidades — <a href="https://instagram.com/seuusuario" target="_blank" rel="noopener">seguir</a></p></li>
+          <li class="value"><strong>YouTube</strong><p>Vídeos e entrevistas — <a href="https://youtube.com/@seucanal" target="_blank" rel="noopener">inscrever-se</a></p></li>
+        </ul>
       </div>
     </section>
 
     <section class="section section-dark">
-      <div class="container narrow center">
-        <p class="kicker reveal">Como funciona depois</p>
-        <h2 class="reveal">Do primeiro "olá" ao primeiro resultado</h2>
-        <ol class="steps" style="margin-top:36px">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <p class="tag">Como funciona depois</p>
+        </div>
+        <h2 class="reveal" style="max-width:22ch;margin-bottom:clamp(32px,5vw,56px)">Do primeiro "olá" ao primeiro <em>resultado</em></h2>
+        <ol class="steps">
           <li class="step reveal" style="--d:0s"><h3>Conversa inicial</h3><p>30 minutos para entender seu contexto — sem custo.</p></li>
-          <li class="step reveal" style="--d:0.1s"><h3>Proposta</h3><p>Escopo, prazo e valor claros, por escrito.</p></li>
-          <li class="step reveal" style="--d:0.2s"><h3>Diagnóstico</h3><p>Primeiras semanas de trabalho já geram um plano.</p></li>
-          <li class="step reveal" style="--d:0.3s"><h3>Execução</h3><p>Resultados acompanhados em indicadores.</p></li>
+          <li class="step reveal" style="--d:0.08s"><h3>Proposta</h3><p>Escopo, prazo e valor claros, por escrito.</p></li>
+          <li class="step reveal" style="--d:0.16s"><h3>Diagnóstico</h3><p>As primeiras semanas de trabalho já geram um plano.</p></li>
+          <li class="step reveal" style="--d:0.24s"><h3>Execução</h3><p>Resultados acompanhados em indicadores.</p></li>
         </ol>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container narrow">
-        <p class="kicker reveal">Outros canais</p>
-        <h2 class="reveal">Onde me encontrar</h2>
-        <ul class="link-list" style="margin-top:32px">
-          <li class="reveal">
-            <a href="https://linkedin.com/in/seuusuario" target="_blank" rel="noopener">
-              <strong>LinkedIn</strong>
-              <span>Onde publico conteúdos e acompanho o mercado — o melhor canal para acompanhar meu trabalho.</span>
-            </a>
-          </li>
-          <li class="reveal" style="--d:0.08s">
-            <a href="https://instagram.com/seuusuario" target="_blank" rel="noopener">
-              <strong>Instagram</strong>
-              <span>Bastidores, resumos e novidades.</span>
-            </a>
-          </li>
-          <li class="reveal" style="--d:0.16s">
-            <a href="https://youtube.com/@seucanal" target="_blank" rel="noopener">
-              <strong>YouTube</strong>
-              <span>Vídeos e entrevistas, se você tiver um canal.</span>
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
 
     <section class="section section-paper">
       <div class="container narrow">
-        <p class="kicker reveal">Dúvidas comuns</p>
-        <h2 class="reveal">Antes de escrever</h2>
+        <div class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <p class="tag">Dúvidas comuns</p>
+        </div>
+        <h2 class="reveal" style="margin-bottom:clamp(28px,4vw,44px)">Antes de escrever</h2>
         <details class="faq-item reveal">
           <summary>A conversa inicial é gratuita mesmo?</summary>
           <p>Sim. 30 minutos, sem custo e sem compromisso — você sai com um direcionamento, mesmo que não trabalhemos juntos.</p>
@@ -122,10 +118,10 @@
 
     <section class="section-cta">
       <div class="container narrow contact">
-        <p class="kicker" style="color:var(--gold-soft)">Pronto quando você estiver</p>
-        <h2 class="reveal">O melhor momento foi ontem. O segundo melhor é hoje.</h2>
-        <div class="contact-grid reveal">
-          <a class="btn btn-primary" href="https://calendly.com/seuusuario/30min" target="_blank" rel="noopener">Agendar pelo calendário</a>
+        <p class="tag reveal">Pronto quando você estiver</p>
+        <h2 class="reveal" style="margin-top:14px">O melhor momento foi ontem.<br />O segundo melhor é <em>hoje.</em></h2>
+        <div class="contact-grid reveal" style="margin-top:30px">
+          <a class="btn btn-primary" href="https://calendly.com/seuusuario/30min" target="_blank" rel="noopener">Agendar pelo calendário <span class="arrow">→</span></a>
           <a class="btn btn-gold" href="https://wa.me/5511999999999" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
@@ -133,18 +129,18 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-logo">Seu Nome</p>
+    <div class="container">
+      <p class="footer-word" aria-hidden="true">SEU NOME</p>
+      <div class="footer-grid">
         <p class="footer-tag">Consultoria estratégica para resultados reais.</p>
+        <div class="footer-links">
+          <a href="sobre.html">Sobre</a>
+          <a href="servicos.html">Serviços</a>
+          <a href="cases.html">Cases</a>
+          <a href="contato.html">Contato</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="sobre.html">Sobre</a>
-        <a href="servicos.html">Serviços</a>
-        <a href="cases.html">Cases</a>
-        <a href="contato.html">Contato</a>
-      </div>
-      <p class="footer-copy">© <span id="year"></span> Seu Nome. Todos os direitos reservados.</p>
+      <p class="footer-copy">© <span id="year"></span> Seu Nome — Todos os direitos reservados.</p>
     </div>
   </footer>
 
