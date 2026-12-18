@@ -334,7 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const media = heroCanvas.closest('.hero-media');
     const EMERALD = '16, 185, 129';
     const PETROL = '15, 61, 62';
-    const LINK_DIST = 130;
     const POINTER_DIST = 170;
     const pointer = { x: 0, y: 0, active: false };
     let W = 0;
@@ -344,20 +343,44 @@ document.addEventListener('DOMContentLoaded', () => {
     let visible = true;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const particles = [];
+    const constellations = [
+      {
+        homeX: 0.22, homeY: 0.30, scale: 0.26, rotation: -0.12,
+        vx: 0.32, vy: 0.10, phase: 0.4, x: 0, y: 0,
+        points: [[-0.5, 0.12], [-0.28, -0.08], [-0.06, 0.04], [0.16, -0.14], [0.38, 0.02], [0.58, -0.12]],
+        links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+      },
+      {
+        homeX: 0.76, homeY: 0.22, scale: 0.22, rotation: 0.16,
+        vx: -0.26, vy: 0.14, phase: 2.1, x: 0, y: 0,
+        points: [[-0.45, 0.12], [-0.22, -0.16], [0, 0.14], [0.22, -0.16], [0.45, 0.12]],
+        links: [[0, 1], [1, 2], [2, 3], [3, 4]],
+      },
+      {
+        homeX: 0.68, homeY: 0.58, scale: 0.24, rotation: -0.08,
+        vx: 0.22, vy: -0.12, phase: 4.2, x: 0, y: 0,
+        points: [[-0.28, -0.28], [0.28, -0.28], [-0.16, 0], [0.16, 0], [-0.28, 0.28], [0.28, 0.28]],
+        links: [[0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 5], [4, 5]],
+      },
+    ];
 
     const seed = () => {
       particles.length = 0;
-      const count = Math.max(24, Math.min(90, Math.floor((W * H) / 16000)));
+      const count = Math.max(30, Math.min(70, Math.floor((W * H) / 22000)));
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22,
-          r: Math.random() * 1.5 + 0.4,
-          a: Math.random() * 0.45 + 0.15,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 1.2 + 0.5,
+          a: Math.random() * 0.35 + 0.2,
           phase: Math.random() * Math.PI * 2,
         });
+      }
+      for (const c of constellations) {
+        c.x = c.homeX * W;
+        c.y = c.homeY * H;
       }
     };
 
@@ -379,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const gx = W * (0.3 + 0.1 * Math.sin(t / 9000));
       const gy = H * (0.35 + 0.08 * Math.cos(t / 7000));
       const aurora = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.75);
-      aurora.addColorStop(0, `rgba(${EMERALD}, ${0.10 + pulse * 0.05})`);
+      aurora.addColorStop(0, `rgba(${EMERALD}, ${0.12 + pulse * 0.06})`);
       aurora.addColorStop(0.45, `rgba(${PETROL}, 0.16)`);
       aurora.addColorStop(1, 'rgba(9, 9, 11, 0)');
       ctx.fillStyle = aurora;
@@ -388,20 +411,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const gx2 = W * (0.72 + 0.08 * Math.sin(t / 11000 + 1.4));
       const gy2 = H * (0.25 + 0.1 * Math.cos(t / 8500));
       const aurora2 = ctx.createRadialGradient(gx2, gy2, 0, gx2, gy2, Math.max(W, H) * 0.55);
-      aurora2.addColorStop(0, `rgba(${EMERALD}, ${0.04 + pulse * 0.03})`);
+      aurora2.addColorStop(0, `rgba(${EMERALD}, ${0.05 + pulse * 0.04})`);
       aurora2.addColorStop(1, 'rgba(9, 9, 11, 0)');
       ctx.fillStyle = aurora2;
       ctx.fillRect(0, 0, W, H);
 
       for (const p of particles) {
-        p.x += p.vx + Math.sin(t / 1700 + p.phase) * 0.09;
-        p.y += p.vy + Math.cos(t / 2100 + p.phase * 1.3) * 0.09;
+        p.x += p.vx + Math.sin(t / 1900 + p.phase) * 0.12;
+        p.y += p.vy + Math.cos(t / 2300 + p.phase * 1.3) * 0.12;
         if (pointer.active) {
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist > 0 && dist < POINTER_DIST) {
-            const force = (1 - dist / POINTER_DIST) * 0.45;
+            const force = (1 - dist / POINTER_DIST) * 0.5;
             p.x += (dx / dist) * force;
             p.y += (dy / dist) * force;
           }
@@ -410,34 +433,92 @@ document.addEventListener('DOMContentLoaded', () => {
         if (p.x > W + 20) p.x = -20;
         if (p.y < -20) p.y = H + 20;
         if (p.y > H + 20) p.y = -20;
-      }
-
-      ctx.lineWidth = 1;
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < LINK_DIST * LINK_DIST) {
-            const shimmer = 0.72 + 0.28 * Math.sin(t / 1100 + i * 0.8 + j * 0.5);
-            const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.18 * shimmer;
-            ctx.strokeStyle = `rgba(${EMERALD}, ${alpha})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (const p of particles) {
-        const twinkle = 0.78 + 0.22 * Math.sin(t / 950 + p.phase);
+        const twinkle = 0.65 + 0.35 * Math.sin(t / 800 + p.phase);
         ctx.fillStyle = `rgba(${EMERALD}, ${p.a * twinkle})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      const marginX = Math.min(150, W * 0.2);
+      const marginY = Math.min(120, H * 0.2);
+      const baseScale = Math.max(90, Math.min(W, H));
+
+      for (const c of constellations) {
+        c.x += c.vx + Math.sin(t / 5000 + c.phase) * 0.06;
+        c.y += c.vy + Math.cos(t / 5600 + c.phase) * 0.06;
+        if (c.x < marginX) {
+          c.x = marginX;
+          c.vx = Math.abs(c.vx);
+        }
+        if (c.x > W - marginX) {
+          c.x = W - marginX;
+          c.vx = -Math.abs(c.vx);
+        }
+        if (c.y < marginY) {
+          c.y = marginY;
+          c.vy = Math.abs(c.vy);
+        }
+        if (c.y > H - marginY) {
+          c.y = H - marginY;
+          c.vy = -Math.abs(c.vy);
+        }
+
+        const rotation = c.rotation + Math.sin(t / 7000 + c.phase) * 0.08;
+        const cos = Math.cos(rotation);
+        const sin = Math.sin(rotation);
+        const scale = baseScale * c.scale * (1 + 0.05 * Math.sin(t / 4800 + c.phase));
+        const points = c.points.map(([px, py]) => ({
+          x: c.x + (px * cos - py * sin) * scale,
+          y: c.y + (px * sin + py * cos) * scale,
+        }));
+
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = `rgba(${EMERALD}, 0.34)`;
+        for (const [aIndex, bIndex] of c.links) {
+          const a = points[aIndex];
+          const b = points[bIndex];
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+
+        c.links.forEach(([aIndex, bIndex], linkIndex) => {
+          const a = points[aIndex];
+          const b = points[bIndex];
+          const progress = (t / 2800 + linkIndex * 0.17 + c.phase) % 1;
+          const px = a.x + (b.x - a.x) * progress;
+          const py = a.y + (b.y - a.y) * progress;
+          const alpha = 0.45 + 0.45 * Math.sin(progress * Math.PI);
+          ctx.fillStyle = `rgba(220, 255, 240, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        points.forEach((point, pointIndex) => {
+          const twinkle = 0.5 + 0.5 * Math.sin(t / 650 + c.phase + pointIndex * 1.7);
+          const radius = 1.2 + twinkle * 1.3;
+          ctx.fillStyle = `rgba(${EMERALD}, ${0.16 + twinkle * 0.24})`;
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, radius * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(230, 255, 244, ${0.65 + twinkle * 0.35})`;
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+          ctx.fill();
+          if (twinkle > 0.82) {
+            ctx.strokeStyle = `rgba(230, 255, 244, ${(twinkle - 0.82) * 1.8})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(point.x - 4, point.y);
+            ctx.lineTo(point.x + 4, point.y);
+            ctx.moveTo(point.x, point.y - 4);
+            ctx.lineTo(point.x, point.y + 4);
+            ctx.stroke();
+          }
+        });
       }
     };
 
