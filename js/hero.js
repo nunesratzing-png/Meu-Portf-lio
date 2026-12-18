@@ -147,6 +147,27 @@ window.initHeroCanvas = () => {
     nextMeteorAt = t + (2600 + Math.random() * 3800) * variant.cometRate;
   };
 
+  const earthContinents = [
+    [
+      [-168, 65], [-140, 70], [-120, 72], [-95, 75], [-80, 70], [-60, 60], [-55, 50], [-70, 45], [-80, 25], [-97, 18], [-105, 25], [-115, 32], [-125, 48], [-140, 58],
+    ],
+    [
+      [-80, 10], [-60, 10], [-50, 0], [-35, -5], [-40, -20], [-55, -35], [-70, -55], [-75, -40], [-80, -20],
+    ],
+    [
+      [-17, 35], [10, 37], [32, 31], [45, 12], [51, -12], [35, -35], [18, -35], [5, -25], [-10, 5],
+    ],
+    [
+      [-10, 36], [0, 45], [20, 55], [40, 60], [60, 70], [100, 75], [140, 65], [160, 55], [140, 45], [120, 35], [105, 20], [90, 10], [75, 8], [60, 25], [45, 35], [30, 40], [10, 38],
+    ],
+    [
+      [113, -22], [130, -12], [145, -15], [153, -28], [145, -38], [125, -35],
+    ],
+    [
+      [-55, 60], [-40, 65], [-20, 75], [-40, 83], [-60, 80],
+    ],
+  ];
+
   const drawEarth = (t) => {
     const mobile = W < 700;
     const radius = Math.min(W, H) * (mobile ? 1.0 : 0.95);
@@ -173,41 +194,87 @@ window.initHeroCanvas = () => {
     ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, W, H);
 
-    const spin = t / 8000;
-    const cosSpin = Math.cos(spin);
-    const sinSpin = Math.sin(spin);
-    const rotatePoint = (x, y) => {
-      const dx = x - cx;
-      const dy = y - cy;
+    const spin = 0.8 + t / 8000;
+    const project = (lon, lat) => {
+      const lambda = lon * Math.PI / 180 + spin;
+      const phi = lat * Math.PI / 180;
       return {
-        x: cx + dx * cosSpin - dy * sinSpin,
-        y: cy + dx * sinSpin + dy * cosSpin,
+        x: Math.cos(phi) * Math.sin(lambda),
+        y: Math.sin(phi),
+        z: Math.cos(phi) * Math.cos(lambda),
       };
     };
-
-    const drift = Math.sin(t / 18000) * 0.04;
-    const continents = [
-      { x: -0.38, y: -0.62, rx: 0.22, ry: 0.10, rot: -0.4 },
-      { x: -0.20, y: -0.55, rx: 0.14, ry: 0.08, rot: 0.3 },
-      { x: 0.18, y: -0.60, rx: 0.26, ry: 0.12, rot: 0.2 },
-      { x: 0.42, y: -0.52, rx: 0.18, ry: 0.09, rot: -0.3 },
-      { x: 0.02, y: -0.45, rx: 0.16, ry: 0.08, rot: 0.1 },
+    const clipPolygon = (points) => {
+      const result = [];
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i];
+        const b = points[(i + 1) % points.length];
+        const aIn = a.z >= 0;
+        const bIn = b.z >= 0;
+        if (aIn) result.push(a);
+        if (aIn !== bIn) {
+          const ratio = a.z / (a.z - b.z);
+          result.push({
+            x: a.x + (b.x - a.x) * ratio,
+            y: a.y + (b.y - a.y) * ratio,
+            z: 0,
+          });
+        }
+      }
+      return result;
+    };
+    const fills = [
+      'rgba(52, 211, 153, 0.42)',
+      'rgba(16, 185, 129, 0.38)',
+      'rgba(34, 197, 94, 0.36)',
     ];
-    ctx.fillStyle = 'rgba(52, 211, 153, 0.38)';
-    for (const c of continents) {
-      const center = rotatePoint(cx + (c.x + drift) * radius, cy + c.y * radius);
+    earthContinents.forEach((continent, index) => {
+      const polygon = clipPolygon(continent.map(([lon, lat]) => project(lon, lat)));
+      if (polygon.length < 3) return;
       ctx.beginPath();
-      ctx.ellipse(center.x, center.y, c.rx * radius, c.ry * radius, c.rot + spin, 0, Math.PI * 2);
+      polygon.forEach((point, pointIndex) => {
+        const x = cx + point.x * radius;
+        const y = cy - point.y * radius;
+        if (pointIndex === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = fills[index % fills.length];
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(9, 127, 91, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    const rotatePoint = (x, y, angle) => {
+      const dx = x - cx;
+      const dy = y - cy;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      return {
+        x: cx + dx * cos - dy * sin,
+        y: cy + dx * sin + dy * cos,
+      };
+    };
+    const clouds = [
+      { x: -0.42, y: -0.58, rx: 0.24, ry: 0.035, rot: 0.2 },
+      { x: -0.05, y: -0.48, rx: 0.30, ry: 0.04, rot: -0.15 },
+      { x: 0.32, y: -0.60, rx: 0.22, ry: 0.03, rot: 0.25 },
+      { x: 0.48, y: -0.42, rx: 0.18, ry: 0.03, rot: -0.2 },
+    ];
+    ctx.fillStyle = `rgba(${STAR}, 0.10)`;
+    for (const cloud of clouds) {
+      const center = rotatePoint(cx + cloud.x * radius, cy + cloud.y * radius, spin * 0.6);
+      ctx.beginPath();
+      ctx.ellipse(center.x, center.y, cloud.rx * radius, cloud.ry * radius, cloud.rot + spin * 0.6, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.strokeStyle = `rgba(${STAR}, 0.08)`;
-    ctx.lineWidth = 1;
-    for (let i = 1; i <= 3; i++) {
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, radius * (i / 4), radius, spin + i * 0.3, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+    const highlight = ctx.createRadialGradient(cx - radius * 0.35, top + radius * 0.05, 0, cx - radius * 0.35, top + radius * 0.05, radius * 0.8);
+    highlight.addColorStop(0, `rgba(${STAR}, 0.12)`);
+    highlight.addColorStop(1, `rgba(${STAR}, 0)`);
+    ctx.fillStyle = highlight;
+    ctx.fillRect(0, 0, W, H);
 
     const shade = ctx.createRadialGradient(cx - radius * 0.35, top + radius * 0.1, radius * 0.15, cx, cy, radius * 1.15);
     shade.addColorStop(0, 'rgba(9, 9, 11, 0)');
@@ -231,8 +298,9 @@ window.initHeroCanvas = () => {
     const theta = -Math.PI / 2 + Math.sin(t / 7000) * 0.32;
     const px = cx + Math.cos(theta) * radius;
     const py = cy + Math.sin(theta) * radius;
-    const personH = Math.max(24, radius * 0.05);
-    const walk = Math.sin(t / 150);
+    const personH = Math.max(34, radius * 0.08);
+    const walk = Math.sin(t / 130);
+    const bob = Math.sin(t / 65) * personH * 0.025;
     const direction = Math.cos(t / 7000) >= 0 ? 1 : -1;
 
     ctx.fillStyle = 'rgba(9, 9, 11, 0.25)';
@@ -246,39 +314,39 @@ window.initHeroCanvas = () => {
     ctx.strokeStyle = '#09090B';
     ctx.fillStyle = '#09090B';
     ctx.lineCap = 'round';
-    ctx.lineWidth = Math.max(1.5, personH * 0.06);
+    ctx.lineWidth = Math.max(1.5, personH * 0.055);
 
     ctx.beginPath();
-    ctx.moveTo(0, -personH * 0.30);
-    ctx.lineTo(direction * walk * personH * 0.14, -personH * 0.15);
-    ctx.lineTo(direction * walk * personH * 0.22, 0);
-    ctx.moveTo(0, -personH * 0.30);
-    ctx.lineTo(-direction * walk * personH * 0.14, -personH * 0.15);
-    ctx.lineTo(-direction * walk * personH * 0.22, 0);
+    ctx.moveTo(0, -personH * 0.30 - bob);
+    ctx.lineTo(direction * walk * personH * 0.20, -personH * 0.15);
+    ctx.lineTo(direction * walk * personH * 0.28, 0);
+    ctx.moveTo(0, -personH * 0.30 - bob);
+    ctx.lineTo(-direction * walk * personH * 0.20, -personH * 0.15);
+    ctx.lineTo(-direction * walk * personH * 0.28, 0);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(0, -personH * 0.30);
-    ctx.quadraticCurveTo(direction * personH * 0.02, -personH * 0.48, direction * personH * 0.16, -personH * 0.58);
-    ctx.lineTo(direction * personH * 0.26, -personH * 0.54);
-    ctx.quadraticCurveTo(direction * personH * 0.10, -personH * 0.40, 0, -personH * 0.30);
+    ctx.moveTo(0, -personH * 0.30 - bob);
+    ctx.quadraticCurveTo(direction * personH * 0.02, -personH * 0.48 - bob, direction * personH * 0.16, -personH * 0.58 - bob);
+    ctx.lineTo(direction * personH * 0.26, -personH * 0.54 - bob);
+    ctx.quadraticCurveTo(direction * personH * 0.10, -personH * 0.40 - bob, 0, -personH * 0.30 - bob);
     ctx.closePath();
     ctx.fill();
 
     ctx.beginPath();
-    ctx.moveTo(direction * personH * 0.18, -personH * 0.56);
-    ctx.lineTo(direction * (personH * 0.10 + walk * personH * 0.20), -personH * 0.20);
-    ctx.moveTo(direction * personH * 0.18, -personH * 0.56);
-    ctx.lineTo(direction * (personH * 0.10 - walk * personH * 0.20), -personH * 0.22);
+    ctx.moveTo(direction * personH * 0.18, -personH * 0.56 - bob);
+    ctx.lineTo(direction * (personH * 0.10 + walk * personH * 0.28), -personH * 0.20 - bob);
+    ctx.moveTo(direction * personH * 0.18, -personH * 0.56 - bob);
+    ctx.lineTo(direction * (personH * 0.10 - walk * personH * 0.28), -personH * 0.22 - bob);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(direction * personH * 0.30, -personH * 0.74, personH * 0.11, 0, Math.PI * 2);
+    ctx.arc(direction * personH * 0.30, -personH * 0.74 - bob, personH * 0.11, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(direction * personH * 0.36, -personH * 0.76);
-    ctx.lineTo(direction * personH * 0.44, -personH * 0.73);
-    ctx.lineTo(direction * personH * 0.36, -personH * 0.70);
+    ctx.moveTo(direction * personH * 0.36, -personH * 0.76 - bob);
+    ctx.lineTo(direction * personH * 0.44, -personH * 0.73 - bob);
+    ctx.lineTo(direction * personH * 0.36, -personH * 0.70 - bob);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
