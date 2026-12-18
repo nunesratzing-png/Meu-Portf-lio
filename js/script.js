@@ -2,14 +2,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   const interactive = finePointer && !reduceMotion;
-  const justNav = sessionStorage.getItem('nav') === '1';
 
+  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
   const preCount = document.getElementById('preCount');
   const preBar = document.getElementById('preBar');
-  if (preloader && !justNav && !reduceMotion) {
+  const alreadySeen = sessionStorage.getItem('sn_seen') === '1';
+
+  if (preloader && !alreadySeen && !reduceMotion) {
+    sessionStorage.setItem('sn_seen', '1');
     document.body.style.overflow = 'hidden';
-    const duration = 1400;
+    const duration = 1100;
     const start = performance.now();
     const step = (now) => {
       const p = Math.min((now - start) / duration, 1);
@@ -22,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         preloader.classList.add('done');
         document.body.classList.add('loaded');
         document.body.style.overflow = '';
-        setTimeout(() => preloader.remove(), 1000);
+        setTimeout(() => preloader.remove(), 900);
       }
     };
     requestAnimationFrame(step);
@@ -31,19 +34,22 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('loaded');
   }
 
+  /* ===== Cortina de transição: abertura no destino ===== */
   const transition = document.getElementById('transition');
+  const justNav = sessionStorage.getItem('nav') === '1';
   if (transition && justNav) {
     sessionStorage.removeItem('nav');
     transition.classList.add('instant', 'cover');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       transition.classList.remove('instant');
       transition.classList.add('reveal');
-      setTimeout(() => transition.remove(), 950);
+      setTimeout(() => transition.remove(), 850);
     }));
   } else if (transition && !preloader) {
     transition.remove();
   }
 
+  /* ===== Lenis (rolagem com inércia) ===== */
   let lenis = null;
   if (interactive && window.Lenis) {
     document.documentElement.style.scrollBehavior = 'auto';
@@ -51,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const raf = (t) => {
       lenis.raf(t);
       updateWords();
+      updateMethod();
       requestAnimationFrame(raf);
     };
     requestAnimationFrame(raf);
@@ -61,11 +68,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const el = document.querySelector(id);
         if (!el) return;
         e.preventDefault();
-        lenis.scrollTo(el, { offset: -90 });
+        lenis.scrollTo(el, { offset: -110 });
       });
     });
   }
 
+  /* ===== Barra de progresso ===== */
   const progress = document.querySelector('.progress');
   if (progress) {
     const update = () => {
@@ -77,23 +85,40 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', update);
   }
 
+  /* ===== Menu ===== */
+  const dock = document.getElementById('dock');
+  const dockBurger = document.getElementById('dockBurger');
+  if (dock && dockBurger) {
+    dockBurger.addEventListener('click', () => {
+      const open = dock.classList.toggle('open');
+      dockBurger.setAttribute('aria-expanded', String(open));
+    });
+    dock.querySelectorAll('.dock-menu a').forEach((a) => {
+      a.addEventListener('click', () => {
+        dock.classList.remove('open');
+        dockBurger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
-
-  menuBtn.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    menuBtn.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-  });
-
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
     });
-  });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
+  /* ===== Scroll reveal ===== */
   const reveal = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -102,10 +127,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
-
   document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
-  const counters = document.querySelectorAll('[data-count]');
+  /* ===== Contadores animados ===== */
   const animate = (el) => {
     const target = parseInt(el.dataset.count, 10);
     const duration = 1500;
@@ -125,8 +149,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }, { threshold: 0.5 });
-  counters.forEach((el) => counterObserver.observe(el));
+  document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
 
+  /* ===== Revelação de texto por scroll ===== */
   const wordEls = [];
   document.querySelectorAll('.word-reveal').forEach((el) => {
     const wrap = (node) => {
@@ -169,13 +194,28 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', updateWords);
   updateWords();
 
+  /* ===== Linha de progresso do método ===== */
+  const mFill = document.getElementById('mFill');
+  const mRail = mFill ? mFill.parentElement : null;
+  function updateMethod() {
+    if (!mFill || !mRail) return;
+    const rect = mRail.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const passed = Math.min(Math.max(vh * 0.7 - rect.top, 0), rect.height);
+    mFill.style.height = (rect.height > 0 ? (passed / rect.height) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(updateMethod), { passive: true });
+  window.addEventListener('resize', updateMethod);
+  updateMethod();
+
+  /* ===== Cursor personalizado (desktop) ===== */
   if (interactive) {
     const dot = document.createElement('div');
     dot.className = 'cursor-dot';
     const ring = document.createElement('div');
     ring.className = 'cursor-ring';
     document.body.append(dot, ring);
-    document.documentElement.classList.add('cursor-on');
+    document.body.classList.add('cursor-on');
 
     let mx = window.innerWidth / 2;
     let my = window.innerHeight / 2;
@@ -194,26 +234,15 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     requestAnimationFrame(cursorLoop);
 
-    const hoverSelector = 'a, button, summary, input, textarea, .card, .stat, .chan, .value, .step';
+    const hoverSelector = 'a, button, summary, input, textarea, .bento-card, .case-card, .split-item, .m-step, .chan, .value, .step';
     document.addEventListener('mouseover', (e) => {
       ring.classList.toggle('grow', !!e.target.closest(hoverSelector));
     });
-
-    document.querySelectorAll('.btn').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
-        btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
   }
 
+  /* ===== Spotlight (brilho que segue o rato) ===== */
   if (finePointer) {
-    document.querySelectorAll('.card, .stat, .chan, .value').forEach((el) => {
+    document.querySelectorAll('[data-spot], .bento-card, .case-card, .chan').forEach((el) => {
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();
         el.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
@@ -222,6 +251,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ===== Painel split-screen de serviços ===== */
+  const SERVICES = [
+    {
+      icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="27" cy="27" r="18" stroke="currentColor" stroke-width="2.5"/><path d="M41 41 L56 56" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 27 L26 33 L36 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      title: 'Diagnóstico estratégico',
+      desc: 'Análise profunda da situação atual, identificação de gargalos e prioridades — com um plano claro de onde atacar primeiro.',
+      items: ['Radiografia completa da operação e das finanças', 'Mapa de gargalos priorizado por impacto', 'Plano de ação com metas e responsáveis'],
+      meta: 'Formato típico: 3–6 semanas',
+      cta: 'Solicitar diagnóstico'
+    },
+    {
+      icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="14" cy="50" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="14" r="6" stroke="currentColor" stroke-width="2.5"/><path d="M18 46 C28 36 30 24 44 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg>',
+      title: 'Planejamento e execução',
+      desc: 'Do plano à prática: metas, indicadores e rotinas de gestão para que a estratégia saia do papel — e vire resultado.',
+      items: ['Metas trimestrais conectadas à estratégia', 'Painel de indicadores com ritmo de gestão', 'Acompanhamento semanal lado a lado'],
+      meta: 'Formato típico: 6–12 meses',
+      cta: 'Montar meu plano'
+    },
+    {
+      icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 54 L24 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="24" r="14" stroke="currentColor" stroke-width="2.5"/><path d="M40 14 L40 24 L48 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      title: 'Eficiência operacional',
+      desc: 'Redução de custos e simplificação de processos, preservando qualidade e a experiência do cliente.',
+      items: ['Mapa de custos por área e atividade', 'Processos redesenhados sem desperdício', 'Indicadores de margem por serviço'],
+      meta: 'Formato típico: 3–9 meses',
+      cta: 'Solicitar diagnóstico'
+    }
+  ];
+
+  const stage = document.getElementById('stage');
+  const stageContent = document.getElementById('stageContent');
+  const splitList = document.getElementById('splitList');
+  if (stage && stageContent && splitList) {
+    const render = (i) => {
+      const s = SERVICES[i];
+      stageContent.innerHTML = s.icon
+        + '<h3>' + s.title + '</h3>'
+        + '<p>' + s.desc + '</p>'
+        + '<ul class="stage-list">' + s.items.map((item) => '<li>' + item + '</li>').join('') + '</ul>'
+        + '<span class="stage-meta">' + s.meta + '</span>'
+        + '<button class="btn btn-emerald" type="button" data-drawer>' + s.cta + ' <span class="arrow">→</span></button>';
+    };
+    splitList.querySelectorAll('.split-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = parseInt(btn.dataset.service, 10);
+        splitList.querySelectorAll('.split-item').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        stage.classList.add('switching');
+        setTimeout(() => {
+          render(i);
+          stage.classList.remove('switching');
+        }, 220);
+      });
+    });
+  }
+
+  /* ===== Vídeo do hero ===== */
   const heroVideo = document.getElementById('heroVideo');
   const videoToggle = document.getElementById('videoToggle');
   if (heroVideo) {
@@ -253,42 +338,54 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  /* ===== Gaveta lateral de agendamento ===== */
   const drawer = document.getElementById('drawer');
   const drawerOverlay = document.getElementById('drawerOverlay');
   const drawerClose = document.getElementById('drawerClose');
   const drawerForm = document.getElementById('drawerForm');
   const openDrawer = () => {
+    if (!drawer) return;
     drawer.classList.add('open');
     drawerOverlay.classList.add('on');
     drawer.setAttribute('aria-hidden', 'false');
   };
   const closeDrawer = () => {
+    if (!drawer) return;
     drawer.classList.remove('open');
     drawerOverlay.classList.remove('on');
     drawer.setAttribute('aria-hidden', 'true');
   };
-  document.querySelectorAll('.nav-cta').forEach((a) => {
-    a.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-drawer]');
+    if (trigger) {
       e.preventDefault();
       openDrawer();
-    });
+      return;
+    }
+    if (e.target.closest('.nav-cta')) {
+      e.preventDefault();
+      openDrawer();
+    }
   });
-  drawerClose.addEventListener('click', closeDrawer);
-  drawerOverlay.addEventListener('click', closeDrawer);
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeDrawer();
   });
-  drawerForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(drawerForm);
-    const msg = 'Olá! Meu nome é ' + (data.get('nome') || '') + '. '
-      + (data.get('msg') || 'Gostaria de agendar uma conversa.')
-      + ' (E-mail: ' + (data.get('email') || '') + ')';
-    window.open('https://wa.me/5511999999999?text=' + encodeURIComponent(msg), '_blank');
-    drawerForm.reset();
-    closeDrawer();
-  });
+  if (drawerForm) {
+    drawerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(drawerForm);
+      const msg = 'Olá! Meu nome é ' + (data.get('nome') || '') + '. '
+        + (data.get('msg') || 'Gostaria de agendar uma conversa.')
+        + ' (E-mail: ' + (data.get('email') || '') + ')';
+      window.open('https://wa.me/5511999999999?text=' + encodeURIComponent(msg), '_blank');
+      drawerForm.reset();
+      closeDrawer();
+    });
+  }
 
+  /* ===== Preview de cases que segue o rato ===== */
   const floatEl = document.getElementById('caseFloat');
   if (floatEl) {
     const img = floatEl.querySelector('img');
@@ -329,6 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ===== Showreel (página Cases) ===== */
   const reel = document.getElementById('reel');
   if (reel) {
     const fail = () => reel.closest('.video-frame').classList.add('no-video');
@@ -336,18 +434,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (reel.error) fail();
   }
 
+  /* ===== Interceptação de links internos (cortina de transição) ===== */
   document.querySelectorAll('a[href]').forEach((link) => {
     const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || link.classList.contains('nav-cta')) return;
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    if (link.classList.contains('nav-cta') || link.closest('[data-drawer]')) return;
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      if (transition) {
+      if (transition && !reduceMotion) {
         transition.classList.add('cover');
         sessionStorage.setItem('nav', '1');
-        setTimeout(() => { window.location.href = href; }, 650);
+        setTimeout(() => { window.location.href = href; }, 550);
       } else {
         document.body.classList.add('leaving');
-        setTimeout(() => { window.location.href = href; }, 420);
+        setTimeout(() => { window.location.href = href; }, 350);
       }
     });
   });
