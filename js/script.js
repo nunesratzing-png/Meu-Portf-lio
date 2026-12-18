@@ -640,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (transition && !reduceMotion) {
         transition.classList.add('cover', 'fly');
         sessionStorage.setItem('nav', '1');
-        setTimeout(() => { window.location.href = href; }, 1750);
+        setTimeout(() => { window.location.href = href; }, 2150);
       } else {
         document.body.classList.add('leaving');
         setTimeout(() => { window.location.href = href; }, 350);
