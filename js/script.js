@@ -6,23 +6,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
-  const preCount = document.getElementById('preCount');
-  const preBar = document.getElementById('preBar');
   const alreadySeen = sessionStorage.getItem('sn_seen') === '1';
 
   if (preloader && !alreadySeen && !reduceMotion) {
     sessionStorage.setItem('sn_seen', '1');
     document.body.style.overflow = 'hidden';
-    const duration = 1100;
+    const preName = preloader.querySelector('.pre-name');
+    const preLine = preloader.querySelector('.pre-line');
+    const duration = 1080;
     const start = performance.now();
     const step = (now) => {
       const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      preCount.textContent = Math.round(eased * 100);
-      if (preBar) preBar.style.setProperty('--p', eased);
+      const seg = p * 3;
+      const i = Math.min(Math.floor(seg), 2);
+      const t = seg - i;
+      const reveal = ((i + t) / 3) * 100;
+      if (preName) preName.style.clipPath = `inset(-30% ${100 - reveal}% -30% -2%)`;
+      if (preLine) {
+        preLine.style.opacity = p < 1 ? '1' : '0';
+        preLine.style.transform = `translateX(${(t * 230) - 115}%)`;
+      }
       if (p < 1) {
         requestAnimationFrame(step);
       } else {
+        if (preName) preName.style.clipPath = '';
         preloader.classList.add('dot-in');
         document.documentElement.classList.add('ready');
         setTimeout(() => {

@@ -179,23 +179,24 @@ button { font-family: var(--sans); }
   80% { transform: scale(1.35); opacity: 1; }
   100% { opacity: 1; transform: scale(1); }
 }
+html:not(.js) .preloader { display: none; }
 .pre-inner { text-align: center; }
-.pre-name { font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: -0.03em; color: var(--text-light); margin-bottom: 16px; animation: preName 0.7s var(--ease) both; }
-@keyframes preName { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.pre-name-wrap { position: relative; overflow: hidden; padding: 8px 6px; margin-bottom: 18px; }
+.pre-name { font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: -0.03em; color: var(--text-light); clip-path: inset(-30% 101% -30% -2%); }
 .pre-name em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--emerald); }
-.pre-count {
+.pre-line {
   position: absolute;
-  right: 5vw;
-  bottom: 4.5vh;
-  font-weight: 800;
-  font-size: clamp(2.6rem, 7vw, 5rem);
-  letter-spacing: -0.03em;
-  color: var(--text-light);
-  line-height: 1;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--emerald) 28%, #6ee7b7 50%, var(--emerald) 72%, transparent);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.8);
+  transform: translateX(-115%);
+  opacity: 0;
+  will-change: transform, opacity;
 }
-.pre-count::after { content: "%"; font-size: 0.38em; color: var(--emerald); margin-left: 4px; vertical-align: super; }
-.pre-bar { width: min(320px, 60vw); height: 1px; background: var(--line-dark); margin: 24px auto 0; position: relative; overflow: hidden; }
-.pre-bar span { position: absolute; inset: 0; background: var(--emerald); transform: scaleX(var(--p, 0)); transform-origin: left; }
 
 /* ===== Transition curtain ===== */
 .transition {
