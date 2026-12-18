@@ -707,7 +707,7 @@ button { font-family: var(--sans); }
 .footer-meta a:hover { color: var(--emerald); }
 .footer-word {
   font-weight: 800;
-  font-size: clamp(3.4rem, 14.5vw, 15rem);
+  font-size: clamp(3rem, 9.5vw, 10rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
   color: transparent;
