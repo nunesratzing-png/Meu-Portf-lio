@@ -350,8 +350,7 @@ window.initHeroCanvas = () => {
     const py = cy + Math.sin(theta) * radius;
     const personH = Math.max(48, radius * 0.11);
     const walk = Math.sin(t / 130);
-    const bob = Math.sin(t / 65) * personH * 0.025;
-    const direction = 1;
+    const bob = Math.abs(Math.sin(t / 130)) * personH * 0.035;
 
     const aura = ctx.createRadialGradient(px, py - personH * 0.4, 0, px, py - personH * 0.4, personH * 1.1);
     aura.addColorStop(0, 'rgba(52, 211, 153, 0.28)');
@@ -367,45 +366,87 @@ window.initHeroCanvas = () => {
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(theta + Math.PI / 2);
-    ctx.strokeStyle = '#10B981';
-    ctx.fillStyle = '#34D399';
     ctx.lineCap = 'round';
-    ctx.lineWidth = Math.max(1.5, personH * 0.055);
+    ctx.lineJoin = 'round';
 
-    ctx.beginPath();
-    ctx.moveTo(0, -personH * 0.30 - bob);
-    ctx.lineTo(direction * walk * personH * 0.20, -personH * 0.15);
-    ctx.lineTo(direction * walk * personH * 0.28, 0);
-    ctx.moveTo(0, -personH * 0.30 - bob);
-    ctx.lineTo(-direction * walk * personH * 0.20, -personH * 0.15);
-    ctx.lineTo(-direction * walk * personH * 0.28, 0);
-    ctx.stroke();
+    const hip = { x: 0, y: -personH * 0.30 - bob };
+    const shoulder = { x: personH * 0.16, y: -personH * 0.58 - bob };
+    const kneeFront = { x: walk * personH * 0.16, y: -personH * 0.15 };
+    const footFront = { x: walk * personH * 0.26, y: 0 };
+    const kneeBack = { x: -walk * personH * 0.16, y: -personH * 0.15 };
+    const footBack = { x: -walk * personH * 0.26, y: 0 };
+    const elbowBack = { x: walk * personH * 0.14, y: -personH * 0.40 - bob };
+    const handBack = { x: walk * personH * 0.24 + personH * 0.08, y: -personH * 0.18 - bob };
+    const elbowFront = { x: -walk * personH * 0.14, y: -personH * 0.40 - bob };
+    const handFront = { x: -walk * personH * 0.24 + personH * 0.08, y: -personH * 0.20 - bob };
 
+    const limb = (points, color, width) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+      ctx.stroke();
+    };
+    const joint = (point, rx, ry, color) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(point.x, point.y, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    limb([hip, kneeBack, footBack], '#065F46', personH * 0.065);
+    joint(kneeBack, personH * 0.045, personH * 0.045, '#065F46');
+    joint(footBack, personH * 0.10, personH * 0.04, '#065F46');
+
+    limb([shoulder, elbowBack, handBack], '#065F46', personH * 0.050);
+    joint(elbowBack, personH * 0.040, personH * 0.040, '#065F46');
+    joint(handBack, personH * 0.050, personH * 0.035, '#065F46');
+
+    ctx.fillStyle = '#10B981';
     ctx.beginPath();
-    ctx.moveTo(0, -personH * 0.30 - bob);
-    ctx.quadraticCurveTo(direction * personH * 0.02, -personH * 0.48 - bob, direction * personH * 0.16, -personH * 0.58 - bob);
-    ctx.lineTo(direction * personH * 0.26, -personH * 0.54 - bob);
-    ctx.quadraticCurveTo(direction * personH * 0.10, -personH * 0.40 - bob, 0, -personH * 0.30 - bob);
+    ctx.moveTo(hip.x, hip.y);
+    ctx.quadraticCurveTo(personH * 0.02, -personH * 0.48 - bob, shoulder.x, shoulder.y);
+    ctx.quadraticCurveTo(personH * 0.28, -personH * 0.56 - bob, personH * 0.26, -personH * 0.48 - bob);
+    ctx.quadraticCurveTo(personH * 0.12, -personH * 0.38 - bob, hip.x, hip.y);
     ctx.closePath();
     ctx.fill();
 
-    ctx.beginPath();
-    ctx.moveTo(direction * personH * 0.18, -personH * 0.56 - bob);
-    ctx.lineTo(direction * (personH * 0.10 + walk * personH * 0.28), -personH * 0.20 - bob);
-    ctx.moveTo(direction * personH * 0.18, -personH * 0.56 - bob);
-    ctx.lineTo(direction * (personH * 0.10 - walk * personH * 0.28), -personH * 0.22 - bob);
-    ctx.stroke();
-
-    ctx.fillStyle = '#A7F3D0';
-    ctx.beginPath();
-    ctx.arc(direction * personH * 0.30, -personH * 0.74 - bob, personH * 0.11, 0, Math.PI * 2);
-    ctx.fill();
     ctx.fillStyle = '#34D399';
     ctx.beginPath();
-    ctx.moveTo(direction * personH * 0.36, -personH * 0.76 - bob);
-    ctx.lineTo(direction * personH * 0.44, -personH * 0.73 - bob);
-    ctx.lineTo(direction * personH * 0.36, -personH * 0.70 - bob);
+    ctx.moveTo(personH * 0.04, -personH * 0.34 - bob);
+    ctx.quadraticCurveTo(personH * 0.10, -personH * 0.46 - bob, personH * 0.20, -personH * 0.52 - bob);
+    ctx.quadraticCurveTo(personH * 0.12, -personH * 0.42 - bob, personH * 0.04, -personH * 0.34 - bob);
     ctx.closePath();
+    ctx.fill();
+
+    joint(hip, personH * 0.10, personH * 0.07, '#065F46');
+
+    limb([hip, kneeFront, footFront], '#10B981', personH * 0.070);
+    joint(kneeFront, personH * 0.045, personH * 0.045, '#34D399');
+    joint(footFront, personH * 0.10, personH * 0.04, '#10B981');
+
+    limb([shoulder, elbowFront, handFront], '#10B981', personH * 0.055);
+    joint(elbowFront, personH * 0.040, personH * 0.040, '#34D399');
+    joint(handFront, personH * 0.050, personH * 0.035, '#34D399');
+
+    ctx.fillStyle = '#34D399';
+    ctx.beginPath();
+    ctx.ellipse(personH * 0.30, -personH * 0.74 - bob, personH * 0.12, personH * 0.10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#10B981';
+    ctx.beginPath();
+    ctx.ellipse(personH * 0.36, -personH * 0.70 - bob, personH * 0.08, personH * 0.06, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#065F46';
+    ctx.beginPath();
+    ctx.moveTo(personH * 0.34, -personH * 0.76 - bob);
+    ctx.lineTo(personH * 0.44, -personH * 0.73 - bob);
+    ctx.lineTo(personH * 0.36, -personH * 0.70 - bob);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(personH * 0.38, -personH * 0.73 - bob, personH * 0.025, personH * 0.015, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   };
