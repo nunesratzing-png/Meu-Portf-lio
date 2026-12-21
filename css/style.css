@@ -429,7 +429,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 .hero-media { position: absolute; inset: 0; z-index: 0; }
 .hero-media video, .hero-media canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-media.fallback { display: none; }
-.hero-globe {
+.hero-visual {
   position: absolute;
   top: 52%;
   right: -6%;
@@ -439,54 +439,16 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   pointer-events: none;
   filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.25));
 }
-.globe-lines ellipse {
+.flow-line {
   fill: none;
   stroke: #10B981;
-  stroke-opacity: 0.28;
-  stroke-width: 1.2;
-}
-.globe-lines .meridian {
-  stroke-opacity: 0.45;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: meridian-spin 16s ease-in-out infinite alternate;
-}
-@keyframes meridian-spin {
-  from { transform: scaleX(0.2); }
-  to { transform: scaleX(1); }
-}
-.hero-globe .orbit {
-  fill: none;
-  stroke: #10B981;
-  stroke-opacity: 0.4;
+  stroke-opacity: 0.35;
   stroke-width: 2;
   stroke-dasharray: 6 14;
-  animation: orbit-dash 18s linear infinite;
+  animation: flow-dash 4s linear infinite;
 }
-@keyframes orbit-dash { to { stroke-dashoffset: -200; } }
-.hero-globe .orbit-group {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: orbit-rotate 24s linear infinite;
-}
-@keyframes orbit-rotate { to { transform: rotate(360deg); } }
-.hero-globe .orbit-node {
-  fill: #34D399;
-  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.8));
-}
-.hero-globe .pulse-ring {
-  fill: none;
-  stroke: #10B981;
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse-ring 4.5s ease-out infinite;
-}
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.45; }
-  100% { transform: scale(1.18); opacity: 0; }
-}
-.hero-globe .node {
+@keyframes flow-dash { to { stroke-dashoffset: -200; } }
+.net-node {
   fill: #34D399;
   animation: node-pulse 3.6s ease-in-out infinite;
 }
@@ -494,9 +456,45 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   0%, 100% { opacity: 0.35; }
   50% { opacity: 1; }
 }
-.hero-paused .hero-globe * { animation-play-state: paused !important; }
+.hub-ring {
+  fill: none;
+  stroke: #10B981;
+  stroke-opacity: 0.5;
+  stroke-width: 2;
+  stroke-dasharray: 8 12;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hub-rotate 20s linear infinite;
+}
+@keyframes hub-rotate { to { transform: rotate(360deg); } }
+.hub-core {
+  fill: url(#hubFill);
+  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.6));
+}
+.hub-glow {
+  fill: url(#hubGlow);
+  opacity: 0.35;
+  animation: hub-glow 4s ease-in-out infinite;
+}
+@keyframes hub-glow {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.5; }
+}
+.hub-pulse {
+  fill: none;
+  stroke: #10B981;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hub-pulse 3.5s ease-out infinite;
+}
+@keyframes hub-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.hero-paused .hero-visual * { animation-play-state: paused !important; }
 @media (max-width: 700px) {
-  .hero-globe {
+  .hero-visual {
     right: 50%;
     width: 120vw;
     transform: translate(50%, -50%);
@@ -504,7 +502,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-globe * { animation: none !important; }
+  .hero-visual * { animation: none !important; }
 }
 .hero-overlay {
   position: absolute;

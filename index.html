@@ -68,37 +68,39 @@
   <main>
     <header class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <svg class="hero-globe" viewBox="0 0 800 800" focusable="false">
+        <svg class="hero-visual" viewBox="0 0 800 800" focusable="false">
           <defs>
-            <radialGradient id="globeFill" cx="35%" cy="30%" r="75%">
-              <stop offset="0%" stop-color="#10B981" stop-opacity="0.85" />
-              <stop offset="45%" stop-color="#0F3D3E" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#09090B" stop-opacity="1" />
+            <radialGradient id="hubFill" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#34D399" />
+              <stop offset="100%" stop-color="#0F3D3E" />
             </radialGradient>
-            <clipPath id="globeClip"><circle cx="400" cy="400" r="360" /></clipPath>
+            <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+            </radialGradient>
           </defs>
-          <circle cx="400" cy="400" r="360" fill="url(#globeFill)" />
-          <g clip-path="url(#globeClip)" class="globe-lines">
-            <ellipse cx="400" cy="200" rx="299" ry="18" />
-            <ellipse cx="400" cy="300" rx="346" ry="20" />
-            <ellipse cx="400" cy="400" rx="360" ry="22" />
-            <ellipse cx="400" cy="500" rx="346" ry="20" />
-            <ellipse cx="400" cy="600" rx="299" ry="18" />
-            <ellipse class="meridian" cx="400" cy="400" rx="40" ry="360" style="animation-delay:0s" />
-            <ellipse class="meridian" cx="400" cy="400" rx="120" ry="360" style="animation-delay:-2s" />
-            <ellipse class="meridian" cx="400" cy="400" rx="200" ry="360" style="animation-delay:-4s" />
-            <ellipse class="meridian" cx="400" cy="400" rx="280" ry="360" style="animation-delay:-6s" />
-            <ellipse class="meridian" cx="400" cy="400" rx="360" ry="360" style="animation-delay:-8s" />
+          <circle class="hub-glow" cx="400" cy="400" r="180" />
+          <g class="flow-lines">
+            <path class="flow-line" d="M140 180 Q260 260 400 400" style="animation-delay:0s" />
+            <path class="flow-line" d="M660 160 Q540 240 400 400" style="animation-delay:-1s;animation-direction:reverse" />
+            <path class="flow-line" d="M120 620 Q260 540 400 400" style="animation-delay:-2s" />
+            <path class="flow-line" d="M680 600 Q540 520 400 400" style="animation-delay:-3s;animation-direction:reverse" />
+            <path class="flow-line" d="M400 100 Q400 240 400 400" style="animation-delay:-1.5s" />
+            <path class="flow-line" d="M400 700 Q400 560 400 400" style="animation-delay:-2.5s;animation-direction:reverse" />
+            <path class="flow-line" d="M140 180 Q400 80 660 160" style="animation-delay:-0.5s;animation-duration:5s" />
+            <path class="flow-line" d="M120 620 Q400 720 680 600" style="animation-delay:-1.5s;animation-duration:5s" />
           </g>
-          <circle cx="400" cy="400" r="360" fill="none" stroke="#10B981" stroke-opacity="0.55" stroke-width="2" />
-          <circle class="pulse-ring" cx="400" cy="400" r="360" />
-          <g class="orbit-group">
-            <ellipse class="orbit" cx="400" cy="400" rx="430" ry="150" transform="rotate(-18 400 400)" />
-            <circle class="orbit-node" cx="830" cy="400" r="7" />
+          <g class="net-nodes">
+            <circle class="net-node" cx="140" cy="180" r="16" style="animation-delay:0s" />
+            <circle class="net-node" cx="660" cy="160" r="14" style="animation-delay:-0.6s" />
+            <circle class="net-node" cx="120" cy="620" r="18" style="animation-delay:-1.2s" />
+            <circle class="net-node" cx="680" cy="600" r="16" style="animation-delay:-1.8s" />
+            <circle class="net-node" cx="400" cy="100" r="12" style="animation-delay:-2.4s" />
+            <circle class="net-node" cx="400" cy="700" r="14" style="animation-delay:-3s" />
           </g>
-          <circle class="node" cx="250" cy="280" r="7" style="animation-delay:0s" />
-          <circle class="node" cx="540" cy="360" r="6" style="animation-delay:-1.2s" />
-          <circle class="node" cx="330" cy="540" r="6" style="animation-delay:-2.4s" />
+          <circle class="hub-pulse" cx="400" cy="400" r="70" />
+          <circle class="hub-ring" cx="400" cy="400" r="70" />
+          <circle class="hub-core" cx="400" cy="400" r="28" />
         </svg>
         <div class="hero-overlay"></div>
       </div>
