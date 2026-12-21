@@ -20,104 +20,84 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const network = document.querySelector('.hero-network');
-  if (network) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const linesGroup = network.querySelector('.network-lines');
-    const nodesGroup = network.querySelector('.network-nodes');
-    const baseNodes = [
-      { x: 120, y: 120 }, { x: 300, y: 80 }, { x: 520, y: 140 }, { x: 680, y: 100 },
-      { x: 180, y: 280 }, { x: 400, y: 240 }, { x: 620, y: 300 }, { x: 100, y: 440 },
-      { x: 320, y: 420 }, { x: 540, y: 460 }, { x: 700, y: 400 }, { x: 220, y: 540 },
-      { x: 460, y: 540 }, { x: 640, y: 540 }
-    ];
-    const nodes = baseNodes.map((p, index) => {
-      const el = document.createElementNS(NS, 'circle');
-      el.setAttribute('r', index === 5 ? 10 : index % 3 === 0 ? 7 : 5);
-      el.setAttribute('class', index === 5 ? 'network-node hub' : 'network-node');
-      el.setAttribute('cx', p.x);
-      el.setAttribute('cy', p.y);
-      nodesGroup.appendChild(el);
-      return { bx: p.x, by: p.y, x: p.x, y: p.y, tx: p.x, ty: p.y, el, phase: index * 0.7 };
+  const magnetic = document.querySelector('.hero-magnetic');
+  if (magnetic) {
+    const hero = magnetic.closest('.hero');
+    const letters = Array.from(magnetic.querySelectorAll('span')).map((el, index) => ({
+      el,
+      x: 0,
+      y: 0,
+      tx: 0,
+      ty: 0,
+      phase: index * 0.5
+    }));
+    const pointer = { x: -9999, y: -9999, active: false };
+    let burst = 0;
+    let lastTime = 0;
+    const radius = 180;
+    const maxOffset = 70;
+    const updatePointer = (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.active = true;
+    };
+    hero.addEventListener('pointermove', updatePointer, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      pointer.active = false;
+      pointer.x = -9999;
+      pointer.y = -9999;
     });
-    const lines = [];
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].bx - nodes[j].bx;
-        const dy = nodes[i].by - nodes[j].by;
-        if (Math.hypot(dx, dy) < 230) {
-          const el = document.createElementNS(NS, 'line');
-          el.setAttribute('class', 'network-line');
-          el.setAttribute('x1', nodes[i].x);
-          el.setAttribute('y1', nodes[i].y);
-          el.setAttribute('x2', nodes[j].x);
-          el.setAttribute('y2', nodes[j].y);
-          linesGroup.appendChild(el);
-          lines.push({ a: i, b: j, el });
-        }
-      }
-    }
-    if (interactive) {
-      const hero = network.closest('.hero');
-      const pointer = { x: -9999, y: -9999, active: false };
-      const radius = 170;
-      let lastTime = 0;
-      const updatePointer = (event) => {
-        const rect = network.getBoundingClientRect();
-        pointer.x = ((event.clientX - rect.left) / rect.width) * 800;
-        pointer.y = ((event.clientY - rect.top) / rect.height) * 600;
-        pointer.active = true;
-      };
-      hero.addEventListener('pointermove', updatePointer, { passive: true });
-      hero.addEventListener('pointerleave', () => {
-        pointer.active = false;
-        pointer.x = -9999;
-        pointer.y = -9999;
-      });
-      const tick = (time) => {
-        if (time - lastTime < 33) {
-          requestAnimationFrame(tick);
-          return;
-        }
-        lastTime = time;
-        const t = time / 1000;
-        for (const n of nodes) {
-          let tx = n.bx + Math.sin(t * 0.6 + n.phase) * 8;
-          let ty = n.by + Math.cos(t * 0.5 + n.phase) * 8;
-          if (pointer.active) {
-            const dx = n.bx - pointer.x;
-            const dy = n.by - pointer.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < radius && dist > 0) {
-              const force = (radius - dist) / radius;
-              tx += (dx / dist) * force * 70;
-              ty += (dy / dist) * force * 70;
-            }
-            tx += (pointer.x - 400) * 0.04;
-            ty += (pointer.y - 300) * 0.04;
-          }
-          n.tx = tx;
-          n.ty = ty;
-          n.x += (n.tx - n.x) * 0.12;
-          n.y += (n.ty - n.y) * 0.12;
-          n.el.setAttribute('cx', n.x.toFixed(2));
-          n.el.setAttribute('cy', n.y.toFixed(2));
-        }
-        for (const line of lines) {
-          const a = nodes[line.a];
-          const b = nodes[line.b];
-          line.el.setAttribute('x1', a.x.toFixed(2));
-          line.el.setAttribute('y1', a.y.toFixed(2));
-          line.el.setAttribute('x2', b.x.toFixed(2));
-          line.el.setAttribute('y2', b.y.toFixed(2));
-        }
+    hero.addEventListener('click', () => {
+      burst = 1;
+    });
+    const tick = (time) => {
+      if (time - lastTime < 33) {
         requestAnimationFrame(tick);
-      };
+        return;
+      }
+      lastTime = time;
+      if (hero.classList.contains('hero-paused')) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      const t = time / 1000;
+      for (const s of letters) {
+        const rect = s.el.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2 - s.x;
+        const centerY = rect.top + rect.height / 2 - s.y;
+        let tx = Math.sin(t * 0.8 + s.phase) * 3;
+        let ty = Math.cos(t * 0.7 + s.phase) * 3;
+        if (pointer.active) {
+          const dx = centerX - pointer.x;
+          const dy = centerY - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < radius && dist > 0) {
+            const force = (radius - dist) / radius;
+            tx += (dx / dist) * force * maxOffset;
+            ty += (dy / dist) * force * maxOffset;
+          }
+        }
+        if (burst > 0.01) {
+          tx += (Math.random() - 0.5) * 160 * burst;
+          ty += (Math.random() - 0.5) * 160 * burst;
+        }
+        s.tx = tx;
+        s.ty = ty;
+      }
+      for (const s of letters) {
+        s.x += (s.tx - s.x) * 0.15;
+        s.y += (s.ty - s.y) * 0.15;
+        s.el.style.transform = `translate(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px)`;
+      }
+      burst *= 0.94;
+      requestAnimationFrame(tick);
+    };
+    if (interactive) {
       requestAnimationFrame(tick);
     }
   }
 
-  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
+  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
 
   if (preloader && !reduceMotion) {
