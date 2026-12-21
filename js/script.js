@@ -492,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Curso: Rotina Fiscal Mês a Mês', d: 'Calendário de obrigações e checklist de fecho — 6h, turma aberta', u: 'cursos.html', k: 'curso rotina fiscal calendário obrigações fecho guias' },
     { t: 'Formação in-company à medida', d: 'Diagnóstico da equipa e percurso personalizado com os seus casos', u: 'cursos.html', k: 'in-company formação à medida empresa equipa' },
     { t: 'Talk C-Level — o podcast', d: 'Conversas com quem decide: impostos, gestão e bastidores do C-Level', u: 'podcast.html', k: 'podcast talk c-level episódios ouvir áudio entrevista' },
-    { t: 'Episódios do Talk C-Level', d: 'Reforma tributária, créditos fiscais, contabilidade de gestão e mais', u: 'podcast.html', k: 'episódio podcast reform tributária créditos cfo' },
+    { t: 'EP 01 — Liderança, Estratégia e Gestão', d: 'Com Alexandre Teixeira, CFO da Easy People: o futuro dos negócios em Angola', u: 'podcast.html#episodios', k: 'episódio podcast alexandre teixeira easy people cfo liderança estratégia gestão angola' },
     { t: 'Onde seguir o podcast', d: 'YouTube e Instagram do Talk C-Level', u: 'podcast.html', k: 'youtube instagram talk c-level podcast plataformas seguir ouvir' },
     { t: 'Ser convidado no Talk C-Level', d: 'CFOs, directores e especialistas com casos reais — entre em contacto', u: 'podcast.html', k: 'convidado podcast entrevista c-level caso real' }
   ];
@@ -521,7 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (u === 'cases.html') return 'Cases';
     if (u === 'insights.html') return 'Insights';
     if (u === 'cursos.html') return 'Cursos';
-    if (u === 'podcast.html') return 'Podcast';
+    if (u.startsWith('podcast.html')) return 'Podcast';
     return 'Contacto';
   };
 
