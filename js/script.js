@@ -182,30 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
   document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
-  /* ===== Contadores animados ===== */
-  const animate = (el) => {
-    const target = parseFloat(String(el.dataset.count).replace(',', '.'));
-    const decimals = Number.isInteger(target) ? 0 : 1;
-    const duration = 1500;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const val = target * (1 - Math.pow(1 - p, 3));
-      el.textContent = val.toFixed(decimals).replace('.', ',');
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        animate(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
-
   /* ===== Revelação de texto por scroll ===== */
   const wordEls = [];
   document.querySelectorAll('.word-reveal').forEach((el) => {
@@ -310,29 +286,41 @@ document.addEventListener('DOMContentLoaded', () => {
   const SERVICES = [
     {
       icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="27" cy="27" r="18" stroke="currentColor" stroke-width="2.5"/><path d="M41 41 L56 56" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M20 27 L26 33 L36 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      title: 'Diagnóstico fiscal e contabilístico',
-      desc: 'Leitura profunda da situação fiscal e contabilística da empresa — obrigações, riscos, provisões e oportunidades legítimas de economia — com um plano claro de onde atacar primeiro.',
-      items: ['Radiografia completa das obrigações fiscais e da contabilidade', 'Mapa de riscos e oportunidades priorizado por impacto', 'Plano de regularização e optimização com prazos'],
-      meta: 'Formato típico: até 1 semana',
+      title: 'Diagnóstico',
+      desc: 'Avaliação da situação fiscal, contabilística e de gestão da empresa, com identificação de riscos e prioridades.',
+      items: ['Avaliação da situação fiscal e contabilística', 'Identificação de riscos e prioridades', 'Apoio à gestão da empresa'],
       cta: 'Solicitar diagnóstico'
     },
     {
       icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="14" cy="50" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="14" r="6" stroke="currentColor" stroke-width="2.5"/><path d="M18 46 C28 36 30 24 44 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg>',
-      title: 'Planeamento e execução',
-      desc: 'Do plano à prática: metas, indicadores e rotinas de gestão para que a estratégia saia do papel — e vire resultado.',
-      items: ['Metas trimestrais conectadas à estratégia', 'Painel de indicadores com ritmo de gestão', 'Acompanhamento semanal lado a lado'],
-      meta: 'Formato típico: 3–12 meses',
-      cta: 'Montar meu plano'
+      title: 'Consultoria fiscal',
+      desc: 'Otimização da carga fiscal, regularização de obrigações e apoio em decisões fiscais para o crescimento da empresa.',
+      items: ['Otimização da carga fiscal', 'Regularização de obrigações', 'Apoio a decisões fiscais'],
+      cta: 'Falar sobre consultoria fiscal'
     },
     {
       icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 54 L24 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="24" r="14" stroke="currentColor" stroke-width="2.5"/><path d="M40 14 L40 24 L48 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      title: 'Eficiência operacional',
-      desc: 'Redução de custos e simplificação de processos, preservando qualidade e a experiência do cliente.',
-      items: ['Mapa de custos por área e atividade', 'Processos redesenhados sem desperdício', 'Indicadores de margem por serviço'],
-      meta: 'Formato típico: 3–12 meses',
-      cta: 'Solicitar diagnóstico'
+      title: 'Consultoria contabilística',
+      desc: 'Organização da contabilidade, fecho de contas, indicadores e apoio à gestão financeira.',
+      items: ['Organização da contabilidade', 'Fecho de contas e indicadores', 'Apoio à gestão financeira'],
+      cta: 'Falar sobre consultoria contabilística'
+    },
+    {
+      icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="14" cy="50" r="6" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="14" r="6" stroke="currentColor" stroke-width="2.5"/><path d="M18 46 C28 36 30 24 44 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/><circle cx="32" cy="32" r="3" fill="currentColor"/></svg>',
+      title: 'Mentoria',
+      desc: 'Acompanhamento próximo de dirigentes e equipas para melhorar a gestão e tomar decisões com mais clareza.',
+      items: ['Acompanhamento de dirigentes', 'Apoio a equipas', 'Decisões com mais clareza'],
+      cta: 'Solicitar mentoria'
+    },
+    {
+      icon: '<svg class="stage-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 54 L24 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="24" r="14" stroke="currentColor" stroke-width="2.5"/><path d="M40 14 L40 24 L48 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      title: 'Contencioso tributário',
+      desc: 'Apoio em processos de execução fiscal, contencioso tributário e regularização de situações fiscais.',
+      items: ['Apoio em execução fiscal', 'Contencioso tributário', 'Regularização de situações fiscais'],
+      cta: 'Falar sobre contencioso tributário'
     }
   ];
+
 
   const stage = document.getElementById('stage');
   const stageContent = document.getElementById('stageContent');
@@ -344,7 +332,6 @@ document.addEventListener('DOMContentLoaded', () => {
         + '<h3>' + s.title + '</h3>'
         + '<p>' + s.desc + '</p>'
         + '<ul class="stage-list">' + s.items.map((item) => '<li>' + item + '</li>').join('') + '</ul>'
-        + '<span class="stage-meta">' + s.meta + '</span>'
         + '<button class="btn btn-emerald" type="button" data-drawer>' + s.cta + ' <span class="arrow">→</span></button>';
     };
     splitList.querySelectorAll('.split-item').forEach((btn) => {
@@ -411,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
   const SEARCH_INDEX = [
-    { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
+    { t: 'Início — Gestão com método', d: 'Visão geral, trajectória e serviços', u: 'index.html', k: 'início home hero trajectória serviços' },
     { t: 'Diagnóstico', d: 'Avaliação da situação fiscal, contabilística e de gestão da empresa', u: 'oris.html', k: 'diagnóstico fiscal contabilístico gestão riscos prioridades' },
     { t: 'Consultoria fiscal', d: 'Otimização da carga fiscal e regularização de obrigações', u: 'oris.html', k: 'consultoria fiscal otimização carga fiscal obrigações' },
     { t: 'Consultoria contabilística', d: 'Organização da contabilidade, fecho de contas e indicadores', u: 'oris.html', k: 'consultoria contabilística contabilidade fecho contas indicadores' },
@@ -419,15 +406,15 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Formações', d: 'Cursos e formação técnica para profissionais e empresas', u: 'cursos.html', k: 'formações cursos formação in-company' },
     { t: 'Contencioso tributário', d: 'Apoio em execução fiscal e regularização de situações fiscais', u: 'oris.html', k: 'contencioso tributário execução fiscal regularização' },
     { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'oris.html', k: 'método processo etapas como funciona acompanhamento' },
-    { t: 'Primeiro contacto — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contato.html', k: 'contacto conversa inicial gratuita 30 minutos faq' },
+    { t: 'Primeiro contacto — como funciona', d: 'Canais de contacto e próximos passos', u: 'contato.html', k: 'contacto conversa inicial agendamento faq' },
     { t: 'Sobre mim', d: 'Ajudo empresas a transformar a fiscalidade e a contabilidade em ferramentas estratégicas de crescimento, proteção e vantagem competitiva.', u: 'sobre.html', k: 'sobre biografia trajétoria formação formador accounting tax oris talk c-level' },
-    { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contacto calendly whatsapp email e-mail reunião' },
+    { t: 'Agendar uma conversa', d: 'WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contacto whatsapp email e-mail reunião' },
     { t: 'Canais: LinkedIn, Instagram e Talk C-Level', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais talk c-level seguir conteúdo' },
-    { t: 'Insights — artigos, notícias e biblioteca', d: 'O que penso, o que aprendi e o que recomendo', u: 'insights.html', k: 'insights artigos notícias biblioteca livros feitos' },
-    { t: 'Artigo: O custo invisível da decisão tardia', d: 'Como medir o preço de adiar decisões difíceis', u: 'insights.html', k: 'artigo decisão estratégia custo tardia' },
-    { t: 'Artigo: Indicadores que enganam', d: 'Como ler métricas sem cair nas armadilhas', u: 'insights.html', k: 'artigo indicadores métricas gestão kpi' },
-    { t: 'Artigo: Consultoria não é relatório', d: 'Condução, ritmo e acompanhamento valem mais que PDF', u: 'insights.html', k: 'artigo consultoria relatório método condução' },
-    { t: 'Notícias e novidades', d: 'Novidades, agenda e programas novos', u: 'insights.html', k: 'notícias novidades agenda vagas novidade' },
+    { t: 'Insights — pensamientos, conteúdos e biblioteca', d: 'O que penso, o que aprendi e o que recomendo', u: 'insights.html', k: 'insights pensamentos conteúdos notícias biblioteca livros percurso' },
+    { t: 'Pensamento: O custo invisível da decisão tardia', d: 'Como medir o preço de adiar decisões difíceis', u: 'artigo-custo-decisao-tardia.html', k: 'pensamento decisão estratégia custo tardia' },
+    { t: 'Pensamento: O maior risco não é correr riscos', d: 'Por que a inação também pode ser um risco', u: 'artigo-maior-risco-nao-e-correr-riscos.html', k: 'pensamento risco decisão inação' },
+    { t: 'Pensamento: Consultoria não é relatório', d: 'Condução, ritmo e acompanhamento valem mais que PDF', u: 'artigo-consultoria-nao-e-relatorio.html', k: 'pensamento consultoria relatório método condução' },
+    { t: 'Conteúdos e novidades', d: 'Formação, podcast e pensamientos', u: 'insights.html', k: 'conteúdos novidades formação podcast pensées' },
     { t: 'Biblioteca de livros', d: 'Rumelt, Kahneman, Goldratt e outras leituras essenciais', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' },
     { t: 'Cursos — formação que muda a prática', d: 'Descubra a nossa oferta formativa em fiscalidade, gestão financeira e processo contabilístico', u: 'cursos.html', k: 'cursos formation fiscalidade empreendedores processo contabilístico gestão fiscal à sua medida' },
     { t: 'Curso: Fiscalidade para Empreendedores', d: '6 módulos, 4 sábados de Janeiro de 2027, das 09h00 às 12h00 — 75.000 Kz', u: 'cursos.html', k: 'curso fiscalidade empreendedores janeiro 2027 75.000 kz talatona inscrição' },
@@ -463,8 +450,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (u === 'insights.html') return 'Insights';
     if (u === 'cursos.html') return 'Cursos';
     if (u.startsWith('podcast.html')) return 'Podcast';
+    if (u.startsWith('artigo-')) return 'Insights';
     return 'Contacto';
   };
+
+  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
 
   const renderSearch = () => {
     const q = searchInput.value.trim().toLowerCase();
@@ -473,14 +469,14 @@ document.addEventListener('DOMContentLoaded', () => {
       : SEARCH_INDEX.filter((item) => (item.t + ' ' + item.d + ' ' + item.k).toLowerCase().includes(q)).slice(0, 8);
     searchActive = 0;
     if (!searchMatches.length) {
-      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "Oris Finanças" ou "contacto".</p>';
+      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + escapeHTML(searchInput.value.trim()) + '". Tente "diagnóstico", "Oris Finanças" ou "contacto".</p>';
       return;
     }
     searchResults.innerHTML = searchMatches.map((item, i) =>
       '<button class="search-item' + (i === 0 ? ' active' : '') + '" type="button" data-i="' + i + '">'
-      + '<span class="si-title">' + item.t + '</span>'
-      + '<span class="si-desc">' + item.d + '</span>'
-      + '<span class="si-page">' + pageLabel(item.u) + '</span>'
+      + '<span class="si-title">' + escapeHTML(item.t) + '</span>'
+      + '<span class="si-desc">' + escapeHTML(item.d) + '</span>'
+      + '<span class="si-page">' + escapeHTML(pageLabel(item.u)) + '</span>'
       + '</button>'
     ).join('');
     searchResults.querySelectorAll('.search-item').forEach((btn) => {
