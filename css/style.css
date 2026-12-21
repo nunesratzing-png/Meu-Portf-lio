@@ -480,7 +480,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   background: #09090B;
 }
 .hero-video-poster,
-.hero-video iframe {
+.hero-video-media {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -489,12 +489,12 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   width: max(100vw, 177.78vh);
   height: max(100vh, 56.25vw);
   transform: translate(-50%, -50%);
+  object-fit: cover;
   border: 0;
 }
-.hero-video-poster { object-fit: cover; }
-.hero-video iframe { pointer-events: none; }
+.hero-video-media { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-video iframe { display: none; }
+  .hero-video-media { display: none; }
   .hero-has-video .video-toggle { display: none; }
   .hero-bg, .hero-grid, .hero-sweep { animation: none !important; }
 }
