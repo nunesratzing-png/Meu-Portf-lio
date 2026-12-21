@@ -1555,3 +1555,6 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 600px) {
   .about-facts { grid-template-columns: 1fr; }
 }
+
+.faq-item p a { color: var(--petrol); font-weight: 600; }
+.faq-item p a:hover { color: var(--emerald); }
