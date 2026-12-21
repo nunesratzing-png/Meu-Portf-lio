@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Artigo: Consultoria não é relatório', d: 'Condução, ritmo e acompanhamento valem mais que PDF', u: 'insights.html', k: 'artigo consultoria relatório método condução' },
     { t: 'Notícias e novidades', d: 'Novidades, agenda e programas novos', u: 'insights.html', k: 'notícias novidades agenda vagas novidade' },
     { t: 'Biblioteca de livros', d: 'Rumelt, Kahneman, Goldratt e outras leituras essenciais', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' },
-    { t: 'Cursos — formação que muda a prática', d: 'Dois cursos disponíveis: Fiscalidade para Empreendedores e O processo contabilístico e o seu impacto na gestão fiscal', u: 'cursos.html', k: 'cursos formation fiscalidade empreendedores processo contabilístico gestão fiscal' },
+    { t: 'Cursos — formação que muda a prática', d: 'Descubra a nossa oferta formativa em fiscalidade, gestão financeira e processo contabilístico', u: 'cursos.html', k: 'cursos formation fiscalidade empreendedores processo contabilístico gestão fiscal' },
     { t: 'Curso: Fiscalidade para Empreendedores', d: '6 módulos, 12 horas, 4 sábados de Janeiro de 2027 — 75.000 Kz', u: 'cursos.html', k: 'curso fiscalidade empreendedores janeiro 2027 75.000 kz talatona' },
     { t: 'Curso: O processo contabilístico e o seu impacto na gestão fiscal', d: 'Sob consulta', u: 'cursos.html', k: 'curso processo contabilístico impacto gestão fiscal sob consulta' },
     { t: 'Talk C-Level — o podcast', d: 'Conversas com quem decide: impostos, gestão e bastidores do C-Level', u: 'podcast.html', k: 'podcast talk c-level episódios ouvir áudio entrevista' },
