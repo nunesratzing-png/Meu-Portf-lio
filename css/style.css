@@ -433,25 +433,25 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   position: absolute;
   top: 50%;
   right: -4%;
-  width: min(80vw, 1100px);
+  width: min(85vw, 1200px);
   height: auto;
   transform: translateY(-50%);
   pointer-events: none;
-  filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.25));
+  filter: drop-shadow(0 0 60px rgba(16, 185, 129, 0.35));
 }
 .type-word {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 110px;
+  font-size: 140px;
   font-weight: 800;
-  letter-spacing: 4px;
+  letter-spacing: 2px;
   opacity: 0;
-  animation: type-cycle 15s ease-in-out infinite;
+  animation: type-cycle 12s ease-in-out infinite;
 }
 .type-word.outline {
   fill: none;
   stroke: #10B981;
   stroke-width: 2;
-  stroke-opacity: 0.6;
+  stroke-opacity: 0.9;
 }
 .type-word.solid {
   fill: url(#typeGradient);
@@ -460,14 +460,29 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   fill: none;
   stroke: #34D399;
   stroke-width: 2;
-  stroke-opacity: 0.7;
+  stroke-opacity: 1;
 }
 @keyframes type-cycle {
-  0% { opacity: 0; transform: translateY(40px); }
-  8% { opacity: 1; transform: translateY(0); }
-  30% { opacity: 1; transform: translateY(0); }
-  40% { opacity: 0; transform: translateY(-40px); }
-  100% { opacity: 0; transform: translateY(-40px); }
+  0% { opacity: 0; transform: translate(-30px, 40px); }
+  8% { opacity: 1; transform: translate(0, 0); }
+  30% { opacity: 1; transform: translate(0, 0); }
+  40% { opacity: 0; transform: translate(30px, -40px); }
+  100% { opacity: 0; transform: translate(30px, -40px); }
+}
+.type-line {
+  stroke: #10B981;
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: type-line 12s ease-in-out infinite;
+}
+@keyframes type-line {
+  0% { transform: scaleX(0.2); opacity: 0.1; }
+  8% { transform: scaleX(1); opacity: 0.5; }
+  30% { transform: scaleX(1); opacity: 0.5; }
+  40% { transform: scaleX(0.2); opacity: 0.1; }
+  100% { transform: scaleX(0.2); opacity: 0.1; }
 }
 .hero-paused .hero-visual * { animation-play-state: paused !important; }
 @media (max-width: 700px) {
@@ -475,12 +490,13 @@ html.js.ready .hero .hero-media { transform: scale(1); }
     right: 50%;
     width: 120vw;
     transform: translate(50%, -50%);
-    opacity: 0.35;
+    opacity: 0.4;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual * { animation: none !important; }
   .type-word { opacity: 0.25; }
+  .type-line { opacity: 0.2; }
 }
 .hero-overlay {
   position: absolute;
