@@ -408,55 +408,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ===== Preview de cases que segue o rato ===== */
-  const floatEl = document.getElementById('caseFloat');
-  if (floatEl) {
-    const img = floatEl.querySelector('img');
-    const num = floatEl.querySelector('.cf-num');
-    let fx = 0;
-    let fy = 0;
-    let tx = 0;
-    let ty = 0;
-    let moveRaf = null;
-    const move = () => {
-      fx += (tx - fx) * 0.12;
-      fy += (ty - fy) * 0.12;
-      floatEl.style.transform = 'translate3d(' + fx + 'px,' + fy + 'px,0)';
-      if (Math.abs(tx - fx) > 0.5 || Math.abs(ty - fy) > 0.5) {
-        moveRaf = requestAnimationFrame(move);
-      } else {
-        moveRaf = null;
-      }
-    };
-    document.querySelectorAll('.case-row').forEach((row) => {
-      row.addEventListener('mouseenter', () => {
-        floatEl.classList.add('on');
-        const res = row.querySelector('.case-result');
-        if (num && res) num.textContent = res.textContent;
-        if (img) {
-          img.style.display = '';
-          img.src = row.dataset.img || 'img/case-1.jpg';
-        }
-      });
-      row.addEventListener('mousemove', (e) => {
-        tx = e.clientX + 32;
-        ty = e.clientY - 100;
-        if (moveRaf === null) moveRaf = requestAnimationFrame(move);
-      });
-      row.addEventListener('mouseleave', () => {
-        floatEl.classList.remove('on');
-      });
-    });
-  }
-
-  /* ===== Showreel ===== */
-  const reel = document.getElementById('reel');
-  if (reel) {
-    const fail = () => reel.closest('.video-frame').classList.add('no-video');
-    reel.addEventListener('error', fail);
-    if (reel.error) fail();
-  }
-
   /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
   const SEARCH_INDEX = [
     { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
@@ -469,9 +420,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'oris.html', k: 'método processo etapas como funciona acompanhamento' },
     { t: 'Primeiro contacto — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contato.html', k: 'contacto conversa inicial gratuita 30 minutos faq' },
     { t: 'Sobre mim', d: 'Ajudo empresas a transformar a fiscalidade e a contabilidade em ferramentas estratégicas de crescimento, proteção e vantagem competitiva.', u: 'sobre.html', k: 'sobre biografia trajétoria formação formador accounting tax oris talk c-level' },
-    { t: 'Case: Receita em 12 meses (+32%)', d: 'Reprecificação, rotina comercial e foco nas contas certas', u: 'index.html#cases', k: 'case receita +32% comercial pricing indústria' },
-    { t: 'Case: Custos operacionais (-18%)', d: 'Revisão de contratos, processos e indicadores por área', u: 'index.html#cases', k: 'case custos -18% operações serviços compras' },
-    { t: 'Depoimentos de clientes', d: 'O que dizem quem já trabalhou comigo', u: 'index.html#cases', k: 'depoimentos clientes recomendações avaliações' },
     { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contacto calendly whatsapp email e-mail reunião' },
     { t: 'Canais: LinkedIn, Instagram e Talk C-Level', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais talk c-level seguir conteúdo' },
     { t: 'Insights — artigos, notícias e biblioteca', d: 'O que penso, o que aprendi e o que recomendo', u: 'insights.html', k: 'insights artigos notícias biblioteca livros feitos' },
@@ -512,7 +460,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const pageLabel = (u) => {
     if (u === 'index.html') return 'Início';
-    if (u.startsWith('index.html#')) return 'Início';
     if (u === 'sobre.html') return 'Sobre';
     if (u === 'oris.html') return 'Oris Finanças';
     if (u === 'insights.html') return 'Insights';
