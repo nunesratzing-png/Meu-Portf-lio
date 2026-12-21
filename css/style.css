@@ -492,6 +492,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   object-fit: cover;
   border: 0;
 }
+.hero-video-poster, .hero-video-media { filter: saturate(0.65) brightness(0.75); }
 .hero-video-media { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-video-media { display: none; }
