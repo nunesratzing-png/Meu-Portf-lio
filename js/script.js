@@ -24,6 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (heroChart) {
     const hitpointsLayer = heroChart.querySelector('[data-chart-hitpoints]');
     const tooltipEl = heroChart.querySelector('[data-chart-tooltip]');
+    const guideEl = heroChart.querySelector('[data-chart-cursor-line]');
+    const bars = [...heroChart.querySelectorAll('.chart-bars .bar')];
+    const barCenters = [140, 260, 380, 500, 620];
     const pointEls = [
       ...heroChart.querySelectorAll('.chart-points circle:not(.end-ring):not(.end)'),
       heroChart.querySelector('.chart-points .end')
@@ -39,20 +42,43 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
     const months = ['Jan', 'Mar', 'Mai', 'Jul', 'Set', 'Nov', 'Dez'];
     const values = [20, 28, 36, 48, 60, 76, 84];
-    const clearActive = () => pointEls.forEach(el => { if (el) el.classList.remove('active'); });
+    const clearActive = () => {
+      pointEls.forEach(el => { if (el) el.classList.remove('active'); });
+      bars.forEach(bar => bar.classList.remove('active'));
+    };
     const hideTooltip = () => {
       clearActive();
       tooltipEl.hidden = true;
+      guideEl.classList.remove('active');
     };
-    const showTooltip = (index) => {
+    const showTooltip = (index, cursorX = null) => {
       clearActive();
       if (pointEls[index]) pointEls[index].classList.add('active');
       const point = coords[index];
+      const guideX = cursorX === null ? point.x : Math.min(Math.max(cursorX, 60), 740);
+      guideEl.setAttribute('x1', guideX);
+      guideEl.setAttribute('x2', guideX);
+      guideEl.classList.add('active');
+      let nearestBar = 0;
+      barCenters.forEach((center, barIndex) => {
+        if (Math.abs(center - guideX) < Math.abs(barCenters[nearestBar] - guideX)) nearestBar = barIndex;
+      });
+      if (bars[nearestBar]) bars[nearestBar].classList.add('active');
       tooltipEl.textContent = `${months[index]} · ${values[index]}%`;
       tooltipEl.style.left = `${Math.min(Math.max((point.x / 800) * 100, 10), 90)}%`;
       tooltipEl.style.top = `${Math.min(Math.max((point.y / 600) * 100, 15), 85)}%`;
       tooltipEl.hidden = false;
     };
+    heroChart.addEventListener('pointermove', (event) => {
+      const rect = heroChart.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 800;
+      let nearest = 0;
+      coords.forEach((point, index) => {
+        if (Math.abs(point.x - x) < Math.abs(coords[nearest].x - x)) nearest = index;
+      });
+      showTooltip(nearest, x);
+    });
+    heroChart.addEventListener('pointerleave', hideTooltip);
     coords.forEach((point, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -60,11 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
       button.style.left = `${(point.x / 800) * 100}%`;
       button.style.top = `${(point.y / 600) * 100}%`;
       button.setAttribute('aria-label', `${months[index]}: ${values[index]}%`);
-      button.addEventListener('mouseenter', () => showTooltip(index));
       button.addEventListener('focus', () => showTooltip(index));
-      button.addEventListener('click', () => showTooltip(index));
-      button.addEventListener('mouseleave', hideTooltip);
       button.addEventListener('blur', hideTooltip);
+      button.addEventListener('click', () => showTooltip(index));
       hitpointsLayer.appendChild(button);
     });
   }
