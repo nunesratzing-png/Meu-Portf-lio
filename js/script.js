@@ -9,6 +9,17 @@ document.addEventListener('DOMContentLoaded', () => {
     window.initHeroCanvas();
   }
 
+  const heroToggle = document.querySelector('[data-hero-toggle]');
+  if (heroToggle) {
+    const hero = heroToggle.closest('.hero');
+    heroToggle.addEventListener('click', () => {
+      const paused = hero.classList.toggle('hero-paused');
+      heroToggle.setAttribute('aria-pressed', String(paused));
+      heroToggle.setAttribute('aria-label', paused ? 'Retomar animação de fundo' : 'Pausar animação de fundo');
+      heroToggle.textContent = paused ? '▶' : '❚❚';
+    });
+  }
+
   /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
 
