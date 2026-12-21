@@ -431,66 +431,56 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 .hero-media.fallback { display: none; }
 .hero-visual {
   position: absolute;
-  top: 52%;
-  right: -6%;
-  width: min(80vw, 1200px);
+  top: 50%;
+  right: -4%;
+  width: min(75vw, 1000px);
   height: auto;
   transform: translateY(-50%);
   pointer-events: none;
   filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.25));
 }
-.flow-line {
+.chart-grid line {
+  stroke: #10B981;
+  stroke-opacity: 0.08;
+  stroke-width: 1;
+}
+.chart-area {
+  fill: url(#areaFill);
+  animation: area-breathe 6s ease-in-out infinite;
+}
+@keyframes area-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.65; }
+}
+.chart-line {
   fill: none;
   stroke: #10B981;
   stroke-opacity: 0.35;
   stroke-width: 2;
-  stroke-dasharray: 6 14;
-  animation: flow-dash 4s linear infinite;
 }
-@keyframes flow-dash { to { stroke-dashoffset: -200; } }
-.net-node {
+.chart-flow {
+  fill: none;
+  stroke: #34D399;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.18 0.82;
+  animation: chart-flow 4s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.8));
+}
+@keyframes chart-flow {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.chart-points circle {
   fill: #34D399;
-  animation: node-pulse 3.6s ease-in-out infinite;
+  opacity: 0.7;
+}
+.chart-points .end {
+  animation: node-pulse 3s ease-in-out infinite;
 }
 @keyframes node-pulse {
   0%, 100% { opacity: 0.35; }
   50% { opacity: 1; }
-}
-.hub-ring {
-  fill: none;
-  stroke: #10B981;
-  stroke-opacity: 0.5;
-  stroke-width: 2;
-  stroke-dasharray: 8 12;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hub-rotate 20s linear infinite;
-}
-@keyframes hub-rotate { to { transform: rotate(360deg); } }
-.hub-core {
-  fill: url(#hubFill);
-  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.6));
-}
-.hub-glow {
-  fill: url(#hubGlow);
-  opacity: 0.35;
-  animation: hub-glow 4s ease-in-out infinite;
-}
-@keyframes hub-glow {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.5; }
-}
-.hub-pulse {
-  fill: none;
-  stroke: #10B981;
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hub-pulse 3.5s ease-out infinite;
-}
-@keyframes hub-pulse {
-  0% { transform: scale(1); opacity: 0.5; }
-  100% { transform: scale(1.6); opacity: 0; }
 }
 .hero-paused .hero-visual * { animation-play-state: paused !important; }
 @media (max-width: 700px) {
