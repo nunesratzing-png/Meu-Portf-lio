@@ -406,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Formações', d: 'Cursos e formação técnica para profissionais e empresas', u: 'cursos.html', k: 'formações cursos formação in-company' },
     { t: 'Contencioso tributário', d: 'Apoio em execução fiscal e regularização de situações fiscais', u: 'oris.html', k: 'contencioso tributário execução fiscal regularização' },
     { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'oris.html', k: 'método processo etapas como funciona acompanhamento' },
-    { t: 'Primeiro contacto — como funciona', d: 'Canais de contacto e próximos passos', u: 'contato.html', k: 'contacto conversa inicial agendamento faq' },
+    { t: 'Primeiro contacto — como funciona', d: 'Conversa sem compromisso, canais de contacto e próximos passos', u: 'contato.html', k: 'contacto conversa sem compromisso agendamento faq' },
     { t: 'Sobre mim', d: 'Ajudo empresas a transformar a fiscalidade e a contabilidade em ferramentas estratégicas de crescimento, proteção e vantagem competitiva.', u: 'sobre.html', k: 'sobre biografia trajétoria formação formador accounting tax oris talk c-level' },
     { t: 'Agendar uma conversa', d: 'WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contacto whatsapp email e-mail reunião' },
     { t: 'Canais: LinkedIn, Instagram e Talk C-Level', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais talk c-level seguir conteúdo' },
