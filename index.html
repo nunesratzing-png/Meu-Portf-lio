@@ -70,48 +70,30 @@
       <div class="hero-media">
         <div class="hero-bg" aria-hidden="true"></div>
         <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-visual hero-dashboard" role="group" aria-label="Dashboard interativo de KPIs">
-          <div class="kpi-panel">
-            <div class="kpi-header">
-              <div>
-                <p class="kpi-eyebrow">Visão executiva</p>
-                <p class="kpi-title">KPIs de gestão</p>
-              </div>
-              <span class="kpi-status">Dados de exemplo</span>
-            </div>
-            <div class="kpi-tabs" role="group" aria-label="Escolher métrica">
-              <button type="button" class="kpi-tab active" data-metric="margem" aria-pressed="true">Margem</button>
-              <button type="button" class="kpi-tab" data-metric="eficiencia" aria-pressed="false">Eficiência</button>
-              <button type="button" class="kpi-tab" data-metric="cashflow" aria-pressed="false">Cash flow</button>
-            </div>
-            <div class="kpi-summary" aria-live="polite">
-              <span class="kpi-label" data-kpi-label>Margem operacional</span>
-              <strong class="kpi-value" data-kpi-value>32,4%</strong>
-              <span class="kpi-delta" data-kpi-delta>+8,3 p.p. no ano</span>
-            </div>
-            <div class="kpi-chart">
-              <svg viewBox="0 0 600 220" role="img" aria-label="Evolução da margem operacional ao longo do ano">
-                <defs>
-                  <linearGradient id="kpiAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.35" />
-                    <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                <g class="kpi-grid" aria-hidden="true">
-                  <line x1="40" y1="40" x2="580" y2="40" />
-                  <line x1="40" y1="85" x2="580" y2="85" />
-                  <line x1="40" y1="130" x2="580" y2="130" />
-                  <line x1="40" y1="175" x2="580" y2="175" />
-                </g>
-                <path class="kpi-area" data-kpi-area d="" />
-                <path class="kpi-line" data-kpi-line d="" />
-              </svg>
-              <div class="kpi-points" data-kpi-points></div>
-              <div class="kpi-tooltip" data-kpi-tooltip aria-hidden="true" hidden></div>
-            </div>
-            <div class="kpi-axis" aria-hidden="true"><span>Jan</span><span>Dez</span></div>
-            <p class="kpi-insight" data-kpi-insight>A margem melhora 8,3 p.p. — há espaço para escalar sem aumentar custos fixos.</p>
-          </div>
+        <div class="hero-visual hero-chart" role="group" aria-label="Exemplo de gráfico interativo de margem operacional">
+          <svg class="hero-chart-svg" viewBox="0 0 800 420" role="img" aria-label="Exemplo de evolução da margem operacional ao longo do ano">
+            <defs>
+              <linearGradient id="heroChartArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10B981" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g class="hero-chart-grid" aria-hidden="true">
+              <line x1="60" y1="80" x2="760" y2="80" />
+              <line x1="60" y1="145" x2="760" y2="145" />
+              <line x1="60" y1="210" x2="760" y2="210" />
+              <line x1="60" y1="275" x2="760" y2="275" />
+              <line x1="60" y1="340" x2="760" y2="340" />
+            </g>
+            <path class="hero-chart-area" data-hero-chart-area d="" />
+            <path class="hero-chart-line" data-hero-chart-line d="" />
+            <g class="hero-chart-axis" aria-hidden="true">
+              <text x="60" y="400">Jan</text>
+              <text x="760" y="400" text-anchor="end">Dez</text>
+            </g>
+          </svg>
+          <div class="hero-chart-points" data-hero-chart-points></div>
+          <div class="hero-chart-tooltip" data-hero-chart-tooltip aria-hidden="true" hidden></div>
         </div>
         <div class="hero-overlay" aria-hidden="true"></div>
       </div>
