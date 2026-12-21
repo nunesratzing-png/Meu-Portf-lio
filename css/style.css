@@ -432,16 +432,16 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 .hero-visual {
   position: absolute;
   top: 50%;
-  right: -2%;
-  width: min(85vw, 1200px);
+  right: -5%;
+  width: min(95vw, 1400px);
   height: auto;
   transform: translateY(-50%);
   pointer-events: none;
-  filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.25));
+  filter: drop-shadow(0 0 60px rgba(16, 185, 129, 0.35));
 }
 .chart-grid line {
   stroke: #10B981;
-  stroke-opacity: 0.12;
+  stroke-opacity: 0.18;
   stroke-width: 1;
 }
 .chart-area {
@@ -449,19 +449,19 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   animation: area-breathe 6s ease-in-out infinite;
 }
 @keyframes area-breathe {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 0.85; }
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 0.95; }
 }
 .chart-line {
   fill: none;
   stroke: #10B981;
-  stroke-opacity: 0.55;
-  stroke-width: 3;
+  stroke-opacity: 0.8;
+  stroke-width: 4;
 }
 .chart-flow {
   fill: none;
   stroke: #34D399;
-  stroke-width: 6;
+  stroke-width: 8;
   stroke-linecap: round;
   stroke-dasharray: 0.18 0.82;
   animation: chart-flow 4s linear infinite;
@@ -473,7 +473,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 }
 .chart-bars .bar {
   fill: #10B981;
-  opacity: 0.15;
+  opacity: 0.25;
   transform-box: fill-box;
   transform-origin: bottom;
   animation: bar-grow 5s ease-in-out infinite alternate;
@@ -483,15 +483,23 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   to { transform: scaleY(1); }
 }
 .chart-flow.flow-2 {
-  stroke-width: 3;
+  stroke-width: 4;
   animation-duration: 6s;
   animation-direction: reverse;
-  opacity: 0.6;
+  opacity: 0.8;
 }
+.peak-line {
+  stroke: #34D399;
+  stroke-opacity: 0.4;
+  stroke-width: 2;
+  stroke-dasharray: 4 8;
+  animation: peak-dash 3s linear infinite;
+}
+@keyframes peak-dash { to { stroke-dashoffset: -120; } }
 .chart-points .end-ring {
   fill: none;
   stroke: #34D399;
-  stroke-width: 2;
+  stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
   animation: end-pulse 3s ease-out infinite;
@@ -506,7 +514,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 }
 .chart-points circle {
   fill: #34D399;
-  opacity: 0.85;
+  opacity: 1;
 }
 .chart-points .end {
   animation: node-pulse 3s ease-in-out infinite;
@@ -521,7 +529,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
     right: 50%;
     width: 120vw;
     transform: translate(50%, -50%);
-    opacity: 0.4;
+    opacity: 0.45;
   }
 }
 @media (prefers-reduced-motion: reduce) {
