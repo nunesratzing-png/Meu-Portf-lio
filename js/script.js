@@ -460,11 +460,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
   const SEARCH_INDEX = [
     { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
-    { t: 'Diagnóstico fiscal e contabilístico', d: 'Radiografia fiscal e contabilística, mapa de riscos e plano de regularização', u: 'oris.html', k: 'diagnóstico fiscal contabilístico análise riscos plano até 1 semana' },
-    { t: 'Planeamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'oris.html', k: 'planeamento execução metas indicadores gestão 3-12 meses' },
-    { t: 'Eficiência operacional', d: 'Redução de custos e simplificação de processos', u: 'oris.html', k: 'eficiência custos processos margem 3-9 meses' },
-    { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipas com foco em autonomia', u: 'oris.html', k: 'mentoria liderança executivos equipas encontros mensais' },
-    { t: 'Consultoria pontual', d: 'Segunda opinião para decisões relevantes: investimento, expansão, reestruturação', u: 'oris.html', k: 'segunda opinião decisão investimento expansão reestruturação 1-2 semanas' },
+    { t: 'Diagnóstico', d: 'Avaliação da situação fiscal, contabilística e de gestão da empresa', u: 'oris.html', k: 'diagnóstico fiscal contabilístico gestão riscos prioridades' },
+    { t: 'Consultoria fiscal', d: 'Otimização da carga fiscal e regularização de obrigações', u: 'oris.html', k: 'consultoria fiscal otimização carga fiscal obrigações' },
+    { t: 'Consultoria contabilística', d: 'Organização da contabilidade, fecho de contas e indicadores', u: 'oris.html', k: 'consultoria contabilística contabilidade fecho contas indicadores' },
+    { t: 'Mentoria', d: 'Acompanhamento de dirigentes e equipas para decisões mais claras', u: 'oris.html', k: 'mentoria liderança executivos equipas gestão' },
+    { t: 'Formações', d: 'Cursos e formação técnica para profissionais e empresas', u: 'cursos.html', k: 'formações cursos formação in-company' },
+    { t: 'Contencioso tributário', d: 'Apoio em execução fiscal e regularização de situações fiscais', u: 'oris.html', k: 'contencioso tributário execução fiscal regularização' },
     { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'oris.html', k: 'método processo etapas como funciona acompanhamento' },
     { t: 'Primeiro contacto — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contato.html', k: 'contacto conversa inicial gratuita 30 minutos faq' },
     { t: 'Sobre mim', d: 'Ajudo empresas a transformar a fiscalidade e a contabilidade em ferramentas estratégicas de crescimento, proteção e vantagem competitiva.', u: 'sobre.html', k: 'sobre biografia trajétoria formação formador accounting tax oris talk c-level' },
@@ -496,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
   searchOverlay.className = 'search-overlay';
   searchOverlay.innerHTML = '<div class="search-panel" role="dialog" aria-label="Busca do site">'
     + '<div class="search-head"><span class="s-icon" aria-hidden="true">⌕</span>'
-    + '<input class="search-input" id="searchInput" type="text" placeholder="Pesquisar serviços, Oris Finances, páginas..." autocomplete="off" />'
+    + '<input class="search-input" id="searchInput" type="text" placeholder="Pesquisar serviços, Oris Finanças, páginas..." autocomplete="off" />'
     + '<kbd>esc</kbd></div>'
     + '<div class="search-results" id="searchResults"></div>'
     + '<div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>'
@@ -513,7 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (u === 'index.html') return 'Início';
     if (u.startsWith('index.html#')) return 'Início';
     if (u === 'sobre.html') return 'Sobre';
-    if (u === 'oris.html') return 'Oris Finances';
+    if (u === 'oris.html') return 'Oris Finanças';
     if (u === 'insights.html') return 'Insights';
     if (u === 'cursos.html') return 'Cursos';
     if (u.startsWith('podcast.html')) return 'Podcast';
@@ -527,7 +528,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : SEARCH_INDEX.filter((item) => (item.t + ' ' + item.d + ' ' + item.k).toLowerCase().includes(q)).slice(0, 8);
     searchActive = 0;
     if (!searchMatches.length) {
-      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "Oris Finances" ou "contacto".</p>';
+      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "Oris Finanças" ou "contacto".</p>';
       return;
     }
     searchResults.innerHTML = searchMatches.map((item, i) =>
