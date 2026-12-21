@@ -20,84 +20,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const magnetic = document.querySelector('.hero-magnetic');
-  if (magnetic) {
-    const hero = magnetic.closest('.hero');
-    const letters = Array.from(magnetic.querySelectorAll('span')).map((el, index) => ({
-      el,
-      x: 0,
-      y: 0,
-      tx: 0,
-      ty: 0,
-      phase: index * 0.5
-    }));
-    const pointer = { x: -9999, y: -9999, active: false };
-    let burst = 0;
-    let lastTime = 0;
-    const radius = 240;
-    const maxOffset = 120;
-    const updatePointer = (event) => {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.active = true;
+  const services = document.querySelector('.hero-services');
+  if (services) {
+    const description = services.querySelector('.service-description');
+    const nodes = services.querySelectorAll('.service-node');
+    const data = {
+      diagnostico: { name: 'Diagnóstico estratégico', desc: 'Análise profunda e plano claro de onde atacar primeiro.' },
+      planeamento: { name: 'Planeamento e execução', desc: 'Metas, indicadores e rotinas para a estratégia sair do papel.' },
+      eficiencia: { name: 'Eficiência operacional', desc: 'Redução de custos e simplificação de processos.' },
+      mentoria: { name: 'Mentoria de liderancas', desc: 'Desenvolvimento de executivos e equipas.' },
+      consultoria: { name: 'Consultoria pontual', desc: 'Segunda opinião para decisões relevantes.' }
     };
-    hero.addEventListener('pointermove', updatePointer, { passive: true });
-    hero.addEventListener('pointerleave', () => {
-      pointer.active = false;
-      pointer.x = -9999;
-      pointer.y = -9999;
-    });
-    hero.addEventListener('click', () => {
-      burst = 1;
-    });
-    const tick = (time) => {
-      if (time - lastTime < 33) {
-        requestAnimationFrame(tick);
-        return;
+    const setActive = (key) => {
+      nodes.forEach(node => node.classList.toggle('active', node.dataset.service === key));
+      if (key && data[key]) {
+        description.innerHTML = `<strong>${data[key].name}</strong><br>${data[key].desc}`;
+      } else {
+        description.textContent = 'Passa o cursor ou fokusa um serviço';
       }
-      lastTime = time;
-      if (hero.classList.contains('hero-paused')) {
-        requestAnimationFrame(tick);
-        return;
-      }
-      const t = time / 1000;
-      for (const s of letters) {
-        const rect = s.el.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2 - s.x;
-        const centerY = rect.top + rect.height / 2 - s.y;
-        let tx = Math.sin(t * 0.8 + s.phase) * 6;
-        let ty = Math.cos(t * 0.7 + s.phase) * 6;
-        if (pointer.active) {
-          const dx = centerX - pointer.x;
-          const dy = centerY - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < radius && dist > 0) {
-            const force = (radius - dist) / radius;
-            tx += (dx / dist) * force * maxOffset;
-            ty += (dy / dist) * force * maxOffset;
-          }
-        }
-        if (burst > 0.01) {
-          tx += (Math.random() - 0.5) * 260 * burst;
-          ty += (Math.random() - 0.5) * 260 * burst;
-        }
-        s.tx = tx;
-        s.ty = ty;
-      }
-      for (const s of letters) {
-        s.x += (s.tx - s.x) * 0.2;
-        s.y += (s.ty - s.y) * 0.2;
-        s.el.style.transform = `translate(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px) rotate(${(s.x * 0.04).toFixed(2)}deg)`;
-      }
-      burst *= 0.92;
-      requestAnimationFrame(tick);
     };
-    if (interactive) {
-      requestAnimationFrame(tick);
-    }
+    nodes.forEach(node => {
+      node.addEventListener('mouseenter', () => setActive(node.dataset.service));
+      node.addEventListener('focus', () => setActive(node.dataset.service));
+      node.addEventListener('mouseleave', () => setActive(null));
+      node.addEventListener('blur', () => setActive(null));
+    });
   }
 
-  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
+  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
 
   if (preloader && !reduceMotion) {
