@@ -68,11 +68,12 @@
   <main>
     <section class="page-hero">
       <div class="hero-media" aria-hidden="true">
-        <canvas id="heroCanvas" data-hero-variant="cursos"></canvas>
+        <div class="hero-video">
+          <video class="hero-video-media" src="img/hero-video.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
+        </div>
       </div>
-      <div class="hero-overlay"></div>
-      <button class="video-toggle" id="videoToggle" aria-label="Pausar animação de fundo" aria-pressed="true">❚❚</button>
-      <div class="hero-glow gold"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <button class="video-toggle" type="button" data-hero-toggle aria-label="Pausar vídeo de fundo" aria-pressed="false">❚❚</button>
       <div class="container">
         <p class="tag hero-tagline" style="margin-bottom:26px">Formação & cursos</p>
         <h1 class="display">
@@ -275,7 +276,6 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-  <script src="js/hero.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

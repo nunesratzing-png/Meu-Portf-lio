@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   if (heroToggle) {
-    const hero = heroToggle.closest('.hero');
+    const hero = heroToggle.closest('.hero, .page-hero');
     heroToggle.addEventListener('click', () => {
       const paused = hero.classList.toggle('hero-paused');
       heroToggle.setAttribute('aria-pressed', String(paused));
