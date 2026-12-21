@@ -12,7 +12,7 @@ window.initHeroCanvas = () => {
   const EMERALD = '16, 185, 129';
   const PETROL = '15, 61, 62';
   const STAR = '230, 255, 244';
-  let dpr = 1;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const particles = [];
   const meteors = [];
   let earthTexture = null;
@@ -31,8 +31,6 @@ window.initHeroCanvas = () => {
     wrapped.width = image.width * 2;
     wrapped.height = image.height;
     const wrappedCtx = wrapped.getContext('2d');
-    wrappedCtx.imageSmoothingEnabled = true;
-    wrappedCtx.imageSmoothingQuality = 'high';
     wrappedCtx.drawImage(image, 0, 0);
     wrappedCtx.drawImage(image, image.width, 0);
     return wrapped;
@@ -145,7 +143,6 @@ window.initHeroCanvas = () => {
     const rect = media.getBoundingClientRect();
     W = rect.width;
     H = rect.height;
-    dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 2 : 3);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -191,16 +188,14 @@ window.initHeroCanvas = () => {
 
   const drawEarth = (t) => {
     const mobile = W < 700;
-    const top = H * (mobile ? 0.5 : 0.3);
-    const bottomGap = H - top;
-    const spanRadius = ((W * W) / (8 * bottomGap) + bottomGap / 2) * 1.02;
-    const radius = Math.max(spanRadius, W * (mobile ? 0.9 : 0.75), H * (mobile ? 0.55 : 1.1));
-    const cx = W * 0.5;
+    const radius = Math.min(W, H) * (mobile ? 1.0 : 0.95);
+    const top = H * (mobile ? 0.66 : 0.48);
+    const cx = mobile ? W * 0.5 : W * 0.68;
     const cy = top + radius;
 
     const halo = ctx.createRadialGradient(cx, top, 0, cx, top, radius * 1.4);
-    halo.addColorStop(0, `rgba(${EMERALD}, 0.20)`);
-    halo.addColorStop(0.5, `rgba(${PETROL}, 0.12)`);
+    halo.addColorStop(0, `rgba(${EMERALD}, 0.16)`);
+    halo.addColorStop(0.5, `rgba(${PETROL}, 0.10)`);
     halo.addColorStop(1, 'rgba(9, 9, 11, 0)');
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
@@ -217,13 +212,10 @@ window.initHeroCanvas = () => {
     ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, W, H);
 
-    const drawTextureStrips = (texture, offset, alpha, composite = 'source-over') => {
-      const strips = mobile ? 180 : 320;
+    const drawTextureStrips = (texture, offset, alpha) => {
+      const strips = 160;
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.globalCompositeOperation = composite;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
       for (let i = 0; i < strips; i++) {
         const x0 = -1 + (i / strips) * 2;
         const x1 = -1 + ((i + 1) / strips) * 2;
@@ -300,8 +292,7 @@ window.initHeroCanvas = () => {
     }
 
     if (cloudsTexture) {
-      drawTextureStrips(cloudsTexture, (t / 70000 + 0.2) % 1, 0.38, 'screen');
-      if (!mobile) drawTextureStrips(cloudsTexture, (t / 110000 + 0.55) % 1, 0.18, 'screen');
+      drawTextureStrips(cloudsTexture, (t / 70000 + 0.2) % 1, 0.45);
     } else {
       const rotatePoint = (x, y, angle) => {
         const dx = x - cx;
@@ -319,20 +310,17 @@ window.initHeroCanvas = () => {
         { x: 0.32, y: -0.60, rx: 0.22, ry: 0.03, rot: 0.25 },
         { x: 0.48, y: -0.42, rx: 0.18, ry: 0.03, rot: -0.2 },
       ];
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.fillStyle = `rgba(${STAR}, 0.12)`;
+      ctx.fillStyle = `rgba(${STAR}, 0.10)`;
       for (const cloud of clouds) {
         const center = rotatePoint(cx + cloud.x * radius, cy + cloud.y * radius, spin * 0.6);
         ctx.beginPath();
         ctx.ellipse(center.x, center.y, cloud.rx * radius, cloud.ry * radius, cloud.rot + spin * 0.6, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.restore();
     }
 
     const highlight = ctx.createRadialGradient(cx - radius * 0.35, top + radius * 0.05, 0, cx - radius * 0.35, top + radius * 0.05, radius * 0.8);
-    highlight.addColorStop(0, `rgba(${STAR}, 0.18)`);
+    highlight.addColorStop(0, `rgba(${STAR}, 0.12)`);
     highlight.addColorStop(1, `rgba(${STAR}, 0)`);
     ctx.fillStyle = highlight;
     ctx.fillRect(0, 0, W, H);
@@ -345,18 +333,13 @@ window.initHeroCanvas = () => {
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
 
-    ctx.strokeStyle = `rgba(${EMERALD}, 0.08)`;
-    ctx.lineWidth = 18;
+    ctx.strokeStyle = `rgba(${EMERALD}, 0.12)`;
+    ctx.lineWidth = 10;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.strokeStyle = `rgba(${EMERALD}, 0.35)`;
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.strokeStyle = `rgba(${STAR}, 0.22)`;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(${EMERALD}, 0.65)`;
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.stroke();
@@ -670,7 +653,7 @@ window.initHeroCanvas = () => {
       earthTexture = texture;
       draw(0);
     });
-    loadTexture('img/earth-clouds.jpg', (texture) => {
+    loadTexture('img/earth-clouds.png', (texture) => {
       cloudsTexture = texture;
       draw(0);
     });
