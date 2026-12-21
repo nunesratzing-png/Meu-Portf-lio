@@ -1542,3 +1542,19 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   .about-aside { position: static; flex-direction: row; align-items: baseline; gap: 16px; }
   .page-hero .about-photo { margin: 30px auto 0; }
 }
+
+.about-content { min-width: 0; }
+.about-quote { max-width: 32ch; }
+.about-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(36px, 5vw, 56px); }
+.about-fact { background: var(--card-light); border: 1px solid var(--line-light); border-radius: 18px; padding: 24px; transition: transform 0.3s var(--ease), border-color 0.3s; }
+.about-fact:hover { transform: translateY(-5px); border-color: var(--emerald); }
+.about-fact strong { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+.about-fact p { color: var(--muted-dark); font-size: 0.9rem; margin: 0; }
+
+@media (max-width: 960px) {
+  .about-facts { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .about-facts { grid-template-columns: 1fr; }
+}
