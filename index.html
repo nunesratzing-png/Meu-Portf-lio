@@ -68,18 +68,34 @@
   <main>
     <header class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <svg class="hero-visual" viewBox="0 0 800 600" focusable="false">
-          <defs>
-            <linearGradient id="typeGradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#34D399" />
-              <stop offset="100%" stop-color="#10B981" />
-            </linearGradient>
-          </defs>
-          <text class="type-word outline" x="400" y="300" text-anchor="middle" dominant-baseline="middle" style="animation-delay:0s">DECISÃO</text>
-          <text class="type-word solid" x="400" y="300" text-anchor="middle" dominant-baseline="middle" style="animation-delay:4s">GESTÃO</text>
-          <text class="type-word accent" x="400" y="300" text-anchor="middle" dominant-baseline="middle" style="animation-delay:8s">RESULTADO</text>
-          <line class="type-line" x1="150" y1="390" x2="650" y2="390" />
-        </svg>
+        <div class="hero-visual hero-slides" aria-hidden="true">
+          <div class="slide slide-word" style="animation-delay:0s">
+            <span class="slide-word-text word-solid">DECISÃO</span>
+          </div>
+          <div class="slide slide-image" style="animation-delay:6s">
+            <img src="img/foto.jpg" alt="" />
+          </div>
+          <div class="slide slide-anim" style="animation-delay:12s">
+            <svg viewBox="0 0 400 400" class="target-svg" focusable="false">
+              <defs>
+                <radialGradient id="targetFill" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#34D399" />
+                  <stop offset="100%" stop-color="#0F3D3E" />
+                </radialGradient>
+              </defs>
+              <circle class="target-outer" cx="200" cy="200" r="160" />
+              <circle class="target-mid" cx="200" cy="200" r="110" />
+              <g class="target-sweep-group">
+                <line class="target-sweep" x1="200" y1="200" x2="200" y2="40" />
+              </g>
+              <circle class="target-core" cx="200" cy="200" r="60" fill="url(#targetFill)" />
+              <circle class="target-dot" cx="200" cy="200" r="12" />
+            </svg>
+          </div>
+          <div class="slide slide-word" style="animation-delay:18s">
+            <span class="slide-word-text word-outline">RESULTADO</span>
+          </div>
+        </div>
         <div class="hero-overlay"></div>
       </div>
       <div class="container hero-content">
