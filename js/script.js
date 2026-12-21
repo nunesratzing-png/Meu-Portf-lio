@@ -20,53 +20,52 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const heroChart = document.querySelector('.hero-chart');
+  const heroChart = document.querySelector('.hero-chart-interactive');
   if (heroChart) {
-    const lineEl = heroChart.querySelector('[data-hero-chart-line]');
-    const areaEl = heroChart.querySelector('[data-hero-chart-area]');
-    const pointsLayer = heroChart.querySelector('[data-hero-chart-points]');
-    const tooltipEl = heroChart.querySelector('[data-hero-chart-tooltip]');
-    const values = [24.1, 25.0, 25.8, 26.4, 27.1, 28.0, 28.6, 29.2, 30.1, 30.8, 31.5, 32.4];
-    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-    const min = Math.min(...values);
-    const max = Math.max(...values);
-    const range = max - min || 1;
-    const coords = values.map((value, index) => ({
-      x: 60 + (index * 700) / (values.length - 1),
-      y: 340 - ((value - min) / range) * 260
-    }));
-    const linePath = coords.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ');
-    lineEl.setAttribute('d', linePath);
-    const pathLength = lineEl.getTotalLength();
-    lineEl.style.setProperty('--hero-chart-length', pathLength);
-    lineEl.classList.add('is-drawing');
-    areaEl.setAttribute('d', `M ${coords[0].x} 360 ${coords.map(point => `L ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ')} L ${coords[coords.length - 1].x} 360 Z`);
-    const formatValue = (value) => `${new Intl.NumberFormat('pt-PT', {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1
-    }).format(value)}%`;
-    const hideTooltip = () => { tooltipEl.hidden = true; };
+    const hitpointsLayer = heroChart.querySelector('[data-chart-hitpoints]');
+    const tooltipEl = heroChart.querySelector('[data-chart-tooltip]');
+    const pointEls = [
+      ...heroChart.querySelectorAll('.chart-points circle:not(.end-ring):not(.end)'),
+      heroChart.querySelector('.chart-points .end')
+    ];
+    const coords = [
+      { x: 60, y: 500 },
+      { x: 140, y: 460 },
+      { x: 260, y: 420 },
+      { x: 380, y: 350 },
+      { x: 500, y: 280 },
+      { x: 620, y: 180 },
+      { x: 740, y: 120 }
+    ];
+    const months = ['Jan', 'Mar', 'Mai', 'Jul', 'Set', 'Nov', 'Dez'];
+    const values = [20, 28, 36, 48, 60, 76, 84];
+    const clearActive = () => pointEls.forEach(el => { if (el) el.classList.remove('active'); });
+    const hideTooltip = () => {
+      clearActive();
+      tooltipEl.hidden = true;
+    };
     const showTooltip = (index) => {
+      clearActive();
+      if (pointEls[index]) pointEls[index].classList.add('active');
       const point = coords[index];
-      tooltipEl.textContent = `${months[index]} · ${formatValue(values[index])}`;
+      tooltipEl.textContent = `${months[index]} · ${values[index]}%`;
       tooltipEl.style.left = `${Math.min(Math.max((point.x / 800) * 100, 10), 90)}%`;
-      tooltipEl.style.top = `${Math.min(Math.max((point.y / 420) * 100, 18), 82)}%`;
+      tooltipEl.style.top = `${Math.min(Math.max((point.y / 600) * 100, 15), 85)}%`;
       tooltipEl.hidden = false;
     };
     coords.forEach((point, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'hero-chart-point';
+      button.className = 'chart-hitpoint';
       button.style.left = `${(point.x / 800) * 100}%`;
-      button.style.top = `${(point.y / 420) * 100}%`;
-      button.style.animationDelay = `${1.6 + index * 0.07}s`;
-      button.setAttribute('aria-label', `${months[index]}: ${formatValue(values[index])}`);
+      button.style.top = `${(point.y / 600) * 100}%`;
+      button.setAttribute('aria-label', `${months[index]}: ${values[index]}%`);
       button.addEventListener('mouseenter', () => showTooltip(index));
       button.addEventListener('focus', () => showTooltip(index));
       button.addEventListener('click', () => showTooltip(index));
       button.addEventListener('mouseleave', hideTooltip);
       button.addEventListener('blur', hideTooltip);
-      pointsLayer.appendChild(button);
+      hitpointsLayer.appendChild(button);
     });
   }
 
