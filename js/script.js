@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const heroToggle = document.querySelector('[data-hero-toggle]');
-  const heroVideo = document.querySelector('.hero-video iframe');
+  const heroVideo = document.querySelector('.hero-video video');
+  if (reduceMotion && heroVideo) heroVideo.pause();
   if (heroToggle) {
     const hero = heroToggle.closest('.hero');
     heroToggle.addEventListener('click', () => {
@@ -18,12 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
       heroToggle.setAttribute('aria-pressed', String(paused));
       heroToggle.setAttribute('aria-label', paused ? 'Retomar vídeo de fundo' : 'Pausar vídeo de fundo');
       heroToggle.textContent = paused ? '▶' : '❚❚';
-      if (heroVideo && heroVideo.contentWindow) {
-        heroVideo.contentWindow.postMessage(JSON.stringify({
-          event: 'command',
-          func: paused ? 'pauseVideo' : 'playVideo',
-          args: []
-        }), 'https://www.youtube.com');
+      if (heroVideo) {
+        if (paused) {
+          heroVideo.pause();
+        } else {
+          heroVideo.play().catch(() => {});
+        }
       }
     });
   }
