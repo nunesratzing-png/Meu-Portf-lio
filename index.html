@@ -68,7 +68,34 @@
   <main>
     <header class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <canvas id="heroCanvas" data-hero-variant="inicio"></canvas>
+        <svg class="hero-globe" viewBox="0 0 800 800" focusable="false">
+          <defs>
+            <radialGradient id="globeFill" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.85" />
+              <stop offset="45%" stop-color="#0F3D3E" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#09090B" stop-opacity="1" />
+            </radialGradient>
+            <clipPath id="globeClip"><circle cx="400" cy="400" r="360" /></clipPath>
+          </defs>
+          <circle cx="400" cy="400" r="360" fill="url(#globeFill)" />
+          <g clip-path="url(#globeClip)" class="globe-lines">
+            <ellipse cx="400" cy="200" rx="299" ry="18" />
+            <ellipse cx="400" cy="300" rx="346" ry="20" />
+            <ellipse cx="400" cy="400" rx="360" ry="22" />
+            <ellipse cx="400" cy="500" rx="346" ry="20" />
+            <ellipse cx="400" cy="600" rx="299" ry="18" />
+            <ellipse class="meridian" cx="400" cy="400" rx="40" ry="360" style="animation-delay:0s" />
+            <ellipse class="meridian" cx="400" cy="400" rx="120" ry="360" style="animation-delay:-2s" />
+            <ellipse class="meridian" cx="400" cy="400" rx="200" ry="360" style="animation-delay:-4s" />
+            <ellipse class="meridian" cx="400" cy="400" rx="280" ry="360" style="animation-delay:-6s" />
+            <ellipse class="meridian" cx="400" cy="400" rx="360" ry="360" style="animation-delay:-8s" />
+          </g>
+          <circle cx="400" cy="400" r="360" fill="none" stroke="#10B981" stroke-opacity="0.35" stroke-width="2" />
+          <ellipse class="orbit" cx="400" cy="400" rx="430" ry="150" transform="rotate(-18 400 400)" />
+          <circle class="node" cx="250" cy="280" r="6" style="animation-delay:0s" />
+          <circle class="node" cx="540" cy="360" r="5" style="animation-delay:-1.2s" />
+          <circle class="node" cx="330" cy="540" r="5" style="animation-delay:-2.4s" />
+        </svg>
         <div class="hero-overlay"></div>
       </div>
       <div class="container hero-content">
@@ -87,7 +114,7 @@
         </div>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span class="sh-line"></span><span class="sh-text">deslize para explorar</span></div>
-      <button class="video-toggle" id="videoToggle" aria-label="Pausar animação de fundo" aria-pressed="true">❚❚</button>
+      <button class="video-toggle" type="button" data-hero-toggle aria-label="Pausar animação de fundo" aria-pressed="false">❚❚</button>
     </header>
 
     <div class="marquee" aria-hidden="true">
@@ -327,7 +354,6 @@
   </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-  <script src="js/hero.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
