@@ -471,165 +471,32 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
 }
-.hero-visual {
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #09090B;
+}
+.hero-video-poster,
+.hero-video iframe {
   position: absolute;
   top: 50%;
-  right: -5%;
-  z-index: 1;
-  width: min(95vw, 1400px);
-  aspect-ratio: 800 / 600;
-  transform: translateY(-50%);
-  pointer-events: auto;
-  cursor: crosshair;
-  filter: drop-shadow(0 0 60px rgba(96, 165, 250, 0.25));
-}
-.hero-interactive .hero-media { pointer-events: none; }
-@media (min-width: 701px) {
-  .hero-interactive .hero-content { pointer-events: none; }
-  .hero-interactive .hero-content a,
-  .hero-interactive .hero-content button { pointer-events: auto; }
-}
-.hero-chart-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.chart-grid line {
-  stroke: #60A5FA;
-  stroke-opacity: 0.14;
-  stroke-width: 1;
-}
-.chart-area {
-  fill: url(#areaFill);
-  animation: area-breathe 6s ease-in-out infinite;
-}
-@keyframes area-breathe {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 0.85; }
-}
-.chart-line {
-  fill: none;
-  stroke: #93C5FD;
-  stroke-opacity: 0.9;
-  stroke-width: 4;
-}
-.chart-flow {
-  fill: none;
-  stroke: #93C5FD;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 0.18 0.82;
-  animation: chart-flow 4s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(147, 197, 253, 0.8));
-}
-.chart-glow {
-  fill: url(#chartGlow);
-  animation: area-breathe 6s ease-in-out infinite;
-}
-.chart-bars .bar {
-  fill: #60A5FA;
-  opacity: 0.22;
-  transform-box: fill-box;
-  transform-origin: bottom;
-  animation: bar-grow 5s ease-in-out infinite alternate;
-  transition: opacity 0.2s, fill 0.2s;
-}
-.chart-bars .bar.active { opacity: 0.6; fill: #93C5FD; }
-@keyframes bar-grow {
-  from { transform: scaleY(0.25); }
-  to { transform: scaleY(1); }
-}
-.chart-flow.flow-2 {
-  stroke-width: 4;
-  animation-duration: 6s;
-  animation-direction: reverse;
-  opacity: 0.8;
-}
-.peak-line {
-  stroke: #93C5FD;
-  stroke-opacity: 0.4;
-  stroke-width: 2;
-  stroke-dasharray: 4 8;
-  animation: peak-dash 3s linear infinite;
-}
-@keyframes peak-dash { to { stroke-dashoffset: -120; } }
-.chart-cursor-line {
-  stroke: #93C5FD;
-  stroke-opacity: 0;
-  stroke-width: 2;
-  stroke-dasharray: 4 8;
-  pointer-events: none;
-  transition: stroke-opacity 0.2s;
-}
-.chart-cursor-line.active { stroke-opacity: 0.55; }
-.chart-points .end-ring {
-  fill: none;
-  stroke: #93C5FD;
-  stroke-width: 3;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: end-pulse 3s ease-out infinite;
-}
-@keyframes end-pulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.8); opacity: 0; }
-}
-@keyframes chart-flow {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-.chart-points circle {
-  fill: #93C5FD;
-  opacity: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.2s, fill 0.2s;
-}
-.chart-points circle.active { transform: scale(1.5); fill: #FFFFFF; }
-.chart-points .end { animation: node-pulse 3s ease-in-out infinite; }
-@keyframes node-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-.chart-hitpoints { position: absolute; inset: 0; pointer-events: none; }
-.chart-hitpoint {
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
   transform: translate(-50%, -50%);
-  cursor: pointer;
-  pointer-events: auto;
+  border: 0;
 }
-.chart-hitpoint:hover { background: rgba(96, 165, 250, 0.15); }
-.chart-hitpoint:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
-.chart-tooltip {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -130%);
-  padding: 7px 11px;
-  border: 1px solid rgba(96, 165, 250, 0.4);
-  border-radius: 8px;
-  background: #111113;
-  color: var(--text-light);
-  font-family: var(--mono);
-  font-size: 12px;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.chart-tooltip[hidden] { display: none; }
-.hero-paused .hero-bg, .hero-paused .hero-grid, .hero-paused .hero-sweep, .hero-paused .hero-visual * { animation-play-state: paused !important; }
-@media (max-width: 700px) {
-  .hero-visual {
-    right: 50%;
-    width: 120vw;
-    transform: translate(50%, -50%);
-    opacity: 0.45;
-    pointer-events: none;
-  }
-}
+.hero-video-poster { object-fit: cover; }
+.hero-video iframe { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg, .hero-grid, .hero-sweep, .hero-visual * { animation: none !important; transition: none !important; }
-  .chart-area, .chart-glow { opacity: 0.7; }
+  .hero-video iframe { display: none; }
+  .hero-has-video .video-toggle { display: none; }
+  .hero-bg, .hero-grid, .hero-sweep { animation: none !important; }
 }
 .hero-overlay {
   position: absolute;
