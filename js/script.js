@@ -13,12 +13,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroVideo = document.querySelector('.hero-video video');
   if (heroVideo) {
     heroVideo.muted = true;
-    if (reduceMotion) {
+    if (reduceMotion && finePointer) {
       heroVideo.pause();
     } else {
       const playVideo = () => heroVideo.play().catch(() => {});
       playVideo();
       heroVideo.addEventListener('loadeddata', playVideo, { once: true });
+      heroVideo.addEventListener('canplay', playVideo, { once: true });
     }
   }
   if (heroToggle) {

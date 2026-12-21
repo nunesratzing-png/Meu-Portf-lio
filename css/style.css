@@ -1534,13 +1534,10 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .about-editorial p { font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.8; margin-bottom: 1.4em; }
 .about-editorial p:first-child::first-letter { font: inherit; float: none; padding: 0; color: inherit; }
 .about-editorial p:last-child { margin-bottom: 0; }
-.page-hero.offset.about-hero .container { align-items: center; }
-.page-hero .about-photo { margin-top: 0; max-width: 420px; }
 
 @media (max-width: 960px) {
   .about-layout { grid-template-columns: 1fr; gap: 24px; }
   .about-aside { position: static; flex-direction: row; align-items: baseline; gap: 16px; }
-  .page-hero .about-photo { margin: 30px auto 0; }
 }
 
 .about-content { min-width: 0; }
