@@ -432,21 +432,21 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 .hero-globe {
   position: absolute;
   top: 52%;
-  right: -10%;
-  width: min(75vw, 1100px);
+  right: -6%;
+  width: min(80vw, 1200px);
   height: auto;
   transform: translateY(-50%);
   pointer-events: none;
-  filter: drop-shadow(0 0 30px rgba(16, 185, 129, 0.15));
+  filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.25));
 }
 .globe-lines ellipse {
   fill: none;
   stroke: #10B981;
-  stroke-opacity: 0.18;
+  stroke-opacity: 0.28;
   stroke-width: 1.2;
 }
 .globe-lines .meridian {
-  stroke-opacity: 0.28;
+  stroke-opacity: 0.45;
   transform-box: fill-box;
   transform-origin: center;
   animation: meridian-spin 16s ease-in-out infinite alternate;
@@ -458,12 +458,34 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 .hero-globe .orbit {
   fill: none;
   stroke: #10B981;
-  stroke-opacity: 0.25;
-  stroke-width: 1.5;
+  stroke-opacity: 0.4;
+  stroke-width: 2;
   stroke-dasharray: 6 14;
   animation: orbit-dash 18s linear infinite;
 }
 @keyframes orbit-dash { to { stroke-dashoffset: -200; } }
+.hero-globe .orbit-group {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: orbit-rotate 24s linear infinite;
+}
+@keyframes orbit-rotate { to { transform: rotate(360deg); } }
+.hero-globe .orbit-node {
+  fill: #34D399;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.8));
+}
+.hero-globe .pulse-ring {
+  fill: none;
+  stroke: #10B981;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 4.5s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
 .hero-globe .node {
   fill: #34D399;
   animation: node-pulse 3.6s ease-in-out infinite;
@@ -478,7 +500,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
     right: 50%;
     width: 120vw;
     transform: translate(50%, -50%);
-    opacity: 0.25;
+    opacity: 0.35;
   }
 }
 @media (prefers-reduced-motion: reduce) {
