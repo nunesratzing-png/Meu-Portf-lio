@@ -432,96 +432,42 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 .hero-visual {
   position: absolute;
   top: 50%;
-  right: -5%;
-  width: min(95vw, 1400px);
+  right: -4%;
+  width: min(80vw, 1100px);
   height: auto;
   transform: translateY(-50%);
   pointer-events: none;
-  filter: drop-shadow(0 0 60px rgba(16, 185, 129, 0.35));
+  filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.25));
 }
-.chart-grid line {
-  stroke: #10B981;
-  stroke-opacity: 0.18;
-  stroke-width: 1;
+.type-word {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 110px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: type-cycle 15s ease-in-out infinite;
 }
-.chart-area {
-  fill: url(#areaFill);
-  animation: area-breathe 6s ease-in-out infinite;
-}
-@keyframes area-breathe {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 0.95; }
-}
-.chart-line {
+.type-word.outline {
   fill: none;
   stroke: #10B981;
-  stroke-opacity: 0.8;
-  stroke-width: 4;
-}
-.chart-flow {
-  fill: none;
-  stroke: #34D399;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 0.18 0.82;
-  animation: chart-flow 4s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.8));
-}
-.chart-glow {
-  fill: url(#chartGlow);
-  animation: area-breathe 6s ease-in-out infinite;
-}
-.chart-bars .bar {
-  fill: #10B981;
-  opacity: 0.25;
-  transform-box: fill-box;
-  transform-origin: bottom;
-  animation: bar-grow 5s ease-in-out infinite alternate;
-}
-@keyframes bar-grow {
-  from { transform: scaleY(0.25); }
-  to { transform: scaleY(1); }
-}
-.chart-flow.flow-2 {
-  stroke-width: 4;
-  animation-duration: 6s;
-  animation-direction: reverse;
-  opacity: 0.8;
-}
-.peak-line {
-  stroke: #34D399;
-  stroke-opacity: 0.4;
   stroke-width: 2;
-  stroke-dasharray: 4 8;
-  animation: peak-dash 3s linear infinite;
+  stroke-opacity: 0.6;
 }
-@keyframes peak-dash { to { stroke-dashoffset: -120; } }
-.chart-points .end-ring {
+.type-word.solid {
+  fill: url(#typeGradient);
+}
+.type-word.accent {
   fill: none;
   stroke: #34D399;
-  stroke-width: 3;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: end-pulse 3s ease-out infinite;
+  stroke-width: 2;
+  stroke-opacity: 0.7;
 }
-@keyframes end-pulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.8); opacity: 0; }
-}
-@keyframes chart-flow {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-.chart-points circle {
-  fill: #34D399;
-  opacity: 1;
-}
-.chart-points .end {
-  animation: node-pulse 3s ease-in-out infinite;
-}
-@keyframes node-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
+@keyframes type-cycle {
+  0% { opacity: 0; transform: translateY(40px); }
+  8% { opacity: 1; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(0); }
+  40% { opacity: 0; transform: translateY(-40px); }
+  100% { opacity: 0; transform: translateY(-40px); }
 }
 .hero-paused .hero-visual * { animation-play-state: paused !important; }
 @media (max-width: 700px) {
@@ -529,11 +475,12 @@ html.js.ready .hero .hero-media { transform: scale(1); }
     right: 50%;
     width: 120vw;
     transform: translate(50%, -50%);
-    opacity: 0.45;
+    opacity: 0.35;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual * { animation: none !important; }
+  .type-word { opacity: 0.25; }
 }
 .hero-overlay {
   position: absolute;
