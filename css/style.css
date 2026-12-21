@@ -479,8 +479,9 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   width: min(95vw, 1400px);
   aspect-ratio: 800 / 600;
   transform: translateY(-50%);
-  pointer-events: none;
-  filter: drop-shadow(0 0 60px rgba(16, 185, 129, 0.35));
+  pointer-events: auto;
+  cursor: crosshair;
+  filter: drop-shadow(0 0 60px rgba(96, 165, 250, 0.25));
 }
 .hero-interactive .hero-media { pointer-events: none; }
 @media (min-width: 701px) {
@@ -490,8 +491,8 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 }
 .hero-chart-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .chart-grid line {
-  stroke: #10B981;
-  stroke-opacity: 0.18;
+  stroke: #60A5FA;
+  stroke-opacity: 0.14;
   stroke-width: 1;
 }
 .chart-area {
@@ -499,35 +500,37 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   animation: area-breathe 6s ease-in-out infinite;
 }
 @keyframes area-breathe {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 0.95; }
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.85; }
 }
 .chart-line {
   fill: none;
-  stroke: #10B981;
-  stroke-opacity: 0.8;
+  stroke: #93C5FD;
+  stroke-opacity: 0.9;
   stroke-width: 4;
 }
 .chart-flow {
   fill: none;
-  stroke: #34D399;
+  stroke: #93C5FD;
   stroke-width: 8;
   stroke-linecap: round;
   stroke-dasharray: 0.18 0.82;
   animation: chart-flow 4s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.8));
+  filter: drop-shadow(0 0 6px rgba(147, 197, 253, 0.8));
 }
 .chart-glow {
   fill: url(#chartGlow);
   animation: area-breathe 6s ease-in-out infinite;
 }
 .chart-bars .bar {
-  fill: #10B981;
-  opacity: 0.25;
+  fill: #60A5FA;
+  opacity: 0.22;
   transform-box: fill-box;
   transform-origin: bottom;
   animation: bar-grow 5s ease-in-out infinite alternate;
+  transition: opacity 0.2s, fill 0.2s;
 }
+.chart-bars .bar.active { opacity: 0.6; fill: #93C5FD; }
 @keyframes bar-grow {
   from { transform: scaleY(0.25); }
   to { transform: scaleY(1); }
@@ -539,16 +542,25 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   opacity: 0.8;
 }
 .peak-line {
-  stroke: #34D399;
+  stroke: #93C5FD;
   stroke-opacity: 0.4;
   stroke-width: 2;
   stroke-dasharray: 4 8;
   animation: peak-dash 3s linear infinite;
 }
 @keyframes peak-dash { to { stroke-dashoffset: -120; } }
+.chart-cursor-line {
+  stroke: #93C5FD;
+  stroke-opacity: 0;
+  stroke-width: 2;
+  stroke-dasharray: 4 8;
+  pointer-events: none;
+  transition: stroke-opacity 0.2s;
+}
+.chart-cursor-line.active { stroke-opacity: 0.55; }
 .chart-points .end-ring {
   fill: none;
-  stroke: #34D399;
+  stroke: #93C5FD;
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
@@ -563,7 +575,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   to { stroke-dashoffset: 0; }
 }
 .chart-points circle {
-  fill: #34D399;
+  fill: #93C5FD;
   opacity: 1;
   transform-box: fill-box;
   transform-origin: center;
@@ -588,14 +600,14 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   cursor: pointer;
   pointer-events: auto;
 }
-.chart-hitpoint:hover { background: rgba(16, 185, 129, 0.12); }
-.chart-hitpoint:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.chart-hitpoint:hover { background: rgba(96, 165, 250, 0.15); }
+.chart-hitpoint:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
 .chart-tooltip {
   position: absolute;
   z-index: 2;
   transform: translate(-50%, -130%);
   padding: 7px 11px;
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(96, 165, 250, 0.4);
   border-radius: 8px;
   background: #111113;
   color: var(--text-light);
@@ -612,11 +624,12 @@ html.js.ready .hero .hero-media { transform: scale(1); }
     width: 120vw;
     transform: translate(50%, -50%);
     opacity: 0.45;
+    pointer-events: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-bg, .hero-grid, .hero-sweep, .hero-visual * { animation: none !important; transition: none !important; }
-  .chart-area, .chart-glow { opacity: 0.75; }
+  .chart-area, .chart-glow { opacity: 0.7; }
 }
 .hero-overlay {
   position: absolute;
