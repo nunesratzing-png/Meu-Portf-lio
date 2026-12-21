@@ -449,19 +449,19 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   50% { opacity: 0.35; }
 }
 .type-word {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 180px;
-  font-weight: 900;
-  letter-spacing: 0;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   opacity: 0;
-  animation: type-cycle 10s ease-in-out infinite;
+  animation: type-cycle 18s ease-in-out infinite;
   filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.45));
 }
 .type-word.outline {
   fill: none;
   stroke: #10B981;
-  stroke-width: 3;
-  stroke-opacity: 1;
+  stroke-width: 2;
+  stroke-opacity: 0.8;
 }
 .type-word.solid {
   fill: url(#typeGradient);
@@ -469,15 +469,15 @@ html.js.ready .hero .hero-media { transform: scale(1); }
 .type-word.accent {
   fill: none;
   stroke: #34D399;
-  stroke-width: 3;
-  stroke-opacity: 1;
+  stroke-width: 2;
+  stroke-opacity: 0.9;
 }
 @keyframes type-cycle {
-  0% { opacity: 0; transform: translate(-40px, 50px) scale(0.9); }
-  10% { opacity: 1; transform: translate(0, 0) scale(1.05); }
-  35% { opacity: 1; transform: translate(0, 0) scale(1); }
-  45% { opacity: 0; transform: translate(40px, -50px) scale(0.9); }
-  100% { opacity: 0; transform: translate(40px, -50px) scale(0.9); }
+  0% { opacity: 0; transform: translate(-20px, 30px) scale(0.95); }
+  2% { opacity: 1; transform: translate(0, 0) scale(1.05); }
+  14% { opacity: 1; transform: translate(0, 0) scale(1); }
+  16.67% { opacity: 0; transform: translate(20px, -30px) scale(0.95); }
+  100% { opacity: 0; transform: translate(20px, -30px) scale(0.95); }
 }
 .type-line {
   stroke: #10B981;
@@ -485,13 +485,12 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
-  animation: type-line 10s ease-in-out infinite;
+  animation: type-line 3s ease-in-out infinite;
 }
 @keyframes type-line {
   0% { transform: scaleX(0.2); opacity: 0.1; }
   10% { transform: scaleX(1); opacity: 0.6; }
-  35% { transform: scaleX(1); opacity: 0.6; }
-  45% { transform: scaleX(0.2); opacity: 0.1; }
+  80% { transform: scaleX(1); opacity: 0.6; }
   100% { transform: scaleX(0.2); opacity: 0.1; }
 }
 .hero-paused .hero-visual * { animation-play-state: paused !important; }
