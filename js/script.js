@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ===== Showreel (página Cases) ===== */
+  /* ===== Showreel ===== */
   const reel = document.getElementById('reel');
   if (reel) {
     const fail = () => reel.closest('.video-frame').classList.add('no-video');
@@ -460,27 +460,24 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== Busca do site — command palette (Ctrl+K ou /) ===== */
   const SEARCH_INDEX = [
     { t: 'Início — Decisões melhores, resultados mensuráveis', d: 'Visão geral, números e frentes de trabalho', u: 'index.html', k: 'início home hero números bento marquee' },
-    { t: 'Diagnóstico fiscal e contabilístico', d: 'Radiografia fiscal e contabilística, mapa de riscos e plano de regularização', u: 'servicos.html', k: 'diagnóstico fiscal contabilístico análise riscos plano até 1 semana' },
-    { t: 'Planeamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'servicos.html', k: 'planeamento execução metas indicadores gestão 3-12 meses' },
-    { t: 'Eficiência operacional', d: 'Redução de custos e simplificação de processos', u: 'servicos.html', k: 'eficiência custos processos margem 3-9 meses' },
-    { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipas com foco em autonomia', u: 'servicos.html', k: 'mentoria liderança executivos equipas encontros mensais' },
-    { t: 'Consultoria pontual', d: 'Segunda opinião para decisões relevantes: investimento, expansão, reestruturação', u: 'servicos.html', k: 'segunda opinião decisão investimento expansão reestruturação 1-2 semanas' },
-    { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'servicos.html', k: 'método processo etapas como funciona acompanhamento' },
-    { t: 'Preços e formatos de contratação', d: 'Como funcionam projecto, retainer e hora', u: 'servicos.html', k: 'preço preço valores contratação retainer hora projecto faq orçamento' },
+    { t: 'Diagnóstico fiscal e contabilístico', d: 'Radiografia fiscal e contabilística, mapa de riscos e plano de regularização', u: 'oris.html', k: 'diagnóstico fiscal contabilístico análise riscos plano até 1 semana' },
+    { t: 'Planeamento e execução', d: 'Metas, indicadores e rotinas de gestão', u: 'oris.html', k: 'planeamento execução metas indicadores gestão 3-12 meses' },
+    { t: 'Eficiência operacional', d: 'Redução de custos e simplificação de processos', u: 'oris.html', k: 'eficiência custos processos margem 3-9 meses' },
+    { t: 'Mentoria de lideranças', d: 'Desenvolvimento de executivos e equipas com foco em autonomia', u: 'oris.html', k: 'mentoria liderança executivos equipas encontros mensais' },
+    { t: 'Consultoria pontual', d: 'Segunda opinião para decisões relevantes: investimento, expansão, reestruturação', u: 'oris.html', k: 'segunda opinião decisão investimento expansão reestruturação 1-2 semanas' },
+    { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'oris.html', k: 'método processo etapas como funciona acompanhamento' },
     { t: 'Primeiro contacto — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contato.html', k: 'contacto conversa inicial gratuita 30 minutos faq' },
     { t: 'Sobre mim', d: 'Ajudo empresas a transformar a fiscalidade e a contabilidade em ferramentas estratégicas de crescimento, proteção e vantagem competitiva.', u: 'sobre.html', k: 'sobre biografia trajétoria formação formador accounting tax oris talk c-level' },
-    { t: 'Case: Receita em 12 meses (+32%)', d: 'Reprecificação, rotina comercial e foco nas contas certas', u: 'cases.html', k: 'case receita +32% comercial pricing indústria' },
-    { t: 'Case: Custos operacionais (-18%)', d: 'Revisão de contratos, processos e indicadores por área', u: 'cases.html', k: 'case custos -18% operações serviços compras' },
-    { t: 'Case: Velocidade de entrega (3x)', d: 'Nova rotina de gestão e indicadores na equipa comercial', u: 'cases.html', k: 'case velocidade entrega 3x ciclo venda comercial' },
-    { t: 'Depoimentos de clientes', d: 'O que dizem quem já trabalhou comigo', u: 'cases.html', k: 'depoimentos clientes recomendações avaliações' },
-    { t: 'Showreel em vídeo', d: 'Apresentação em vídeo dos trabalhos e resultados', u: 'cases.html', k: 'vídeo showreel apresentação reel' },
+    { t: 'Case: Receita em 12 meses (+32%)', d: 'Reprecificação, rotina comercial e foco nas contas certas', u: 'index.html#cases', k: 'case receita +32% comercial pricing indústria' },
+    { t: 'Case: Custos operacionais (-18%)', d: 'Revisão de contratos, processos e indicadores por área', u: 'index.html#cases', k: 'case custos -18% operações serviços compras' },
+    { t: 'Depoimentos de clientes', d: 'O que dizem quem já trabalhou comigo', u: 'index.html#cases', k: 'depoimentos clientes recomendações avaliações' },
     { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contacto calendly whatsapp email e-mail reunião' },
     { t: 'Canais: LinkedIn, Instagram e Talk C-Level', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais talk c-level seguir conteúdo' },
     { t: 'Insights — artigos, notícias e biblioteca', d: 'O que penso, o que aprendi e o que recomendo', u: 'insights.html', k: 'insights artigos notícias biblioteca livros feitos' },
     { t: 'Artigo: O custo invisível da decisão tardia', d: 'Como medir o preço de adiar decisões difíceis', u: 'insights.html', k: 'artigo decisão estratégia custo tardia' },
     { t: 'Artigo: Indicadores que enganam', d: 'Como ler métricas sem cair nas armadilhas', u: 'insights.html', k: 'artigo indicadores métricas gestão kpi' },
     { t: 'Artigo: Consultoria não é relatório', d: 'Condução, ritmo e acompanhamento valem mais que PDF', u: 'insights.html', k: 'artigo consultoria relatório método condução' },
-    { t: 'Notícias e novidades', d: 'Cases publicados, agenda e programas novos', u: 'insights.html', k: 'notícias novidades agenda vagas novidade' },
+    { t: 'Notícias e novidades', d: 'Novidades, agenda e programas novos', u: 'insights.html', k: 'notícias novidades agenda vagas novidade' },
     { t: 'Biblioteca de livros', d: 'Rumelt, Kahneman, Goldratt e outras leituras essenciais', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' },
     { t: 'Cursos — formação que muda a prática', d: 'Turmas abertas, in-company e mentoria técnica em tributos e contabilidade', u: 'cursos.html', k: 'cursos formação turma formação capacitação' },
     { t: 'Curso: Planeamento Tributário na Prática', d: 'Forma de tributação, elisão lícita e casos reais — 12h, turma aberta', u: 'cursos.html', k: 'curso planeamento tributário imposto elisão lucro real presumido' },
@@ -499,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
   searchOverlay.className = 'search-overlay';
   searchOverlay.innerHTML = '<div class="search-panel" role="dialog" aria-label="Busca do site">'
     + '<div class="search-head"><span class="s-icon" aria-hidden="true">⌕</span>'
-    + '<input class="search-input" id="searchInput" type="text" placeholder="Pesquisar serviços, cases, páginas..." autocomplete="off" />'
+    + '<input class="search-input" id="searchInput" type="text" placeholder="Pesquisar serviços, Oris Finances, páginas..." autocomplete="off" />'
     + '<kbd>esc</kbd></div>'
     + '<div class="search-results" id="searchResults"></div>'
     + '<div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>↵</kbd> abrir</span><span><kbd>esc</kbd> fechar</span></div>'
@@ -514,9 +511,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const pageLabel = (u) => {
     if (u === 'index.html') return 'Início';
+    if (u.startsWith('index.html#')) return 'Início';
     if (u === 'sobre.html') return 'Sobre';
-    if (u === 'servicos.html') return 'Serviços';
-    if (u === 'cases.html') return 'Cases';
+    if (u === 'oris.html') return 'Oris Finances';
     if (u === 'insights.html') return 'Insights';
     if (u === 'cursos.html') return 'Cursos';
     if (u.startsWith('podcast.html')) return 'Podcast';
@@ -530,7 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : SEARCH_INDEX.filter((item) => (item.t + ' ' + item.d + ' ' + item.k).toLowerCase().includes(q)).slice(0, 8);
     searchActive = 0;
     if (!searchMatches.length) {
-      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "cases" ou "contacto".</p>';
+      searchResults.innerHTML = '<p class="search-empty">Nada encontrado para "' + searchInput.value.trim() + '". Tente "diagnóstico", "Oris Finances" ou "contacto".</p>';
       return;
     }
     searchResults.innerHTML = searchMatches.map((item, i) =>
