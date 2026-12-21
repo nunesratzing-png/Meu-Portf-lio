@@ -20,34 +20,105 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const services = document.querySelector('.hero-services');
-  if (services) {
-    const description = services.querySelector('.service-description');
-    const nodes = services.querySelectorAll('.service-node');
-    const data = {
-      diagnostico: { name: 'Diagnóstico estratégico', desc: 'Análise profunda e plano claro de onde atacar primeiro.' },
-      planeamento: { name: 'Planeamento e execução', desc: 'Metas, indicadores e rotinas para a estratégia sair do papel.' },
-      eficiencia: { name: 'Eficiência operacional', desc: 'Redução de custos e simplificação de processos.' },
-      mentoria: { name: 'Mentoria de liderancas', desc: 'Desenvolvimento de executivos e equipas.' },
-      consultoria: { name: 'Consultoria pontual', desc: 'Segunda opinião para decisões relevantes.' }
-    };
-    const setActive = (key) => {
-      nodes.forEach(node => node.classList.toggle('active', node.dataset.service === key));
-      if (key && data[key]) {
-        description.innerHTML = `<strong>${data[key].name}</strong><br>${data[key].desc}`;
-      } else {
-        description.textContent = 'Passa o cursor ou fokusa um serviço';
+  const dashboard = document.querySelector('.hero-dashboard');
+  if (dashboard) {
+    const tabs = dashboard.querySelectorAll('.kpi-tab');
+    const labelEl = dashboard.querySelector('[data-kpi-label]');
+    const valueEl = dashboard.querySelector('[data-kpi-value]');
+    const deltaEl = dashboard.querySelector('[data-kpi-delta]');
+    const insightEl = dashboard.querySelector('[data-kpi-insight]');
+    const lineEl = dashboard.querySelector('[data-kpi-line]');
+    const areaEl = dashboard.querySelector('[data-kpi-area]');
+    const pointsLayer = dashboard.querySelector('[data-kpi-points]');
+    const tooltipEl = dashboard.querySelector('[data-kpi-tooltip]');
+    const chartSvg = dashboard.querySelector('.kpi-chart svg');
+    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    const kpis = {
+      margem: {
+        label: 'Margem operacional',
+        unit: '%',
+        decimals: 1,
+        delta: '+8,3 p.p. no ano',
+        values: [24.1, 25.0, 25.8, 26.4, 27.1, 28.0, 28.6, 29.2, 30.1, 30.8, 31.5, 32.4],
+        insight: 'A margem melhora 8,3 p.p. — há espaço para escalar sem aumentar custos fixos.',
+        chartLabel: 'Evolução da margem operacional ao longo do ano'
+      },
+      eficiencia: {
+        label: 'Eficiência operacional',
+        unit: '%',
+        decimals: 0,
+        delta: '+23 p.p. no ano',
+        values: [62, 64, 63, 67, 69, 72, 71, 74, 77, 79, 82, 85],
+        insight: 'A eficiência ganha 23 p.p. — processos mais simples libertam capacidade.',
+        chartLabel: 'Evolução da eficiência operacional ao longo do ano'
+      },
+      cashflow: {
+        label: 'Cash flow operativo',
+        unit: ' k€',
+        decimals: 0,
+        delta: '+36 k€ no ano',
+        values: [18, 22, 20, 27, 31, 29, 36, 40, 38, 45, 49, 54],
+        insight: 'O cash flow cresce 36 k€ — os resultados convertem-se melhor em numerário.',
+        chartLabel: 'Evolução do cash flow operativo ao longo do ano'
       }
     };
-    nodes.forEach(node => {
-      node.addEventListener('mouseenter', () => setActive(node.dataset.service));
-      node.addEventListener('focus', () => setActive(node.dataset.service));
-      node.addEventListener('mouseleave', () => setActive(null));
-      node.addEventListener('blur', () => setActive(null));
-    });
+    const formatValue = (metric, value) => `${new Intl.NumberFormat('pt-PT', {
+      minimumFractionDigits: metric.decimals,
+      maximumFractionDigits: metric.decimals
+    }).format(value)}${metric.unit}`;
+    const hideTooltip = () => { tooltipEl.hidden = true; };
+    const showTooltip = (metric, coords, index) => {
+      const point = coords[index];
+      tooltipEl.textContent = `${months[index]} · ${formatValue(metric, metric.values[index])}`;
+      tooltipEl.style.left = `${Math.min(Math.max((point.x / 600) * 100, 12), 88)}%`;
+      tooltipEl.style.top = `${Math.min(Math.max((point.y / 220) * 100, 24), 76)}%`;
+      tooltipEl.hidden = false;
+    };
+    const renderMetric = (key) => {
+      const metric = kpis[key];
+      if (!metric) return;
+      tabs.forEach(tab => {
+        const active = tab.dataset.metric === key;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
+      labelEl.textContent = metric.label;
+      valueEl.textContent = formatValue(metric, metric.values[metric.values.length - 1]);
+      deltaEl.textContent = metric.delta;
+      insightEl.textContent = metric.insight;
+      chartSvg.setAttribute('aria-label', metric.chartLabel);
+      const min = Math.min(...metric.values);
+      const max = Math.max(...metric.values);
+      const range = max - min || 1;
+      const coords = metric.values.map((value, index) => ({
+        x: 40 + (index * 540) / (metric.values.length - 1),
+        y: 190 - ((value - min) / range) * 150
+      }));
+      const linePath = coords.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ');
+      lineEl.setAttribute('d', linePath);
+      areaEl.setAttribute('d', `M ${coords[0].x} 200 ${coords.map(point => `L ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ')} L ${coords[coords.length - 1].x} 200 Z`);
+      pointsLayer.replaceChildren();
+      coords.forEach((point, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'kpi-point';
+        button.style.left = `${(point.x / 600) * 100}%`;
+        button.style.top = `${(point.y / 220) * 100}%`;
+        button.setAttribute('aria-label', `${months[index]}: ${formatValue(metric, metric.values[index])}`);
+        button.addEventListener('mouseenter', () => showTooltip(metric, coords, index));
+        button.addEventListener('focus', () => showTooltip(metric, coords, index));
+        button.addEventListener('click', () => showTooltip(metric, coords, index));
+        button.addEventListener('mouseleave', hideTooltip);
+        button.addEventListener('blur', hideTooltip);
+        pointsLayer.appendChild(button);
+      });
+      hideTooltip();
+    };
+    tabs.forEach(tab => tab.addEventListener('click', () => renderMetric(tab.dataset.metric)));
+    renderMetric('margem');
   }
 
-  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
+  /* ===== Preloader (apenas na primeira entrada da sessão) ===== */
   const preloader = document.getElementById('preloader');
 
   if (preloader && !reduceMotion) {
