@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Consultoria pontual', d: 'Segunda opinião para decisões relevantes: investimento, expansão, reestruturação', u: 'servicos.html', k: 'segunda opinião decisão investimento expansão reestruturação 1-2 semanas' },
     { t: 'Método de trabalho', d: 'Escuta, plano, execução e autonomia — em 4 etapas', u: 'servicos.html', k: 'método processo etapas como funciona acompanhamento' },
     { t: 'Preços e formatos de contratação', d: 'Como funcionam projecto, retainer e hora', u: 'servicos.html', k: 'preço preço valores contratação retainer hora projecto faq orçamento' },
-    { t: 'Primeiro contacto — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contacto.html', k: 'contacto conversa inicial gratuita 30 minutos faq' },
+    { t: 'Primeiro contacto — como funciona', d: 'Conversa de 30 minutos, sem custo e sem compromisso', u: 'contato.html', k: 'contacto conversa inicial gratuita 30 minutos faq' },
     { t: 'Sobre mim', d: 'Trajetória, formação e filosofia de trabalho', u: 'sobre.html', k: 'sobre biografia trajetória formação certificações mba' },
     { t: 'Linha do tempo da carreira', d: 'Marcos da trajetória profissional ano a ano', u: 'sobre.html', k: 'linha do tempo carreira marcos história timeline' },
     { t: 'Valores', d: 'Rigor, honestidade, parceria e autonomia', u: 'sobre.html', k: 'valores princípios rigor honestidade parceria autonomia' },
@@ -476,8 +476,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Case: Velocidade de entrega (3x)', d: 'Nova rotina de gestão e indicadores na equipa comercial', u: 'cases.html', k: 'case velocidade entrega 3x ciclo venda comercial' },
     { t: 'Depoimentos de clientes', d: 'O que dizem quem já trabalhou comigo', u: 'cases.html', k: 'depoimentos clientes recomendações avaliações' },
     { t: 'Showreel em vídeo', d: 'Apresentação em vídeo dos trabalhos e resultados', u: 'cases.html', k: 'vídeo showreel apresentação reel' },
-    { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contacto.html', k: 'agendar conversa contacto calendly whatsapp email e-mail reunião' },
-    { t: 'Canais: LinkedIn, Instagram e Talk C-Level', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contacto.html', k: 'linkedin instagram youtube redes sociais talk c-level seguir conteúdo' },
+    { t: 'Agendar uma conversa', d: 'Calendário, WhatsApp e e-mail — direto e sem burocracia', u: 'contato.html', k: 'agendar conversa contacto calendly whatsapp email e-mail reunião' },
+    { t: 'Canais: LinkedIn, Instagram e Talk C-Level', d: 'Onde acompanhar meu conteúdo e bastidores', u: 'contato.html', k: 'linkedin instagram youtube redes sociais talk c-level seguir conteúdo' },
     { t: 'Insights — artigos, notícias e biblioteca', d: 'O que penso, o que aprendi e o que recomendo', u: 'insights.html', k: 'insights artigos notícias biblioteca livros feitos' },
     { t: 'Artigo: O custo invisível da decisão tardia', d: 'Como medir o preço de adiar decisões difíceis', u: 'insights.html', k: 'artigo decisão estratégia custo tardia' },
     { t: 'Artigo: Indicadores que enganam', d: 'Como ler métricas sem cair nas armadilhas', u: 'insights.html', k: 'artigo indicadores métricas gestão kpi' },
@@ -492,9 +492,9 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Curso: Rotina Fiscal Mês a Mês', d: 'Calendário de obrigações e checklist de fecho — 6h, turma aberta', u: 'cursos.html', k: 'curso rotina fiscal calendário obrigações fecho guias' },
     { t: 'Formação in-company à medida', d: 'Diagnóstico da equipa e percurso personalizado com os seus casos', u: 'cursos.html', k: 'in-company formação à medida empresa equipa' },
     { t: 'Talk C-Level — o podcast', d: 'Conversas com quem decide: impostos, gestão e bastidores do C-Level', u: 'podcast.html', k: 'podcast talk c-level episódios ouvir áudio entrevista' },
-    { t: 'EP 01 — Liderança, Estratégia e Gestão', d: 'Com Alexandre Teixeira, CFO da Easy People: o futuro dos negócios em Angola', u: 'podcast.html#episodios', k: 'episódio podcast alexandre teixeira easy people cfo liderança estratégia gestão angola' },
+    { t: 'EP 01 — Liderança, Estratégia e Gestão', d: 'Com Alexandre Teixeira, da Easy People: o futuro dos negócios em Angola', u: 'podcast.html#episodios', k: 'episódio podcast alexandre teixeira easy people liderança estratégia gestão angola' },
     { t: 'Onde seguir o podcast', d: 'YouTube e Instagram do Talk C-Level', u: 'podcast.html', k: 'youtube instagram talk c-level podcast plataformas seguir ouvir' },
-    { t: 'Ser convidado no Talk C-Level', d: 'CFOs, directores e especialistas com casos reais — entre em contacto', u: 'podcast.html', k: 'convidado podcast entrevista c-level caso real' }
+    { t: 'Ser convidado no Talk C-Level', d: 'Convidados de diferentes áreas com casos reais — entre em contacto', u: 'podcast.html', k: 'convidado podcast entrevista c-level caso real' }
   ];
 
   const searchOverlay = document.createElement('div');
