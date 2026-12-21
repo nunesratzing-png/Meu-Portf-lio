@@ -483,15 +483,20 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
 }
-.wave {
-  fill: none;
-  stroke-width: 2;
-  animation: wave-move 12s linear infinite;
-  will-change: transform;
+.network-line {
+  stroke: #10B981;
+  stroke-opacity: 0.25;
+  stroke-width: 1;
 }
-@keyframes wave-move {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-1 * var(--wave-len))); }
+.network-node {
+  fill: #34D399;
+  animation: node-pulse 3s ease-in-out infinite;
+}
+.network-node:nth-child(odd) { fill: #10B981; }
+.network-node.hub { fill: #10B981; }
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
 }
 .hero-paused .hero-bg, .hero-paused .hero-grid, .hero-paused .hero-sweep, .hero-paused .hero-visual * { animation-play-state: paused !important; }
 @media (max-width: 700px) {
