@@ -11,7 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const heroToggle = document.querySelector('[data-hero-toggle]');
   const heroVideo = document.querySelector('.hero-video video');
-  if (reduceMotion && heroVideo) heroVideo.pause();
+  if (heroVideo) {
+    heroVideo.muted = true;
+    if (reduceMotion) {
+      heroVideo.pause();
+    } else {
+      const playVideo = () => heroVideo.play().catch(() => {});
+      playVideo();
+      heroVideo.addEventListener('loadeddata', playVideo, { once: true });
+    }
+  }
   if (heroToggle) {
     const hero = heroToggle.closest('.hero');
     heroToggle.addEventListener('click', () => {
