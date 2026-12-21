@@ -475,7 +475,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   position: absolute;
   top: 50%;
   right: -4%;
-  width: min(85vw, 1200px);
+  width: min(90vw, 1300px);
   aspect-ratio: 16 / 9;
   transform: translateY(-50%);
   pointer-events: none;
@@ -490,11 +490,12 @@ html.js.ready .hero .hero-media { transform: scale(1); }
   white-space: nowrap;
   opacity: 0;
   animation: magnetic-cycle 15s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.35));
 }
 .magnetic-word span {
   display: inline-block;
   font-family: var(--sans);
-  font-size: clamp(56px, 7vw, 120px);
+  font-size: clamp(64px, 8vw, 150px);
   font-weight: 800;
   letter-spacing: -0.04em;
   will-change: transform;
@@ -524,7 +525,7 @@ html.js.ready .hero .hero-media { transform: scale(1); }
     right: 50%;
     width: 120vw;
     transform: translate(50%, -50%);
-    opacity: 0.45;
+    opacity: 0.5;
   }
 }
 @media (prefers-reduced-motion: reduce) {

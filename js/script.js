@@ -34,8 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const pointer = { x: -9999, y: -9999, active: false };
     let burst = 0;
     let lastTime = 0;
-    const radius = 180;
-    const maxOffset = 70;
+    const radius = 240;
+    const maxOffset = 120;
     const updatePointer = (event) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
@@ -65,8 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = s.el.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2 - s.x;
         const centerY = rect.top + rect.height / 2 - s.y;
-        let tx = Math.sin(t * 0.8 + s.phase) * 3;
-        let ty = Math.cos(t * 0.7 + s.phase) * 3;
+        let tx = Math.sin(t * 0.8 + s.phase) * 6;
+        let ty = Math.cos(t * 0.7 + s.phase) * 6;
         if (pointer.active) {
           const dx = centerX - pointer.x;
           const dy = centerY - pointer.y;
@@ -78,18 +78,18 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
         if (burst > 0.01) {
-          tx += (Math.random() - 0.5) * 160 * burst;
-          ty += (Math.random() - 0.5) * 160 * burst;
+          tx += (Math.random() - 0.5) * 260 * burst;
+          ty += (Math.random() - 0.5) * 260 * burst;
         }
         s.tx = tx;
         s.ty = ty;
       }
       for (const s of letters) {
-        s.x += (s.tx - s.x) * 0.15;
-        s.y += (s.ty - s.y) * 0.15;
-        s.el.style.transform = `translate(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px)`;
+        s.x += (s.tx - s.x) * 0.2;
+        s.y += (s.ty - s.y) * 0.2;
+        s.el.style.transform = `translate(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px) rotate(${(s.x * 0.04).toFixed(2)}deg)`;
       }
-      burst *= 0.94;
+      burst *= 0.92;
       requestAnimationFrame(tick);
     };
     if (interactive) {
