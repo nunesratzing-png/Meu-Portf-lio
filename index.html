@@ -68,39 +68,37 @@
   <main>
     <header class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <svg class="hero-visual" viewBox="0 0 800 800" focusable="false">
+        <svg class="hero-visual" viewBox="0 0 800 600" focusable="false">
           <defs>
-            <radialGradient id="hubFill" cx="35%" cy="30%" r="75%">
-              <stop offset="0%" stop-color="#34D399" />
-              <stop offset="100%" stop-color="#0F3D3E" />
-            </radialGradient>
-            <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#10B981" stop-opacity="0.4" />
+            <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.35" />
               <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
-            </radialGradient>
+            </linearGradient>
           </defs>
-          <circle class="hub-glow" cx="400" cy="400" r="180" />
-          <g class="flow-lines">
-            <path class="flow-line" d="M140 180 Q260 260 400 400" style="animation-delay:0s" />
-            <path class="flow-line" d="M660 160 Q540 240 400 400" style="animation-delay:-1s;animation-direction:reverse" />
-            <path class="flow-line" d="M120 620 Q260 540 400 400" style="animation-delay:-2s" />
-            <path class="flow-line" d="M680 600 Q540 520 400 400" style="animation-delay:-3s;animation-direction:reverse" />
-            <path class="flow-line" d="M400 100 Q400 240 400 400" style="animation-delay:-1.5s" />
-            <path class="flow-line" d="M400 700 Q400 560 400 400" style="animation-delay:-2.5s;animation-direction:reverse" />
-            <path class="flow-line" d="M140 180 Q400 80 660 160" style="animation-delay:-0.5s;animation-duration:5s" />
-            <path class="flow-line" d="M120 620 Q400 720 680 600" style="animation-delay:-1.5s;animation-duration:5s" />
+          <g class="chart-grid">
+            <line x1="60" y1="100" x2="740" y2="100" />
+            <line x1="60" y1="200" x2="740" y2="200" />
+            <line x1="60" y1="300" x2="740" y2="300" />
+            <line x1="60" y1="400" x2="740" y2="400" />
+            <line x1="60" y1="500" x2="740" y2="500" />
+            <line x1="140" y1="60" x2="140" y2="540" />
+            <line x1="260" y1="60" x2="260" y2="540" />
+            <line x1="380" y1="60" x2="380" y2="540" />
+            <line x1="500" y1="60" x2="500" y2="540" />
+            <line x1="620" y1="60" x2="620" y2="540" />
           </g>
-          <g class="net-nodes">
-            <circle class="net-node" cx="140" cy="180" r="16" style="animation-delay:0s" />
-            <circle class="net-node" cx="660" cy="160" r="14" style="animation-delay:-0.6s" />
-            <circle class="net-node" cx="120" cy="620" r="18" style="animation-delay:-1.2s" />
-            <circle class="net-node" cx="680" cy="600" r="16" style="animation-delay:-1.8s" />
-            <circle class="net-node" cx="400" cy="100" r="12" style="animation-delay:-2.4s" />
-            <circle class="net-node" cx="400" cy="700" r="14" style="animation-delay:-3s" />
+          <path class="chart-area" d="M60 500 L140 460 L260 420 L380 350 L500 280 L620 180 L740 120 L740 540 L60 540 Z" />
+          <path class="chart-line" d="M60 500 L140 460 L260 420 L380 350 L500 280 L620 180 L740 120" />
+          <path class="chart-flow" d="M60 500 L140 460 L260 420 L380 350 L500 280 L620 180 L740 120" pathLength="1" />
+          <g class="chart-points">
+            <circle cx="60" cy="500" r="5" />
+            <circle cx="140" cy="460" r="5" />
+            <circle cx="260" cy="420" r="5" />
+            <circle cx="380" cy="350" r="5" />
+            <circle cx="500" cy="280" r="5" />
+            <circle cx="620" cy="180" r="5" />
+            <circle class="end" cx="740" cy="120" r="8" />
           </g>
-          <circle class="hub-pulse" cx="400" cy="400" r="70" />
-          <circle class="hub-ring" cx="400" cy="400" r="70" />
-          <circle class="hub-core" cx="400" cy="400" r="28" />
         </svg>
         <div class="hero-overlay"></div>
       </div>
