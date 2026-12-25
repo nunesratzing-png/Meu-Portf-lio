@@ -1501,6 +1501,16 @@ a.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
   font-size: 1.7rem;
   box-shadow: 6px 8px 20px rgba(9, 9, 11, 0.18);
 }
+.book-cover-image {
+  width: 76px;
+  height: 108px;
+  object-fit: cover;
+  border-radius: 8px 14px 14px 8px;
+  flex-shrink: 0;
+  display: block;
+  background: var(--line-light);
+  box-shadow: 6px 8px 20px rgba(9, 9, 11, 0.18);
+}
 .book-card h3 { font-size: 1.02rem; line-height: 1.25; }
 .book-author { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--petrol); display: block; margin: 6px 0 8px; }
 .book-card p { color: var(--muted-dark); font-size: 0.88rem; }
