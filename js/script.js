@@ -135,21 +135,30 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ===== Menu ===== */
   const dock = document.getElementById('dock');
   const dockBurger = document.getElementById('dockBurger');
-  if (dock && dockBurger) {
-    dockBurger.addEventListener('click', () => {
-      const open = dock.classList.toggle('open');
+  const dockMenu = document.getElementById('dockMenu');
+  if (dock && dockBurger && dockMenu) {
+    const setMenuState = (open) => {
+      dock.classList.toggle('open', open);
       dockBurger.setAttribute('aria-expanded', String(open));
+      dockMenu.setAttribute('aria-hidden', String(!open));
+    };
+    dockBurger.setAttribute('aria-controls', 'dockMenu');
+    setMenuState(false);
+    dockBurger.addEventListener('click', () => {
+      setMenuState(!dock.classList.contains('open'));
     });
-    dock.querySelectorAll('.dock-menu a').forEach((a) => {
-      a.addEventListener('click', () => {
-        dock.classList.remove('open');
-        dockBurger.setAttribute('aria-expanded', 'false');
-      });
+    dockMenu.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', () => setMenuState(false));
     });
     document.addEventListener('click', (e) => {
       if (dock.classList.contains('open') && !dock.contains(e.target)) {
-        dock.classList.remove('open');
-        dockBurger.setAttribute('aria-expanded', 'false');
+        setMenuState(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dock.classList.contains('open')) {
+        setMenuState(false);
+        dockBurger.focus();
       }
     });
   }
