@@ -415,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { t: 'Pensamento: O maior risco não é correr riscos', d: 'Reflexão sobre risco e inação', u: 'artigo-maior-risco-nao-e-correr-riscos.html', k: 'pensamento risco decisão inação' },
     { t: 'Pensamento: Consultoria não é relatório', d: 'Reflexão sobre o papel da consultoria', u: 'artigo-consultoria-nao-e-relatorio.html', k: 'pensamento consultoria relatório método condução' },
     { t: 'Notícias', d: 'Notícias indisponíveis no momento', u: 'insights.html', k: 'notícias novidades indisponível' },
-    { t: 'Biblioteca de livros', d: 'Sugestões de leitura', u: 'insights.html', k: 'livros biblioteca leitura recomendação rumelt kahneman goldratt okr' },
+    { t: 'Biblioteca de livros', d: 'Sugestões de leitura', u: 'insights.html', k: 'livros biblioteca leitura bíblia kafka dostoiévski hugo camus pessoa pepetela manuel rui' },
     { t: 'Cursos — formação que muda a prática', d: 'Descubra a nossa oferta formativa em fiscalidade, gestão financeira e processo contabilístico', u: 'cursos.html', k: 'cursos formation fiscalidade empreendedores processo contabilístico gestão fiscal à sua medida' },
     { t: 'Curso: Fiscalidade para Empreendedores', d: '6 módulos, 4 sábados de Janeiro de 2027, das 09h00 às 12h00 — 75.000 Kz', u: 'cursos.html', k: 'curso fiscalidade empreendedores janeiro 2027 75.000 kz talatona inscrição' },
     { t: 'Curso: O processo contabilístico e o seu impacto na gestão fiscal', d: 'Sob consulta', u: 'cursos.html', k: 'curso processo contabilístico impacto gestão fiscal sob consulta inscrição' },
